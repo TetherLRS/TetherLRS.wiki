@@ -37,6 +37,7 @@ boards; tested on the bench on a few of them. Read the
 ## When something is wrong
 
 - [[Troubleshooting]]
+- Questions: [Discussions](https://github.com/TetherLRS/TetherLRS/discussions/categories/q-a)
 
 ## For developers
 

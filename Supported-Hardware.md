@@ -20,7 +20,8 @@ built as a ground radio only.
 - Flywoo EL24E 2.4 GHz receiver, as ground radio (ESP8285, SX1280)
 - DAKEFPV Nano 2.4 GHz receiver, as aircraft radio (ESP32-C3, LR1121)
 
-Everything else is built but not yet tried on the real board. **Testers are welcome**: open an issue saying which
+Everything else is built but not yet tried on the real board. **Testers are welcome**: send a
+[hardware report](https://github.com/TetherLRS/TetherLRS/issues/new?template=hardware-report.yml) saying which
 product, which build, what worked and what did not.
 
 ## Radios

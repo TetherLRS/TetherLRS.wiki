@@ -47,5 +47,6 @@ USB alone may not power its higher levels: power it the way its maker says, or l
 
 ## Something else
 
-Open an issue with the radios (product names), the TetherLRS version (`v` on the [[Command Line]]), what you did and
-what happened.
+Ask in [Discussions](https://github.com/TetherLRS/TetherLRS/discussions/categories/q-a), or send a
+[bug report](https://github.com/TetherLRS/TetherLRS/issues/new?template=bug-report.yml) with the radios (product
+names), the TetherLRS version (`v` on the [[Command Line]]), what you did and what happened.
