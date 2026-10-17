@@ -1,0 +1,29 @@
+# LEDs and Bind
+
+## The LED
+
+One rule on every board:
+
+| LED | Meaning |
+|---|---|
+| slow blink | looking for the other radio |
+| steady | connected |
+| fast blink | binding |
+
+Colour LEDs are green, blue while binding, and red only for faults.
+
+## Bind phrase and binding
+
+Radios with the **same bind phrase** and the same band and mode connect by themselves: that is the normal way, and the
+tool writes the bind phrase into the radio when flashing (see [[Getting Started]]).
+
+**Binding** is for when they do not share their settings, or for the encryption key of [[Privacy|Parameters]]: the
+ground radio sends the link settings (bind phrase, mode, band and the rest of the Common parameters) to the aircraft
+radio, which keeps them.
+
+1. Put the aircraft radio into bind: hold its button for more than 4 seconds. The LED blinks fast.
+2. Start binding on the ground radio: `bind` on its [[Command Line]], **Bind** in the actions of a
+   [[Tx module screen|Tx Module Screens]], or holding its button for more than 4 seconds.
+3. When they are bound, both restart and connect.
+
+Bind where nobody listens if you use Privacy: the material for the key goes over the air in plain text during binding.

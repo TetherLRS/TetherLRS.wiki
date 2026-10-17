@@ -1,0 +1,41 @@
+# Flight Controller Setup
+
+Wire the aircraft radio's serial port to a free UART of the flight controller, as you would an ExpressLRS receiver,
+power it from the flight controller, and set that UART to MAVLink telemetry. The aircraft radio's serial runs at
+115200 baud by default (**Rx Ser Baudrate**: 57600, 115200 or 230400); the flight controller must use the same rate.
+115200 carries every mode: the radio link carries less than that.
+
+The aircraft radio's **Rx Ser Link Mode** decides what it expects on that UART: `mavlinkX` (the default) and `mavlink`
+for MAVLink, `mspX` for MSP, `transp.` for anything else. See [[Parameters]].
+
+## INAV
+
+- **Ports** tab: the UART's telemetry output set to **MAVLink**, 115200. In the CLI's `serial` line that is function
+  256, with 115200 as the telemetry baud rate. (Function 4096 is IRC Tramp, not MAVLink.)
+- The OSD can show the link's RSSI and LQ: set the MAVLink radio type to **MLRS** (`mavlink_radio_type` in INAV 9,
+  `mavlink_port<n>_radio_type` for the port in INAV 10).
+- INAV advertises itself as a generic autopilot unless `mavlink_autopilot_type` is ARDUPILOT, with which ground
+  stations treat it as ArduPilot.
+
+Tested: INAV with the BAYCKRC UR500 as aircraft radio and Kite as ground station.
+
+## ArduPilot
+
+- `SERIALx_PROTOCOL = 2` (MAVLink 2), `SERIALx_BAUD = 115` for the UART.
+- ArduPilot slows its streams when the radio says its buffer is filling (RADIO_STATUS): the aircraft radio sends it
+  by default (**Rx Snd RadioStat** = `ardu_1`).
+
+## PX4
+
+- `MAV_x_CONFIG` on the UART's port, `SER_TELx_BAUD = 115200`.
+- PX4 reads the radio's buffer from RADIO_STATUS in its own way: set **Rx Snd RadioStat** = `meth_b`.
+
+## MAVLink system ID
+
+The radios' own MAVLink messages (RADIO_STATUS, the ground radio's parameters) use system ID 51 by default, as SiK
+radios do (**Rx Mav System ID**, 51 to 55). Change it only if another device on the same link uses 51.
+
+## Other flight controllers and data
+
+With **Rx Ser Link Mode** = `transp.`, TetherLRS carries any serial data both ways: RTK corrections, a companion
+computer's link, a custom protocol.

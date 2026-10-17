@@ -1,0 +1,52 @@
+# Parameters
+
+Set them on the tool's **Parameters** page, with the ground radio's [[Command Line]] (`p name = value`), with the
+screen of a Tx module, or partly with SiK AT commands. Only the values the hardware allows are offered.
+
+The **Common** ones belong to the link and must match on both radios: the ground radio sends them to the aircraft
+radio, and changing them restarts both. The **Rx** ones are kept in the aircraft radio and set through the ground
+radio while the link is up.
+
+TetherLRS carries no RC channels: mLRS's RC settings (channel order, failsafe, RC outputs, RSSI and LQ channels) are
+not there.
+
+## Common (the link)
+
+| Name | Values | Default | What it does |
+|---|---|---|---|
+| Bind Phrase | 6 characters: a to z, 0 to 9, `# . _ -` | set when flashing | Radios with the same phrase connect. It also sets the hopping sequence. |
+| Mode | 50 Hz, 31 Hz, 19 Hz, FLRC, FSK, 19 Hz 7x, 18 Hz, LR | 50 Hz | The air rate. Faster carries more data, slower reaches further. Only the modes both radios can do are offered. |
+| RF Band | 2.4, 915 FCC, 868, 433, 70, 866 IN, 915+2.4, 868+2.4 | the board's | The frequency band. The combined ones are for dual band radios. |
+| RF Ortho | off, 1/3, 2/3, 3/3 | off | Splits the band in three so up to three links nearby do not collide. |
+| Privacy | off, lvl 1, lvl 2, lvl 3 | off | Encrypts the data: lvl 1 encryption only, lvl 2 adds authentication, lvl 3 a stronger one. The key is made when the radios bind, from material exchanged in plain text: bind where nobody listens. See [[LEDs and Bind]]. |
+| Region | free, EU | free | **free** applies no limits; **EU** applies the European rules: see [[EU Region]]. |
+| Dyn Power | off, on | on | Each radio lowers its power while the other hears it well; the power setting is the ceiling. See [[Dynamic Power and Downlink]]. |
+
+## Ground radio (Tx)
+
+| Name | Values | Default | What it does |
+|---|---|---|---|
+| Tx Power | the board's levels | the board's | The ceiling of the ground radio's power. |
+| Tx Diversity | enabled, antenna1, antenna2, r:en t:ant1, r:en t:ant2 | enabled | Which antennas a two-antenna board uses to receive and transmit. |
+| Tx Ser Port | serial, wbridge, serial2, com | serial | Which port carries the data, where the board has more than one. |
+| Tx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate of that port, to the ground station. |
+| Tx Ser Port2 | none, serial, wbridge, serial2 | none | A second port for a second ground station program. |
+| Tx Ser Baudrate2 | 57600, 115200, 230400 | 115200 | Its rate. |
+| Tx Snd RadioStat | off, 1 Hz | 1 Hz | Sends RADIO_STATUS (link quality, RSSI) to the ground station. |
+| Tx Mav Component | off, enabled | enabled | The ground radio shows up as a MAVLink component with its own parameters. |
+| Tx Buzzer | off, LP, rxLQ | off | On boards with a buzzer: beeps on lost packets or with the receiver's LQ. |
+| Tx Downlink | on, off | on | **off** tells the aircraft radio to stay silent: data goes one way only, from the ground. See [[Dynamic Power and Downlink]]. |
+| Tx Wifi ... | | | Only on boards with a WiFi bridge. |
+
+## Aircraft radio (Rx)
+
+| Name | Values | Default | What it does |
+|---|---|---|---|
+| Rx Power | the receiver's levels | the receiver's | The ceiling of the aircraft radio's power. |
+| Rx Diversity | as Tx Diversity | enabled | The same for the aircraft radio. |
+| Rx Ser Port | serial, can, canfd | serial | CAN only on boards with DroneCAN. |
+| Rx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate to the flight controller. |
+| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | mavlinkX | What crosses the link. **mavlinkX** is MAVLink compressed on the air; **mavlink** as is; **mspX** for INAV's MSP; **transp.** any data, untouched. |
+| Rx Mav System ID | 51 to 55 | 51 | The system ID of the radios' own MAVLink messages. |
+| Rx Snd RadioStat | off, ardu_1, meth_b | ardu_1 | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4. |
+| Rx Mav Coalesce | off, on | off | When the link falls behind, the newest copy of state messages (attitude, position, status) goes first and older copies are dropped. The ground station may count the dropped ones as lost. |

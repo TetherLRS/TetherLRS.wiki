@@ -1,0 +1,30 @@
+# Dynamic Power and Downlink
+
+## Dynamic power
+
+With **Dyn Power** on (the default), each radio sets its own power from what the other one reports about its frames:
+their signal over the receiver sensitivity of the mode, and the link quality. **Tx Power** and **Rx Power** are then
+the ceiling, which the region may lower further.
+
+- **Up fast**: a weak or lost link puts the power back to the ceiling at once; a weakish one climbs a step every 250 ms.
+- **Down slow**: a strong link comes down a step after 2 s of staying strong, and only if the margin left is still
+  comfortable.
+- If a step down has to be undone within 10 s, the next step down waits twice as long (up to 32 s), so the power does
+  not go up and down every few seconds.
+
+The **Link** page and the [[Tx Module Screens]] show the power each radio uses right now.
+
+## Downlink off
+
+With **Tx Downlink** = off, the aircraft radio stays silent: it receives, but does not transmit. Data then goes one way
+only, from the ground: RTK corrections, commands, missions sent blind.
+
+- The ground radio no longer hears the aircraft radio: no telemetry, no link statistics from the aircraft, and the
+  ground radio cannot read or change the aircraft radio's settings until the downlink is back on.
+- Use it where the aircraft must not transmit, or to find out whether the aircraft radio disturbs something on board.
+
+## A transmitter on the aircraft can disturb it
+
+On the bench, a 500 mW receiver antenna next to the servo leads made the ailerons jitter; at 250 mW, or with the
+ground radio at 1 W, they were still. Check every installation on the ground, at the highest power it will use in the
+air: lower the ceiling (**Rx Power**), move the antenna away from servo and sensor wiring, or both.

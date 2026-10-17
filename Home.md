@@ -1,1 +1,44 @@
-Welcome to the TetherLRS wiki!
+# TetherLRS
+
+TetherLRS is a long-range telemetry and data link for drones and planes. It runs on the radio hardware many pilots
+already own (ExpressLRS receivers and Tx modules, and mLRS boards) and turns two of them into a pair of data modems,
+like SiK radios: one on the ground next to the ground station program, one in the aircraft on a flight controller
+UART. The radio link, its protocol and the MAVLink handling come from [mLRS](https://github.com/olliw42/mLRS).
+
+TetherLRS carries no RC channels. Fly with your usual radio link; TetherLRS carries telemetry, missions,
+parameters and commands.
+
+**Status: 1.0 release candidate.** Built for 213 ExpressLRS receivers, 53 ExpressLRS Tx modules and the mLRS STM32
+boards; tested on the bench on a few of them. Read the
+[disclaimer](https://github.com/TetherLRS/TetherLRS#disclaimer-and-responsibility) before you transmit.
+
+## Start here
+
+1. [[Getting Started]]: from two radios to a working link, in one page.
+2. [[Supported Hardware]]: which boards, which builds, what is tested.
+3. [[The TetherLRS Tool]]: the desktop and web app that finds, backs up, flashes and sets up the radios.
+
+## Set up
+
+- [[Flight Controller Setup]]: INAV, ArduPilot, PX4.
+- [[Ground Station Setup]]: QGroundControl, Mission Planner, Kite and others.
+- [[Parameters]]: every setting, what it does, its default.
+- [[Flashing and Going Back]]: backups, updates, and putting ExpressLRS or mLRS back.
+
+## Features
+
+- [[Dynamic Power and Downlink]]: power that follows the link, and a silent aircraft radio.
+- [[EU Region]]: the 868 MHz and 2.4 GHz rules chosen at run time.
+- [[Tx Module Screens]]: the screen and joystick of Tx modules.
+- [[SiK Compatibility]]: `+++`, AT commands and NETID.
+- [[Command Line]]: the CLI of the ground radio.
+- [[LEDs and Bind]]: what the LED says, and how to bind.
+
+## When something is wrong
+
+- [[Troubleshooting]]
+
+## For developers
+
+- [[Building from Source]]
+- [[Release Checklist]]

@@ -1,0 +1,32 @@
+# Release Checklist
+
+For maintainers. Work goes to the `dev` branch, whose pushes run the same tests and builds as `main`; a release is
+a `v*` tag on `main`.
+
+## Version
+
+- Firmware: `VERSION` and `VERSIONONLYSTR` in `firmware/mLRS/Common/common_conf.h`. `VERSION` is
+  major * 10000 + minor * 100 + patch; a patch of 51 to 63 is release candidate 1 to 13 (10051 is v1.0-RC1).
+- Tool: the version in `tool/package.json`, `tool/src-tauri/tauri.conf.json` and `tool/src-tauri/Cargo.toml` (and
+  their lock files), as semver (`1.0.0-rc.1`).
+
+## Documentation, every time
+
+A version is not ready until the documentation matches the code it ships:
+
+- `README.md`: hardware counts, tested boards, features, status line.
+- This wiki: every page, the [[Parameters]] and [[Supported Hardware]] above all.
+- `firmware/README.md` and `tool/README.md`.
+- The release notes.
+
+## Before the tag
+
+1. `dev` CI green: tests, every ESP build, every STM32 image, the generated files up to date.
+2. Hardware tried on the bench where the change touches it, and listed in [[Supported Hardware]].
+3. `main` brought to `dev` and pushed; its CI green.
+
+## The tag
+
+`git tag -a vX.Y[-RCn]` on `main` and push it. The tag's run builds everything again, then makes the GitHub release
+(ESP `.bin` and `-full.bin`, STM32 `.hex` and `.elrs`, `manifest.json`), the site with the web app and the release's
+firmware (which the tool reads), and the desktop apps for Windows, macOS and Linux.
