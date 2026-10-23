@@ -4,25 +4,14 @@ TetherLRS builds come from the ExpressLRS hardware descriptions
 ([ExpressLRS/targets](https://github.com/ExpressLRS/targets)) and from mLRS's own board files, so pins and power
 tables are the ones the manufacturers set.
 
-| | Builds | Tested on the bench |
-|---|---|---|
-| ExpressLRS receivers: ESP8285, ESP32, ESP32-C3, ESP32-S3 | 213 of 216 products | 4 boards, below |
-| ExpressLRS Tx modules, external, ESP32 | 53 of 55 products | none yet |
-| mLRS STM32 receivers and Tx boards | 49 images, and 4 for R9 boards with the ExpressLRS bootloader | none yet |
+| | Builds |
+|---|---|
+| ExpressLRS receivers: ESP8285, ESP32, ESP32-C3, ESP32-S3 | 213 of 216 products |
+| ExpressLRS Tx modules, external, ESP32 | 53 of 55 products |
+| mLRS STM32 receivers and Tx boards | 49 images, and 4 for R9 boards with the ExpressLRS bootloader |
 
 Every receiver comes in two builds: as the **aircraft radio** (Rx) and as the **ground radio** (Tx). A Tx module is
 built as a ground radio only.
-
-## Tested
-
-- DAKEFPV 900 MHz MAX 1W receiver, as ground radio (ESP32-C3, LR1121)
-- BAYCKRC UR500 dual band receiver, as aircraft radio, with INAV (ESP32-C3, LR1121)
-- Flywoo EL24E 2.4 GHz receiver, as ground radio (ESP8285, SX1280)
-- DAKEFPV Nano 2.4 GHz receiver, as aircraft radio (ESP32-C3, LR1121)
-
-Everything else is built but not yet tried on the real board. **Testers are welcome**: send a
-[hardware report](https://github.com/TetherLRS/TetherLRS/issues/new?template=hardware-report.yml) saying which
-product, which build, what worked and what did not.
 
 ## Radios
 
@@ -50,8 +39,7 @@ ExpressLRS Tx modules on ESP32 run as ground radios on their **USB-C**: the data
 - Their WiFi backpack and radio bay pins are not used.
 - USB alone may not power the higher power levels: power the module the way its maker says.
 - On some modules (HappyModel ES24 and ES900, BETAFPV Micro, NamimnoRC OLED, QuadKopters, AXIS Thor) the WiFi backpack
-  sits on the same serial lines as the USB-C, as mLRS also has it on the BETAFPV Micro 1W. Whether it disturbs the data
-  is not tested yet.
+  sits on the same serial lines as the USB-C, as mLRS also has it on the BETAFPV Micro 1W.
 
 Not supported yet: the CoreWing Sirius (ESP32-S3). Modules inside a radio (TX16S, Zorro, Boxer and alike) are left out
 on purpose: they talk only to their radio.

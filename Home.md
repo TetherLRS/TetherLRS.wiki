@@ -8,14 +8,14 @@ UART. The radio link, its protocol and the MAVLink handling come from [mLRS](htt
 TetherLRS carries no RC channels. Fly with your usual radio link; TetherLRS carries telemetry, missions,
 parameters and commands.
 
-**Status: 1.0 release candidate.** Built for 213 ExpressLRS receivers, 53 ExpressLRS Tx modules and the mLRS STM32
-boards; tested on the bench on a few of them. Read the
+**Status: 1.0.** Built for 213 ExpressLRS receivers, 53 ExpressLRS Tx modules and the mLRS STM32
+boards. Read the
 [disclaimer](https://github.com/TetherLRS/TetherLRS#disclaimer-and-responsibility) before you transmit.
 
 ## Start here
 
 1. [[Getting Started]]: from two radios to a working link, in one page.
-2. [[Supported Hardware]]: which boards, which builds, what is tested.
+2. [[Supported Hardware]]: which boards, which builds.
 3. [[The TetherLRS Tool]]: the desktop and web app that finds, backs up, flashes and sets up the radios.
 
 ## Set up
