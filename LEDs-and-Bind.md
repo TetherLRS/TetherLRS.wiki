@@ -15,7 +15,8 @@ Colour LEDs are green, blue while binding, and red only for faults.
 ## Bind phrase and binding
 
 Radios with the **same bind phrase** and the same band and mode connect by themselves: that is the normal way, and the
-tool writes the bind phrase into the radio when flashing (see [[Getting Started]]).
+tool writes the bind phrase into the radio when flashing (see [[Getting Started]]). With a link key written with
+it, the encryption works without binding too, and with several receivers the slot goes in the same way.
 
 **Binding** is for when they do not share their settings, or for the encryption key of [[Privacy|Parameters]]: the
 ground radio sends the link settings (bind phrase, mode, band and the rest of the Common parameters) to the aircraft

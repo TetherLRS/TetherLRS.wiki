@@ -27,8 +27,9 @@ the mLRS STM32 boards. Read the
 
 ## Features
 
-- [[Advanced Use]]: link split, two receivers on one ground radio, dual redundant, a frequency plan of your own,
-  the link key, a second serial output, USB as the data port, the loopback test.
+- [[Advanced Use]]: link split, several receivers on one ground radio, two radios bonded or redundant, automatic
+  mode and band, a frequency plan of your own, the link key, a second serial output, USB as the data port, the
+  loopback test.
 - [[Dynamic Power and Downlink]]: power that follows the link, and a silent aircraft radio.
 - [[EU Region]]: the 868 MHz and 2.4 GHz rules chosen at run time.
 - [[Tx Module Screens]]: the screen and joystick of Tx modules.

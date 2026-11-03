@@ -18,21 +18,31 @@ rates:
 "Up" is what the aircraft sends. The setting is common to the pair; the ground radio sends it to the aircraft radio
 and both restart. The tool's **Device** page shows which split the pair runs.
 
-## Two receivers on one ground radio
+## Several receivers on one ground radio
 
-A ground radio reaches every receiver bound to it, on the same frequencies at the same time. Two aircraft radios can
-therefore listen to one ground radio, for example a GPS base's RTK corrections to two aircraft, or a second data
-link in one aircraft:
+A ground radio serves up to four aircraft radios at once: a GPS base's RTK corrections to a fleet, one ground
+station talking to several aircraft. Every receiver answers in its own **slot** of the cycle: the ground radio's
+frame goes to all of them, then each one replies in turn, 1 ms plus its slot after the frame. The cycle grows by one
+slot (the reply's air time and 2 ms) for every receiver beyond the first: 50 ms instead of 20 with four receivers at
+50 Hz, 131 ms instead of 53 at 19 Hz. Each receiver has its own ARQ: what it misses is sent again to it, and the
+ground radio moves to new data once every connected receiver has acked the last.
 
-1. Bind each receiver to the ground radio as usual, one at a time.
-2. On the receiver that must not answer, set **Rx Downlink** = off (under Advanced, while it is the only one
-   connected). It then receives everything and transmits nothing; the other receiver answers as before, so the
-   ground radio keeps its link statistics and can still set that one.
-3. A silent receiver cannot be read or changed over the air any more: change it on its own serial port, with the
-   tool's receiver session, or set Rx Downlink back to as Tx there.
+1. On the ground radio set **Receivers** (under Advanced) to how many there are, and save.
+2. Give every receiver its slot, 0 up to Receivers minus one: on the **Firmware** page when flashing it (the slot
+   goes into the image with the bind phrase and the link key), with **Reply slot** in its own settings session, or
+   by binding it with the slot chosen (**Bind to slot** on the Device page, `bind = <slot>` on the command line).
+   Two receivers in one slot collide; one beyond the count stays silent.
+3. The **Device** page lists them with their link quality and signal. The parameters shown and set are those of the
+   **selected** receiver: **Select** changes which (`setrx = <slot>`), and the ground radio reads that one's setup.
 
-The silent receiver outputs the downlink data on its serial port like any other. With the **uplink** split, more of
-the air time goes to the data that reaches both of them.
+The data from the ground goes to all of them; what each one sends comes out of the ground radio's serial port as it
+arrives, so give each aircraft its own MAVLink system ID. The link statistics the ground station gets are those of
+the selected receiver. With a link key, radios flashed with the same phrase and key pair up without binding:
+flash the fleet, set the slots, done. Several receivers and bonded radios or Mode = auto do not combine: the
+scheme falls back to dual redundant, the mode must be chosen.
+
+**Rx Downlink** = off still works for a receiver that only listens, beside the ones that answer; a silent receiver
+cannot be read or changed over the air.
 
 ## A second serial output
 
@@ -47,20 +57,47 @@ beside the flight controller (a GPS taking corrections, a logger):
 
 **Rx Ser Baudrate2** is its rate.
 
-## Dual redundant
+## Two radios: bonded or redundant
 
 Boards with two radios on one band (true diversity receivers such as the RadioMaster RP4TD and XR4, the Gemini Tx
-modules) receive with both radios in 1.0. In 2.0, when **both** ends have two radios, the pair can also transmit
-with both: every frame goes out on two channels at once, on two hopping sequences half a cycle apart, and a frame
-lost on one channel is still received on the other. The rates do not change; the robustness does.
+modules) receive with both radios in 1.0. In 2.0, when **both** ends have two radios, the pair transmits with both
+too, in one of two ways:
 
-**Radio Scheme**: **auto** (the default) runs dual redundant when both ends can, single otherwise; **single** keeps
-the second radio for receiving only; **dual band** is the dual band pair of mLRS, chosen with the band. A dual band
-board has one radio per band, so it does not take part in dual redundant. The two ends learn each other's radios
-when they bind: bind again after changing a radio. Both radios transmit at the set power: count that where the
-rules cap the total.
+- **Dual bonded** (the default with **Radio Scheme** = auto): radio 1 is lane A and radio 2 lane B, on two hopping
+  sequences half a cycle apart, each lane with its own data and its own ARQ: **twice the data** of one radio.
+  The data goes in order: lane A's bytes first, lane B's next, and the receiving side puts them out in that order
+  even when one lane needs a resend. Should one lane get poor (its antenna under 70 % of valid frames for 2 s), the
+  ground radio puts one frame on both radios instead, like dual redundant, and goes back to two lanes once both
+  antennas are above 95 % for 10 s. The Device page says which: **two lanes** or **one frame on both radios**.
+- **Dual redundant**: every frame goes out on both channels at once, always; a frame lost on one channel is
+  received on the other. The rates of one radio, the robustness of two.
 
-The Device page shows the scheme the pair runs. Dual bonded (two links for twice the data) is not in 2.0.
+**Radio Scheme**: **auto** runs bonded when both ends have two radios on one band and there is one receiver, single
+otherwise; **dual bonded** and **dual redund** ask for one of the two; **single** keeps the second radio for
+receiving only; **dual band** is the dual band pair of mLRS, chosen with the band. A dual band board has one radio
+per band, so it does not take part. The two ends learn each other's radios when they bind: bind again after changing
+a radio. Both radios transmit at the set power: count that where the rules cap the total.
+
+## Automatic mode
+
+**Mode** = auto lets the ground radio pick the air rate from the link: it starts at 19 Hz, steps up the ladder of
+rates both radios can do (FLRC, 50 Hz, FSK, 31, 19, 18, 17, 8 Hz, LR, as the hardware and the region allow) while
+the weaker end hears the other 10 dB above the faster mode's sensitivity and both link qualities are at 97 % for
+10 s, and steps down when a link quality is under 85 % or the signal under 5 dB over the current mode's sensitivity
+for 3 s; at least 20 s between changes. The power that **Dyn Power** is holding back is counted as margin, since it
+comes back at once.
+
+A change restarts the link in the new mode on both ends, about a second without data; nothing is written to the
+radios' memory. Without a link for 5 s both ends go back to 19 Hz, their meeting point, so a change that went wrong
+heals by itself. The **Device** page shows the mode in use beside *auto*; the command line's `stats` ends with
+`mode N`. With several receivers the mode must be chosen.
+
+## Automatic band
+
+A dual band pair sends every frame on one of its two bands, chosen at random in mLRS. In 2.0 the ground radio keeps a
+score per band from what got through: with both bands good the choice stays random; when one band is poor beside a
+good one, the good one carries seven frames in eight and the poor one the eighth, as a probe, until it recovers.
+Nothing to set; `stats` ends with `band A/B`, the two scores out of 255.
 
 ## A frequency plan of your own
 

@@ -8,22 +8,23 @@ radio, and changing them restarts both. The **Rx** ones are kept in the aircraft
 radio while the link is up.
 
 TetherLRS carries no RC channels: mLRS's RC settings (channel order, failsafe, RC outputs, RSSI and LQ channels) are
-not there. The tool shows the 2.0 settings for two receivers, custom plans, the link key and tests under
-**Advanced**: what they do is in [[Advanced Use]].
+not there. The tool shows the 2.0 settings for several receivers, the radio scheme, custom plans, the link key and
+tests under **Advanced**: what they do is in [[Advanced Use]].
 
 ## Common (the link)
 
 | Name | Values | Default | What it does |
 |---|---|---|---|
 | Bind Phrase | 6 characters: a to z, 0 to 9, `# . _ -` | set when flashing | Radios with the same phrase connect. It also sets the hopping sequence. |
-| Mode | 50 Hz, 31 Hz, 19 Hz, FLRC, FSK, 19 Hz 7x, 18 Hz, LR, 17 Hz, 8 Hz | 50 Hz | The air rate. Faster carries more data, slower reaches further. Only the modes both radios can do are offered. 17 Hz (LoRa, 250 kHz wide) and 8 Hz (125 kHz) are the narrow modes for a custom plan, below 1 GHz. |
+| Mode | 50 Hz, 31 Hz, 19 Hz, FLRC, FSK, 19 Hz 7x, 18 Hz, LR, 17 Hz, 8 Hz, auto | 50 Hz | The air rate. Faster carries more data, slower reaches further. Only the modes both radios can do are offered. 17 Hz (LoRa, 250 kHz wide) and 8 Hz (125 kHz) are the narrow modes for a custom plan, below 1 GHz. **auto** lets the ground radio pick the rate from the link, 19 Hz at start: see [[Advanced Use]]. |
 | RF Band | 2.4, 915 FCC, 868, 433, 70, 866 IN, 915+2.4, 868+2.4 | the board's | The frequency band. The combined ones are for dual band radios. |
 | RF Ortho | off, 1/3, 2/3, 3/3 | off | Splits the band in three so up to three links nearby do not collide. |
 | Privacy | off, lvl 1, lvl 2, lvl 3 | off | Encrypts the data: lvl 1 encryption only, lvl 2 adds authentication, lvl 3 a stronger one. The key is made when the radios bind, from material exchanged in plain text: bind where nobody listens. See [[LEDs and Bind]]. |
 | Region | free, EU, custom | free | **free** applies no limits; **EU** applies the European rules: see [[EU Region]]; **custom** runs the plan set under Advanced: see [[Advanced Use]]. |
 | Dyn Power | off, on | on | Each radio lowers its power while the other hears it well; the power setting is the ceiling. See [[Dynamic Power and Downlink]]. |
 | Link Split | balanced, downlink, uplink | balanced | How the data of a cycle is shared: 82 bytes each way, 64 down and 100 up, or 100 down and 64 up. Same air time, same rates. |
-| Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual redund** sends every frame on two channels at once; **auto** picks it when the pair can; **single** keeps the second radio for receiving. **dual band** is the dual band pair, chosen with the band; **dual bonded** is not in 2.0. |
+| Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual bonded** runs two lanes for twice the data, one frame on both radios while a channel is poor; **dual redund** always sends every frame on two channels; **auto** is bonded when the pair can, with one receiver; **single** keeps the second radio for receiving. **dual band** is the dual band pair, chosen with the band. See [[Advanced Use]]. |
+| Rx Count | 1, 2, 3, 4 | 1 | How many aircraft radios this ground radio serves, each in its own reply slot of the cycle. See [[Advanced Use]]. |
 
 ## Ground radio (Tx)
 
@@ -57,3 +58,4 @@ not there. The tool shows the 2.0 settings for two receivers, custom plans, the 
 | Rx Ser Out2 | off, tx on rx pin, serial 1 | off | A second TX pin with the serial port's data: the port's own RX pin (ESP32 family, transparent mode only) or the board's second serial pad. |
 | Rx Ser Baudrate2 | 57600, 115200, 230400 | 115200 | Its rate. |
 | Rx Test | off, loopback | off | **loopback** sends what came down back up instead of out of the serial port; the tool's loopback test sets and clears it. |
+| Rx Slot | 0, 1, 2, 3 | 0 | With several receivers: the slot of the cycle this one answers in, 0 up to Rx Count minus one. Also written when flashing, and given by `bind = <slot>`. |

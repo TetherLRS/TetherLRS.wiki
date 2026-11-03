@@ -19,8 +19,13 @@ ground radio, with no hardware, to try the tool.
 
 The settings of both radios, in four groups: **Radio link** (changing these restarts both radios), **Ground radio
 (Tx)**, **Aircraft radio (Rx)** (read from the receiver while it is connected) and **Advanced** (link split, radio
-scheme, the receiver's downlink, second serial output and test, the link key and the custom plan: see
-[[Advanced Use]]). Only what the hardware allows is offered. Every setting is described in [[Parameters]].
+scheme, the number of receivers and a receiver's slot, the receiver's downlink, second serial output and test, the
+link key and the custom plan: see [[Advanced Use]]). Only what the hardware allows is offered; a **?** beside a
+setting explains it. Every setting is described in [[Parameters]].
+
+With several receivers the **Device** page lists them (slot, name, link quality, signal), **Select** chooses the one
+the parameters are of, and **Bind to slot** binds a receiver to a slot. The **Link** card says which mode an
+automatic link is running and whether bonded radios run two lanes.
 
 A receiver alone, with no ground radio near, can also be set directly on its own serial port.
 
