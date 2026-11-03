@@ -18,7 +18,7 @@ Lines end with Enter.
 | `setrx = <slot>` | Several receivers: the one the parameters, the setup data and the stats are of |
 | `rxlist` | Several receivers: one line each with the slot, the state, the name and version, LQ and RSSI; `*` marks the selected one |
 | `reload` | Read the parameters again from the radios |
-| `stats` | Stream link statistics until a key is pressed; a line ends with `sch N; split N;` (the radio scheme and the link split the pair runs) and then, each when it applies, `mode N;` (the mode in use with Mode = auto), `band A/B;` (the two bands' scores), `lanes N;` (bonded: 2 lanes, 1 one frame on both), `ant A/B;` (valid frames on each antenna), `mp 0*98/-061 1:- ...;` (each receiver's LQ and RSSI, `*` the selected one, `-` not connected) |
+| `stats` | Stream link statistics until a key is pressed; a line ends with `sch N; split N;` (the radio scheme and the link split the pair runs) and then, each when it applies, `mode N;` (the mode in use with Mode = auto), `band N;` (with RF Band 2, the band in use), `lanes N;` (bonded: 2 lanes, 1 one frame on both), `ant A/B;` (valid frames on each antenna), `mp 0*98/-061 1:- ...;` (each receiver's LQ and RSSI, `*` the selected one, `-` not connected) |
 | `linkkey` | Whether a link key is set; `linkkey = <64 hex digits>` sets one, `linkkey = none` clears it; then `pstore`. See [[Advanced Use]] |
 | `customplan` | The plan Region = custom runs; `customplan = <centre kHz>/<span kHz>/<lbt 0 or 1>/<max dBm>` sets it (slashes: the command line ends a line at a comma); then `pstore` |
 | `listfreqs` | The frequencies of the hopping sequence |

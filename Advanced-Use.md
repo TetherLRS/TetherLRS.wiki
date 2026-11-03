@@ -37,9 +37,12 @@ ground radio moves to new data once every connected receiver has acked the last.
 
 The data from the ground goes to all of them; what each one sends comes out of the ground radio's serial port as it
 arrives, so give each aircraft its own MAVLink system ID. The link statistics the ground station gets are those of
-the selected receiver. With a link key, radios flashed with the same phrase and key pair up without binding:
-flash the fleet, set the slots, done. Several receivers and bonded radios or Mode = auto do not combine: the
-scheme falls back to dual redundant, the mode must be chosen.
+the selected receiver. A change of the link's settings (the Radio link and Advanced ones of the Common group) and
+**Save** go to every connected receiver at once, so none is left behind; each receiver keeps its own receiver
+settings. Binding one more receiver keeps the encryption material of the first bind, so with Privacy on the
+receivers bound before keep working. With a link key, radios flashed with the same phrase and key pair up without
+binding: flash the fleet, set the slots, done. Several receivers and bonded radios or Mode = auto do not combine:
+the scheme falls back to dual redundant, the mode must be chosen.
 
 **Rx Downlink** = off still works for a receiver that only listens, beside the ones that answer; a silent receiver
 cannot be read or changed over the air.
@@ -80,24 +83,38 @@ a radio. Both radios transmit at the set power: count that where the rules cap t
 
 ## Automatic mode
 
-**Mode** = auto lets the ground radio pick the air rate from the link: it starts at 19 Hz, steps up the ladder of
-rates both radios can do (FLRC, 50 Hz, FSK, 31, 19, 18, 17, 8 Hz, LR, as the hardware and the region allow) while
-the weaker end hears the other 10 dB above the faster mode's sensitivity and both link qualities are at 97 % for
-10 s, and steps down when a link quality is under 85 % or the signal under 5 dB over the current mode's sensitivity
-for 3 s; at least 20 s between changes. The power that **Dyn Power** is holding back is counted as margin, since it
-comes back at once.
+**Mode** = auto lets the ground radio pick the air rate from the link. The modes both radios can run form a ladder,
+fastest first, where each next step is slower and more robust: a mode that gives up rate without buying robustness
+is left out (19 Hz 7x beside 19 Hz, 18 Hz beside 19 Hz, LR beside 8 Hz outside the EU). The link starts at 19 Hz, or
+at the mode closest to it in robustness where there is no 19 Hz (18 Hz on 868 MHz in the EU). It steps up while the
+weaker end hears the other 10 dB above what the faster step needs and both link qualities are at 97 % for 10 s, and
+steps down when a link quality is under 85 % or the signal under 5 dB over the current mode's sensitivity for 3 s;
+at least 20 s between changes. The power that **Dyn Power** is holding back is counted as margin, since it comes
+back at once.
 
 A change restarts the link in the new mode on both ends, about a second without data; nothing is written to the
-radios' memory. Without a link for 5 s both ends go back to 19 Hz, their meeting point, so a change that went wrong
+radios' memory. The ground radio sends the change, the aircraft radio answers naming it, and each restarts once the
+other has its message. Without a link for 5 s both ends go back to the starting point, so a change that went wrong
 heals by itself. The **Device** page shows the mode in use beside *auto*; the command line's `stats` ends with
 `mode N`. With several receivers the mode must be chosen.
 
-## Automatic band
+## A second band
 
-A dual band pair sends every frame on one of its two bands, chosen at random in mLRS. In 2.0 the ground radio keeps a
-score per band from what got through: with both bands good the choice stays random; when one band is poor beside a
-good one, the good one carries seven frames in eight and the poor one the eighth, as a probe, until it recovers.
-Nothing to set; `stats` ends with `band A/B`, the two scores out of 255.
+On radios that run both 2.4 GHz and a band below 1 GHz (LR1121 and LR2021 boards), **RF Band 2** lets Mode = auto
+move the link to a second band and back. The ladder then holds the steps of both bands, each with its link budget:
+the power the region allows on that band, the mode's sensitivity, and the extra path loss of the higher band, about
+9 dB for 2.4 GHz over 868 or 915 MHz. A step on the other band joins the ladder only where it is faster for its
+robustness: FLRC at 2.4 GHz on an LR2021, or 2.4 GHz at 19 Hz between FSK and 18 Hz in the EU, where 868 MHz has few
+modes. On an LR1121 in the free region, FSK at 868 MHz beats 2.4 GHz LoRa at every rate, so the link stays below
+1 GHz there.
+
+The link starts on the lower of the two bands, which reaches further, and both radios go back there after 5 s
+without a link. RF Band 2 needs Mode = auto, one receiver, the free or EU region and RF Ortho off, and both radios
+able to run the band; a receiver that cannot keeps the link on RF Band. The Device page shows the band in use
+beside the mode; `stats` ends with `band N`.
+
+A dual band pair (RF Band = 915+2.4 or 868+2.4) is something else: every frame goes out on both bands at once, and
+the receiver takes whichever arrives.
 
 ## A frequency plan of your own
 
