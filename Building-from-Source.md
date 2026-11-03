@@ -1,7 +1,8 @@
 # Building from Source
 
-The repository has the firmware in `firmware/` (mLRS's tree, as a git subtree) and the tool in `tool/`. GitHub Actions
-builds everything on every push and makes the release from a `v*` tag; building locally is optional.
+The repository has the firmware in `firmware/` (from mLRS, in `src/common`, `src/rx` and `src/tx`) and the tool in
+`tool/`. GitHub Actions builds everything on every push and makes the release from a `v*` tag; building locally is
+optional.
 
 ```
 git clone --recursive https://github.com/TetherLRS/TetherLRS.git
@@ -12,7 +13,7 @@ git clone --recursive https://github.com/TetherLRS/TetherLRS.git
 With [PlatformIO](https://platformio.org):
 
 ```
-cd firmware/mLRS/Common/mavlink && python fmav_generate_c_library.py && cd -
+cd firmware/src/common/mavlink && python fmav_generate_c_library.py && cd -
 cd firmware
 pio run -e rx-bayck-ur500          # one build; every env is in platformio*.ini
 test/run_tests.sh                  # host tests, g++
@@ -28,7 +29,7 @@ With arm-none-eabi-gcc (13.2) on the PATH and Python with empy 3.3.4, pexpect an
 ```
 cd firmware
 (cd tools && python run_copy_st_drivers.py -silent)
-(cd mLRS/Common/dronecan && python dronecan_generate_c_library.py -np)
+(cd src/common/dronecan && python dronecan_generate_c_library.py -np)
 python tools/run_make_firmwares.py --nopause
 ```
 

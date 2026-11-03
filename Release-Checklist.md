@@ -5,8 +5,10 @@ a `v*` tag on `main`.
 
 ## Version
 
-- Firmware: `VERSION` and `VERSIONONLYSTR` in `firmware/mLRS/Common/common_conf.h`. `VERSION` is
-  major * 10000 + minor * 100 + patch; a patch of 51 to 63 is release candidate 1 to 13 (10051 is v1.0-RC1).
+- Firmware: `VERSION` and `VERSIONONLYSTR` in `firmware/src/common/common_conf.h`. `VERSION` is
+  major * 10000 + minor * 100 + patch; a patch of 51 to 63 is release candidate 1 to 13 (10051 is v1.0-RC1). On
+  `dev` the string carries `-dev` (`v2.0-dev`), which the tool accepts. `SETUPLAYOUT` changes only with the stored
+  settings' layout: 2.0 is 20000, and a mismatch starts the radio from its defaults.
 - Tool: the version in `tool/package.json`, `tool/src-tauri/tauri.conf.json` and `tool/src-tauri/Cargo.toml` (and
   their lock files), as semver (`1.0.0-rc.1`).
 

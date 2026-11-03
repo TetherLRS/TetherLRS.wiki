@@ -8,19 +8,22 @@ radio, and changing them restarts both. The **Rx** ones are kept in the aircraft
 radio while the link is up.
 
 TetherLRS carries no RC channels: mLRS's RC settings (channel order, failsafe, RC outputs, RSSI and LQ channels) are
-not there.
+not there. The tool shows the 2.0 settings for two receivers, custom plans, the link key and tests under
+**Advanced**: what they do is in [[Advanced Use]].
 
 ## Common (the link)
 
 | Name | Values | Default | What it does |
 |---|---|---|---|
 | Bind Phrase | 6 characters: a to z, 0 to 9, `# . _ -` | set when flashing | Radios with the same phrase connect. It also sets the hopping sequence. |
-| Mode | 50 Hz, 31 Hz, 19 Hz, FLRC, FSK, 19 Hz 7x, 18 Hz, LR | 50 Hz | The air rate. Faster carries more data, slower reaches further. Only the modes both radios can do are offered. |
+| Mode | 50 Hz, 31 Hz, 19 Hz, FLRC, FSK, 19 Hz 7x, 18 Hz, LR, 17 Hz, 8 Hz | 50 Hz | The air rate. Faster carries more data, slower reaches further. Only the modes both radios can do are offered. 17 Hz (LoRa, 250 kHz wide) and 8 Hz (125 kHz) are the narrow modes for a custom plan, below 1 GHz. |
 | RF Band | 2.4, 915 FCC, 868, 433, 70, 866 IN, 915+2.4, 868+2.4 | the board's | The frequency band. The combined ones are for dual band radios. |
 | RF Ortho | off, 1/3, 2/3, 3/3 | off | Splits the band in three so up to three links nearby do not collide. |
 | Privacy | off, lvl 1, lvl 2, lvl 3 | off | Encrypts the data: lvl 1 encryption only, lvl 2 adds authentication, lvl 3 a stronger one. The key is made when the radios bind, from material exchanged in plain text: bind where nobody listens. See [[LEDs and Bind]]. |
-| Region | free, EU | free | **free** applies no limits; **EU** applies the European rules: see [[EU Region]]. |
+| Region | free, EU, custom | free | **free** applies no limits; **EU** applies the European rules: see [[EU Region]]; **custom** runs the plan set under Advanced: see [[Advanced Use]]. |
 | Dyn Power | off, on | on | Each radio lowers its power while the other hears it well; the power setting is the ceiling. See [[Dynamic Power and Downlink]]. |
+| Link Split | balanced, downlink, uplink | balanced | How the data of a cycle is shared: 82 bytes each way, 64 down and 100 up, or 100 down and 64 up. Same air time, same rates. |
+| Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual redund** sends every frame on two channels at once; **auto** picks it when the pair can; **single** keeps the second radio for receiving. **dual band** is the dual band pair, chosen with the band; **dual bonded** is not in 2.0. |
 
 ## Ground radio (Tx)
 
@@ -28,7 +31,7 @@ not there.
 |---|---|---|---|
 | Tx Power | the board's levels | the board's | The ceiling of the ground radio's power. |
 | Tx Diversity | enabled, antenna1, antenna2, r:en t:ant1, r:en t:ant2 | enabled | Which antennas a two-antenna board uses to receive and transmit. |
-| Tx Ser Port | serial, wbridge, serial2, com | serial | Which port carries the data, where the board has more than one. |
+| Tx Ser Port | serial, wbridge, serial2, com, usb | serial | Which port carries the data, where the board has more than one. **usb** is the chip's own USB on ESP32-C3 and S3 boards whose USB pins are free; the command line then stays on the serial pins. |
 | Tx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate of that port, to the ground station. |
 | Tx Ser Port2 | none, serial, wbridge, serial2 | none | A second port for a second ground station program. |
 | Tx Ser Baudrate2 | 57600, 115200, 230400 | 115200 | Its rate. |
@@ -44,9 +47,13 @@ not there.
 |---|---|---|---|
 | Rx Power | the receiver's levels | the receiver's | The ceiling of the aircraft radio's power. |
 | Rx Diversity | as Tx Diversity | enabled | The same for the aircraft radio. |
-| Rx Ser Port | serial, can, canfd | serial | CAN only on boards with DroneCAN. |
+| Rx Ser Port | serial, can, canfd, usb | serial | CAN only on boards with DroneCAN; **usb** on ESP32-C3 and S3 boards whose USB pins are free. |
 | Rx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate to the flight controller. |
 | Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | mavlinkX | What crosses the link. **mavlinkX** is MAVLink compressed on the air; **mavlink** as is; **mspX** for INAV's MSP; **transp.** any data, untouched. |
 | Rx Mav System ID | 51 to 55 | 51 | The system ID of the radios' own MAVLink messages. |
 | Rx Snd RadioStat | off, ardu_1, meth_b | ardu_1 | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4. |
 | Rx Mav Coalesce | off, on | off | When the link falls behind, the newest copy of state messages (attitude, position, status) goes first and older copies are dropped. The ground station may count the dropped ones as lost. |
+| Rx Downlink | as Tx, off | as Tx | **off** keeps this receiver silent: a second receiver beside the one that answers. It cannot be read or changed over the air then. See [[Advanced Use]]. |
+| Rx Ser Out2 | off, tx on rx pin, serial 1 | off | A second TX pin with the serial port's data: the port's own RX pin (ESP32 family, transparent mode only) or the board's second serial pad. |
+| Rx Ser Baudrate2 | 57600, 115200, 230400 | 115200 | Its rate. |
+| Rx Test | off, loopback | off | **loopback** sends what came down back up instead of out of the serial port; the tool's loopback test sets and clears it. |

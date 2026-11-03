@@ -12,6 +12,7 @@
 - [[Flashing and Going Back]]
 
 **Features**
+- [[Advanced Use]]
 - [[Dynamic Power and Downlink]]
 - [[EU Region]]
 - [[Tx Module Screens]]

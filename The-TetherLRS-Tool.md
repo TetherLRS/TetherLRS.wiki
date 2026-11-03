@@ -12,13 +12,15 @@ finds TetherLRS radios on USB serial adapters by itself.
 
 The list of ports, with what the tool knows of each: a TetherLRS ground radio, a receiver, a flight controller.
 Pick the ground radio and **Connect**: the cards show the ground radio, the aircraft radio when the link is up, and the
-link (mode, band, region). **Demo Tx** answers like a TetherLRS ground radio, with no hardware, to try the tool.
+link (mode, band, region, and the radio scheme and link split the pair runs). **Demo Tx** answers like a TetherLRS
+ground radio, with no hardware, to try the tool.
 
 ## Parameters
 
-The settings of both radios, in three groups: **Radio link** (changing these restarts both radios), **Ground radio
-(Tx)** and **Aircraft radio (Rx)** (read from the receiver while it is connected). Only what the hardware allows is
-offered. Every setting is described in [[Parameters]].
+The settings of both radios, in four groups: **Radio link** (changing these restarts both radios), **Ground radio
+(Tx)**, **Aircraft radio (Rx)** (read from the receiver while it is connected) and **Advanced** (link split, radio
+scheme, the receiver's downlink, second serial output and test, the link key and the custom plan: see
+[[Advanced Use]]). Only what the hardware allows is offered. Every setting is described in [[Parameters]].
 
 A receiver alone, with no ground radio near, can also be set directly on its own serial port.
 
@@ -27,6 +29,10 @@ A receiver alone, with no ground radio near, can also be set directly on its own
 Link quality, valid frames, signal, SNR, transmit power and data, both ways, live and as a graph. With the EU region on,
 it also counts the frames the ground radio held back for a busy channel or for the on-time limits: see [[EU Region]].
 
+**Loopback test**: the receiver sends back up what came down, the tool feeds a counted stream for 10 to 60 seconds at
+the rate you choose and reports bytes each way, lost, out of place, and the round trip of the first byte. Nothing
+reaches the flight controller meanwhile. See [[Advanced Use]].
+
 ## Terminal
 
 The ground radio's command line, as text: see [[Command Line]].
@@ -34,6 +40,8 @@ The ground radio's command line, as text: see [[Command Line]].
 ## Firmware
 
 Identify, back up, flash, update and go back. Step by step in [[Getting Started]] and [[Flashing and Going Back]].
+Next to the bind phrase, an optional **link key** (64 hex digits, **New** makes one) goes into the image with it: see
+[[Advanced Use]].
 
 - A radio wired to a flight controller is reached through the flight controller's USB: the tool opens the INAV or
   Betaflight serial passthrough on the UART you choose. It sends only what opens the passthrough and never saves

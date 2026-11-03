@@ -23,6 +23,9 @@ only, from the ground: RTK corrections, commands, missions sent blind.
   ground radio cannot read or change the aircraft radio's settings until the downlink is back on.
 - Use it where the aircraft must not transmit, or to find out whether the aircraft radio disturbs something on board.
 
+A single receiver can also be silent on its own: **Rx Downlink** = off, set on that receiver. The ground radio keeps
+talking to the other receiver bound to it, so two aircraft radios hear one ground radio: see [[Advanced Use]].
+
 ## A transmitter on the aircraft can disturb it
 
 On the bench, a 500 mW receiver antenna next to the servo leads made the ailerons jitter; at 250 mW, or with the

@@ -24,7 +24,9 @@ On the **Firmware** page:
 3. **Back up to a file**. Keep it: it puts the radio back exactly as it was. See [[Flashing and Going Back]].
 4. Choose **Ground radio (Tx)** or **Aircraft radio (Rx)**.
 5. Type a **bind phrase**: six characters, a to z, 0 to 9 and `# . _ -`, or press **Random**. Use the same phrase on
-   both radios: radios with the same phrase find each other, others ignore them.
+   both radios: radios with the same phrase find each other, others ignore them. A **link key** next to it is
+   optional: with encryption on, it keeps the key from resting on the phrase alone; the same one on both radios. See
+   [[Advanced Use]].
 6. Check the board the tool picked from what Identify found, and **Flash**.
 
 Do the other radio the same way, with the other role and the same bind phrase.

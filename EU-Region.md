@@ -1,9 +1,11 @@
 # EU Region
 
-TetherLRS has two regions, set by the **Region** parameter on the ground radio, with the same firmware:
+TetherLRS has three regions, set by the **Region** parameter on the ground radio, with the same firmware:
 
 - **free** (the default): no limits are applied. Where you fly decides what is allowed; that is your responsibility.
 - **EU**: the ground radio and the aircraft radio check the European rules before each transmission.
+- **custom**: a plan of your own, with or without listen before talk and with a power cap of your choice, and no
+  on-time limits: see [[Advanced Use]]. The rules it must follow are yours to know.
 
 ## What EU applies
 
