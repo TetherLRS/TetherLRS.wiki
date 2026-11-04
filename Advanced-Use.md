@@ -80,7 +80,9 @@ too, in one of two ways:
 otherwise; **dual bonded** and **dual redund** ask for one of the two; **single** keeps the second radio for
 receiving only; **dual band** is the dual band pair of mLRS, chosen with the band. A dual band board has one radio
 per band, so it does not take part. The two ends learn each other's radios when they bind: bind again after changing
-a radio. Both radios transmit at the set power: count that where the rules cap the total.
+a radio. Both radios transmit at the set power: count that where the rules cap the total. In the EU on 868 MHz one
+radio sends whatever the scheme, and both receive: the modes there use up the on-time limits with one radio (FSK
+1.8 % per channel of the 2.7 % PSA allows, LR 9.4 % of 10 %), so a second would only have frames held back.
 
 ## Automatic mode
 
