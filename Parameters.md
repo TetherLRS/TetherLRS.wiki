@@ -25,7 +25,7 @@ tests under **Advanced**: what they do is in [[Advanced Use]].
 | Link Split | balanced, downlink, uplink | balanced | How the data of a cycle is shared: 82 bytes each way, 64 down and 100 up, or 100 down and 64 up. Same air time, same rates. |
 | Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual bonded** runs two lanes for twice the data, one frame on both radios while a channel is poor; **dual redund** always sends every frame on two channels; **auto** is bonded when the pair can, with one receiver; **single** keeps the second radio for receiving. **dual band** is the dual band pair, chosen with the band. See [[Advanced Use]]. |
 | Rx Count | 1, 2, 3, 4 | 1 | How many aircraft radios this ground radio serves, each in its own reply slot of the cycle. See [[Advanced Use]]. |
-| RF Band 2 | off, 2.4, 915 FCC, 868, 433, 70, 866 IN | off | With Mode = auto on LR1121 and LR2021 radios: a second band the link may move to when it is faster for its robustness there. See [[Advanced Use]]. |
+| RF Band 2 | off, 2.4, 915 FCC, 868, 433, 70, 866 IN | off | With Mode = auto on LR1121 and LR2021 radios: a second band, above RF Band, the link may move to when it is faster for its robustness there. See [[Advanced Use]]. |
 
 ## Ground radio (Tx)
 

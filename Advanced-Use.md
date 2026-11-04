@@ -109,8 +109,8 @@ robustness: FLRC at 2.4 GHz on an LR2021, or 2.4 GHz at 19 Hz between FSK and 18
 modes. On an LR1121 in the free region, FSK at 868 MHz beats 2.4 GHz LoRa at every rate, so the link stays below
 1 GHz there.
 
-The link starts on the lower of the two bands, which reaches further, and both radios go back there after 5 s
-without a link. RF Band 2 needs Mode = auto, one receiver, the free or EU region and RF Ortho off, and both radios
+RF Band 2 is a band above RF Band: the link starts on RF Band, which reaches further, and both radios go back there
+after 5 s without a link, so a receiver that cannot run RF Band 2 still meets the Tx there. RF Band 2 needs Mode = auto, one receiver, the free or EU region and RF Ortho off, and both radios
 able to run the band; a receiver that cannot keeps the link on RF Band. The Device page shows the band in use
 beside the mode; `stats` ends with `band N`.
 
