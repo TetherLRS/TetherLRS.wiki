@@ -96,8 +96,9 @@ at least 20 s between changes. The power that **Dyn Power** is holding back is c
 back at once.
 
 A change restarts the link in the new mode on both ends, about a second without data; nothing is written to the
-radios' memory. The ground radio sends the change, the aircraft radio answers naming it, and each restarts once the
-other has its message. Without a link both ends take turns, 5 s each (20 frames at the slow modes, 12 s at LR): at
+radios' memory, and nothing else restarts: the command line, SiK and statistics sessions on the serial ports go on,
+and settings changed but not yet saved are kept on both radios. The ground radio sends the change, the aircraft
+radio answers naming it, and each restarts once the other has its message. Without a link both ends take turns, 5 s each (20 frames at the slow modes, 12 s at LR): at
 the starting point, so a change that went wrong heals by itself, and, when the link went in a mode that reaches
 further than the start, back in that mode, so a link lost at range comes back where it reached. The **Device** page shows the mode in use beside *auto*; the command line's `stats` ends with
 `mode N`. With several receivers the mode must be chosen.
