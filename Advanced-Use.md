@@ -97,8 +97,9 @@ back at once.
 
 A change restarts the link in the new mode on both ends, about a second without data; nothing is written to the
 radios' memory. The ground radio sends the change, the aircraft radio answers naming it, and each restarts once the
-other has its message. Without a link for 5 s both ends go back to the starting point, so a change that went wrong
-heals by itself. The **Device** page shows the mode in use beside *auto*; the command line's `stats` ends with
+other has its message. Without a link both ends take turns, 5 s each (20 frames at the slow modes, 12 s at LR): at
+the starting point, so a change that went wrong heals by itself, and, when the link went in a mode that reaches
+further than the start, back in that mode, so a link lost at range comes back where it reached. The **Device** page shows the mode in use beside *auto*; the command line's `stats` ends with
 `mode N`. With several receivers the mode must be chosen.
 
 ## A second band
@@ -112,7 +113,7 @@ modes. On an LR1121 in the free region, FSK at 868 MHz beats 2.4 GHz LoRa at eve
 1 GHz there.
 
 RF Band 2 is a band above RF Band: the link starts on RF Band, which reaches further, and both radios go back there
-after 5 s without a link, so a receiver that cannot run RF Band 2 still meets the Tx there. RF Band 2 needs Mode = auto, one receiver, the free or EU region and RF Ortho off, and both radios
+without a link, so a receiver that cannot run RF Band 2 still meets the Tx there. RF Band 2 needs Mode = auto, one receiver, the free or EU region and RF Ortho off, and both radios
 able to run the band; a receiver that cannot keeps the link on RF Band. The Device page shows the band in use
 beside the mode; `stats` ends with `band N`.
 
