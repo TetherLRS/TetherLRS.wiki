@@ -28,10 +28,11 @@ slot (the reply's air time and 2 ms) for every receiver beyond the first: 50 ms 
 ground radio moves to new data once every connected receiver has acked the last.
 
 1. On the ground radio set **Receivers** (under Advanced) to how many there are, and save.
-2. Give every receiver its slot, 0 up to Receivers minus one: on the **Firmware** page when flashing it (the slot
-   goes into the image with the bind phrase and the link key), with **Reply slot** in its own settings session, or
-   by binding it with the slot chosen (**Bind to slot** on the Device page, `bind = <slot>` on the command line).
-   Two receivers in one slot collide; one beyond the count stays silent.
+2. Give every receiver its slot, 0 up to Receivers minus one: by binding it with the slot chosen (**Bind to slot** on
+   the Device page, `bind = <slot>` on the command line), with **Reply slot** in its own settings session, or on the
+   **Firmware** page when flashing it (the slot and the number of receivers go into the image with the bind phrase
+   and the link key). Any bind gives the receiver the number of receivers; a plain bind keeps its slot, or gives it
+   0 when its slot is past the count. Two receivers in one slot collide; one beyond the count stays silent.
 3. The **Device** page lists them with their link quality and signal. The parameters shown and set are those of the
    **selected** receiver: **Select** changes which (`setrx = <slot>`), and the ground radio reads that one's setup.
 
@@ -41,7 +42,7 @@ the selected receiver. A change of the link's settings (the Radio link and Advan
 **Save** go to every connected receiver at once, so none is left behind; each receiver keeps its own receiver
 settings. Binding one more receiver keeps the encryption material of the first bind, so with Privacy on the
 receivers bound before keep working. With a link key, radios flashed with the same phrase and key pair up without
-binding: flash the fleet, set the slots, done. Several receivers and bonded radios or Mode = auto do not combine:
+binding: flash the fleet with the number of receivers and each one's slot, done. Several receivers and bonded radios or Mode = auto do not combine:
 the scheme falls back to dual redundant, the mode must be chosen.
 
 **Rx Downlink** = off still works for a receiver that only listens, beside the ones that answer; a silent receiver
