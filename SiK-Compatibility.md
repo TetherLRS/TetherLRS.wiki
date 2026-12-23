@@ -48,7 +48,7 @@ fixed values and accept only those.
 | S7 | OPPRESEND | fixed: 0 |
 | S8, S9 | MIN_FREQ, MAX_FREQ | the band in use, in kHz, read only |
 | S10 | NUM_CHANNELS | the number of hopping channels, read only |
-| S11 | DUTY_CYCLE | 100, or 10 in the LR mode with the EU region, read only |
+| S11 | DUTY_CYCLE | 100, or 10 at XLong with the EU region, read only |
 | S12 | LBT_RSSI | 1 with the EU region, else 0, read only |
 | S13, S14 | MANCHESTER, RTSCTS | fixed: 0 |
 | S15 | MAX_WINDOW | the frame period in ms, read only |

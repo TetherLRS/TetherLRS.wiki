@@ -24,8 +24,8 @@
 
 ## The tool does not find the radio
 
-- A receiver on its own serial port: switch its ground radio off. While linked in transp. or mspX mode it takes what the
-  tool sends as data for the link, not as commands.
+- A receiver on its own serial port with firmware before 2.0: switch its ground radio off. While linked in transp. or
+  mspX mode it takes what the tool sends as data for the link, not as commands. From 2.0 the tool finds it either way.
 - A receiver as ground radio needs a USB serial adapter with its driver (CP210x, CH340, FTDI).
 - Another program holds the port (a ground station, a terminal): close it, or disconnect there first.
 - A radio on a flight controller is reached through the flight controller's port: pick it and the UART on the

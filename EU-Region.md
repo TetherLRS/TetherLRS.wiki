@@ -12,10 +12,10 @@ TetherLRS has three regions, set by the **Region** parameter on the ground radio
 - **863 to 869.2 MHz**, ETSI EN 300 220-2 V3.3.1, polite spectrum access: each radio listens for at least 160 us and
   transmits only if the channel is below the clear channel threshold; it stays off a frequency for at least 100 ms
   after using it, and uses each channel at most 100 s per hour.
-- **869.4 to 869.65 MHz** (band O, the LR mode): at most 10 % duty cycle per hour, no listening needed.
+- **869.4 to 869.65 MHz** (band O, XLong): at most 10 % duty cycle per hour, no listening needed.
 - **2.4 GHz**, ETSI EN 300 328: listen before talk above 10 mW, with ExpressLRS's thresholds.
 - **Bands**: only 2.4 GHz and 868 MHz are offered.
-- **Power ceiling**: 25 mW (14 dBm) at 863 to 868.6 MHz, 500 mW (27 dBm) in the LR mode at 869.4 to 869.65 MHz,
+- **Power ceiling**: 25 mW (14 dBm) at 863 to 868.6 MHz, 500 mW (27 dBm) with XLong at 869.4 to 869.65 MHz,
   100 mW e.i.r.p. at 2.4 GHz (18 dBm, counting a 2 dBi antenna). The power levels above are not offered. With a
   higher gain antenna, lower the power yourself.
 
@@ -25,9 +25,12 @@ The on-time limits are kept as budgets that start empty at power up, so restarti
 
 A frame held back for a busy channel or for an on-time limit is simply not sent; the link carries on with the next
 one. The tool's **Link** page counts them: channel busy, and on-time limits. A few now and then are normal; many mean
-a crowded channel, or a mode too fast for the limits.
+a crowded channel, or a speed too high for the limits.
 
-The SiK registers reflect it: `DUTY_CYCLE` reads 10 in the LR mode with EU, `LBT_RSSI` reads 1 with EU.
+At 868 MHz the EU region offers three speeds, made for these limits: **Fast** (4.1 kB/s), **Long** (1.5 kB/s) and
+**XLong** (0.15 kB/s, up to 500 mW).
+
+The SiK registers reflect it: `DUTY_CYCLE` reads 10 at XLong with EU, `LBT_RSSI` reads 1 with EU.
 
 ## What it is not
 

@@ -9,7 +9,7 @@ Every cycle of the link is one frame down (ground to aircraft) and one frame up.
 amount of data. **Link Split** moves bytes from one direction to the other, with the same air time and the same
 rates:
 
-| Link Split | Down, bytes per frame | Up, bytes per frame | At 50 Hz |
+| Link Split | Down, bytes per frame | Up, bytes per frame | At Fast |
 |---|---|---|---|
 | balanced (default) | 82 | 82 | 4100 B/s each way |
 | downlink | 64 | 100 | 3200 down, 5000 up: telemetry, video stats |
@@ -24,7 +24,7 @@ A ground radio serves up to four aircraft radios at once: a GPS base's RTK corre
 station talking to several aircraft. Every receiver answers in its own **slot** of the cycle: the ground radio's
 frame goes to all of them, then each one replies in turn, 1 ms plus its slot after the frame. The cycle grows by one
 slot (the reply's air time and 2 ms) for every receiver beyond the first: 50 ms instead of 20 with four receivers at
-50 Hz, 131 ms instead of 53 at 19 Hz. Each receiver has its own ARQ: what it misses is sent again to it, and the
+Fast, 131 ms instead of 53 at Long. Each receiver has its own ARQ: what it misses is sent again to it, and the
 ground radio moves to new data once every connected receiver has acked the last.
 
 1. On the ground radio set **Receivers** (under Advanced) to how many there are, and save.
@@ -81,42 +81,41 @@ otherwise; **dual bonded** and **dual redund** ask for one of the two; **single*
 receiving only; **dual band** is the dual band pair of mLRS, chosen with the band. A dual band board has one radio
 per band, so it does not take part. The two ends learn each other's radios when they bind: bind again after changing
 a radio. Both radios transmit at the set power: count that where the rules cap the total. In the EU on 868 MHz one
-radio sends whatever the scheme, and both receive: the modes there use up the on-time limits with one radio (FSK
-1.8 % per channel of the 2.7 % PSA allows, LR 9.4 % of 10 %), so a second would only have frames held back.
+radio sends whatever the scheme, and both receive: the speeds there use up the on-time limits with one radio (Fast
+1.8 % per channel of the 2.7 % PSA allows, XLong 9.4 % of 10 %), so a second would only have frames held back.
 
-## Automatic mode
+## Automatic speed
 
-**Mode** = auto lets the ground radio pick the air rate from the link. The modes both radios can run form a ladder,
-fastest first, where each next step is slower and more robust: a mode that gives up rate without buying robustness
-is left out (19 Hz 7x beside 19 Hz, 18 Hz beside 19 Hz, LR beside 8 Hz outside the EU). The link starts at 19 Hz, or
-at the mode closest to it in robustness where there is no 19 Hz (18 Hz on 868 MHz in the EU). It steps up while the
+**Mode** = Auto lets the ground radio pick the speed from the link. The speeds both radios can run form a ladder,
+fastest first, where each next step is slower and more robust: one that gives up rate without buying robustness is
+left out (Long 7x beside Long). The link starts at Long. It steps up while the
 weaker end hears the other 10 dB above what the faster step needs and both link qualities are at 97 % for 10 s, and
-steps down when a link quality is under 85 % or the signal under 5 dB over the current mode's sensitivity for 3 s;
+steps down when a link quality is under 85 % or the signal under 5 dB over what the current speed needs for 3 s;
 at least 20 s between changes. The power that **Dyn Power** is holding back is counted as margin, since it comes
 back at once.
 
-A change restarts the link in the new mode on both ends, about a second without data; nothing is written to the
+A change restarts the link at the new speed on both ends, about a second without data; nothing is written to the
 radios' memory, and nothing else restarts: the command line, SiK and statistics sessions on the serial ports go on,
 and settings changed but not yet saved are kept on both radios. The ground radio sends the change, the aircraft
-radio answers naming it, and each restarts once the other has its message. Without a link both ends take turns, 5 s each (20 frames at the slow modes, 12 s at LR): at
-the starting point, so a change that went wrong heals by itself, and, when the link went in a mode that reaches
-further than the start, back in that mode, so a link lost at range comes back where it reached. The **Device** page shows the mode in use beside *auto*; the command line's `stats` ends with
-`mode N`. With several receivers the mode must be chosen.
+radio answers naming it, and each restarts once the other has its message. Without a link both ends take turns, 5 s each (12 s at the EU's XLong): at
+the starting point, so a change that went wrong heals by itself, and, when the link went at a speed that reaches
+further than the start, back at that speed, so a link lost at range comes back where it reached. The **Device** page shows the speed in use beside *Auto*; the command line's `stats` ends with
+`mode N`. With several receivers the speed must be chosen.
 
 ## A second band
 
-On radios that run both 2.4 GHz and a band below 1 GHz (LR1121 and LR2021 boards), **RF Band 2** lets Mode = auto
+On radios that run both 2.4 GHz and a band below 1 GHz (LR1121 and LR2021 boards), **RF Band 2** lets Mode = Auto
 move the link to a second band and back. The ladder then holds the steps of both bands, each with its link budget:
-the power the region allows on that band, the mode's sensitivity, and the extra path loss of the higher band, about
+the power the region allows on that band, the speed's sensitivity, and the extra path loss of the higher band, about
 9 dB for 2.4 GHz over 868 or 915 MHz. A step on the other band joins the ladder only where it is faster for its
-robustness: FLRC at 2.4 GHz on an LR2021, or 2.4 GHz at 19 Hz between FSK and 18 Hz in the EU, where 868 MHz has few
-modes. On an LR1121 in the free region, FSK at 868 MHz beats 2.4 GHz LoRa at every rate, so the link stays below
+robustness: Turbo at 2.4 GHz on an LR2021, or Long at 2.4 GHz between Fast and Long at 868 MHz in the EU, where that
+band has few speeds. On an LR1121 in the free region, Fast at 868 MHz beats 2.4 GHz LoRa at every speed, so the link stays below
 1 GHz there.
 
 RF Band 2 is a band above RF Band: the link starts on RF Band, which reaches further, and both radios go back there
-without a link, so a receiver that cannot run RF Band 2 still meets the Tx there. RF Band 2 needs Mode = auto, one receiver, the free or EU region and RF Ortho off, and both radios
+without a link, so a receiver that cannot run RF Band 2 still meets the Tx there. RF Band 2 needs Mode = Auto, one receiver, the free or EU region and RF Ortho off, and both radios
 able to run the band; a receiver that cannot keeps the link on RF Band. The Device page shows the band in use
-beside the mode; `stats` ends with `band N`.
+beside the speed; `stats` ends with `band N`.
 
 A dual band pair (RF Band = 915+2.4 or 868+2.4) is something else: every frame goes out on both bands at once, and
 the receiver takes whichever arrives.
@@ -125,20 +124,20 @@ the receiver takes whichever arrives.
 
 **Region** = custom runs a plan you set, for places with their own rules, a competition that assigns a slice of a
 band, or a quiet corner found with a spectrum scan: a centre frequency, a span, listen before talk or not, and a
-power cap. The channels are the air mode's bandwidth across the span: 500 kHz in the 31 and 19 Hz modes, 250 kHz
-in **17 Hz**, 125 kHz in **8 Hz** (the two narrow modes 2.0 adds for this, LoRa SF5 at BW250 and BW125, sub-GHz
-only), 800 kHz at 2.4 GHz.
+power cap. The channels are as wide as the speed's signal, across the span: 500 kHz with Medium and Long, 250 kHz
+with **Long+**, 125 kHz with **XLong** (the two narrow speeds 2.0 adds for this, below 1 GHz only), 800 kHz at
+2.4 GHz.
 
-An example: an event gives you 910.0 to 910.5 MHz. On the 915 MHz band, set Mode = 17 Hz and the plan 910250 kHz
+An example: an event gives you 910.0 to 910.5 MHz. On the 915 MHz band, set Mode = Long+ and the plan 910250 kHz
 centre, 500 kHz span, listen before talk, 20 dBm: two channels of 250 kHz, each listened on before every frame. With
-Mode = 8 Hz the same span holds four of 125 kHz.
+Mode = XLong the same span holds four of 125 kHz.
 
 The plan is set once on the ground radio (the Advanced section, or `customplan = 910250/500/1/20`), saved with the
 parameters, and travels to the aircraft radio with the bind and with every change. It must lie inside the band the
-pair runs. The listening threshold follows the mode's bandwidth as EN 300 220-2 gives it; the on-time limits of the
+pair runs. The listening threshold follows the channel's width as EN 300 220-2 gives it; the on-time limits of the
 EU region do not apply: the local rules are yours to follow. So a custom plan is not the way into 869.4 to
-869.65 MHz at 500 mW in Europe, where a radio may be on the air at most 10 % of the time: the 8 Hz mode is, at each end,
-for 44 % of it. The LR mode of the [[EU Region]] keeps that limit.
+869.65 MHz at 500 mW in Europe, where a radio may be on the air at most 10 % of the time: this XLong is, at each end,
+for 44 % of it. The XLong of the [[EU Region]] is another one, which keeps that limit.
 
 ## The link key
 
