@@ -5,8 +5,10 @@ power it from the flight controller, and set that UART to MAVLink telemetry. The
 115200 baud by default (**Rx Ser Baudrate**: 57600, 115200 or 230400); the flight controller must use the same rate.
 115200 carries every mode: the radio link carries less than that.
 
-The aircraft radio's **Rx Ser Link Mode** decides what it expects on that UART: `mavlinkX` (the default) and `mavlink`
-for MAVLink, `mspX` for MSP, `transp.` for anything else. See [[Parameters]].
+The aircraft radio's **Rx Ser Link Mode** decides what it expects on that UART. `transp.` (the default) carries any data
+as it is, MAVLink included. For MAVLink choose `mavlinkX`: it compresses the messages on the air and tells the autopilot
+to slow down when the link is full (`mavlink` does only the latter). `mspX` is for MSP. In those three modes anything
+that is not of the chosen protocol is dropped. See [[Parameters]].
 
 ## INAV
 
@@ -22,13 +24,13 @@ Tested: INAV with the BAYCKRC UR500 as aircraft radio and Kite as ground station
 ## ArduPilot
 
 - `SERIALx_PROTOCOL = 2` (MAVLink 2), `SERIALx_BAUD = 115` for the UART.
-- ArduPilot slows its streams when the radio says its buffer is filling (RADIO_STATUS): the aircraft radio sends it
-  by default (**Rx Snd RadioStat** = `ardu_1`).
+- ArduPilot slows its streams when the radio says its buffer is filling (RADIO_STATUS): in the MAVLink modes the
+  aircraft radio sends it by default (**Rx Snd RadioStat** = `ardu_1`).
 
 ## PX4
 
 - `MAV_x_CONFIG` on the UART's port, `SER_TELx_BAUD = 115200`.
-- PX4 reads the radio's buffer from RADIO_STATUS in its own way: set **Rx Snd RadioStat** = `meth_b`.
+- PX4 reads the radio's buffer from RADIO_STATUS in its own way: in the MAVLink modes set **Rx Snd RadioStat** = `meth_b`.
 
 ## MAVLink system ID
 
@@ -37,5 +39,5 @@ radios do (**Rx Mav System ID**, 51 to 55). Change it only if another device on 
 
 ## Other flight controllers and data
 
-With **Rx Ser Link Mode** = `transp.`, TetherLRS carries any serial data both ways: RTK corrections, a companion
+With **Rx Ser Link Mode** = `transp.`, the default, TetherLRS carries any serial data both ways: RTK corrections, a companion
 computer's link, a custom protocol.

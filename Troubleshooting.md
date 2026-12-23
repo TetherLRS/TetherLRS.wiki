@@ -16,13 +16,16 @@
 - Is the link up? (Device page, LED steady.)
 - The flight controller's UART set to MAVLink telemetry at the aircraft radio's baud rate (115200 by default)? See
   [[Flight Controller Setup]].
-- **Rx Ser Link Mode** matching what the flight controller sends: mavlink or mavlinkX for MAVLink, mspX for MSP.
+- **Rx Ser Link Mode** matching what the flight controller sends: transp. for anything, mavlink or mavlinkX for MAVLink
+  only, mspX for MSP only.
 - The ground station program at the ground radio's baud rate (115200 by default).
 - **QGroundControl** grabs the port at 57600 as a SiK radio: turn off AutoConnect for SiK radios and add a serial link
   at 115200. See [[Ground Station Setup]].
 
 ## The tool does not find the radio
 
+- A receiver on its own serial port: switch its ground radio off. While linked in transp. or mspX mode it takes what the
+  tool sends as data for the link, not as commands.
 - A receiver as ground radio needs a USB serial adapter with its driver (CP210x, CH340, FTDI).
 - Another program holds the port (a ground station, a terminal): close it, or disconnect there first.
 - A radio on a flight controller is reached through the flight controller's port: pick it and the UART on the

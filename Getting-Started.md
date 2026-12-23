@@ -34,7 +34,8 @@ Do the other radio the same way, with the other role and the same bind phrase.
 ## 3. The aircraft radio
 
 Wire the receiver's serial port to a free UART of the flight controller, as you would an ExpressLRS receiver, and set
-that UART to MAVLink telemetry at 115200 baud. Details for INAV, ArduPilot and PX4: [[Flight Controller Setup]].
+that UART to MAVLink telemetry at 115200 baud. The link carries it as it is; for an autopilot, set **Rx Ser Link Mode**
+to `mavlinkX` on the tool's Parameters page. Details for INAV, ArduPilot and PX4: [[Flight Controller Setup]].
 
 ## 4. The ground radio
 

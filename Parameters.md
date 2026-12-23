@@ -51,7 +51,7 @@ tests under **Advanced**: what they do is in [[Advanced Use]].
 | Rx Diversity | as Tx Diversity | enabled | The same for the aircraft radio. |
 | Rx Ser Port | serial, can, canfd, usb | serial | CAN only on boards with DroneCAN; **usb** on ESP32-C3 and S3 boards whose USB pins are free. |
 | Rx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate to the flight controller. |
-| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | mavlinkX | What crosses the link. **mavlinkX** is MAVLink compressed on the air; **mavlink** as is; **mspX** for INAV's MSP; **transp.** any data, untouched. |
+| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlinkX** is MAVLink compressed on the air; **mavlink** as is; **mspX** for INAV's MSP. The last three drop whatever is not of their protocol. |
 | Rx Mav System ID | 51 to 55 | 51 | The system ID of the radios' own MAVLink messages. |
 | Rx Snd RadioStat | off, ardu_1, meth_b | ardu_1 | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4. |
 | Rx Mav Coalesce | off, on | off | When the link falls behind, the newest copy of state messages (attitude, position, status) goes first and older copies are dropped. The ground station may count the dropped ones as lost. |
