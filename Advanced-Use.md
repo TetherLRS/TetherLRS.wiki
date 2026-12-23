@@ -129,14 +129,16 @@ power cap. The channels are the air mode's bandwidth across the span: 500 kHz in
 in **17 Hz**, 125 kHz in **8 Hz** (the two narrow modes 2.0 adds for this, LoRa SF5 at BW250 and BW125, sub-GHz
 only), 800 kHz at 2.4 GHz.
 
-An example: in the UK, 869.4 to 869.65 MHz may be used at 500 mW e.r.p. with listen before talk. On the 868 MHz
-band, set Mode = 8 Hz and the plan 869525 kHz centre, 250 kHz span, listen before talk, 27 dBm: two channels of
-125 kHz, each listened on before every frame. With Mode = 17 Hz the same span holds one 250 kHz channel.
+An example: an event gives you 910.0 to 910.5 MHz. On the 915 MHz band, set Mode = 17 Hz and the plan 910250 kHz
+centre, 500 kHz span, listen before talk, 20 dBm: two channels of 250 kHz, each listened on before every frame. With
+Mode = 8 Hz the same span holds four of 125 kHz.
 
-The plan is set once on the ground radio (the Advanced section, or `customplan = 869525/250/1/27`), saved with the
+The plan is set once on the ground radio (the Advanced section, or `customplan = 910250/500/1/20`), saved with the
 parameters, and travels to the aircraft radio with the bind and with every change. It must lie inside the band the
 pair runs. The listening threshold follows the mode's bandwidth as EN 300 220-2 gives it; the on-time limits of the
-EU region do not apply: the local rules are yours to follow.
+EU region do not apply: the local rules are yours to follow. So a custom plan is not the way into 869.4 to
+869.65 MHz at 500 mW in Europe, where a radio may be on the air at most 10 % of the time: the 8 Hz mode is, at each end,
+for 44 % of it. The LR mode of the [[EU Region]] keeps that limit.
 
 ## The link key
 
