@@ -12,13 +12,13 @@ finds TetherLRS radios on USB serial adapters by itself.
 
 The list of ports, with what the tool knows of each: a TetherLRS ground radio, a receiver, a flight controller.
 Pick the ground radio and **Connect**: the cards show the ground radio, the aircraft radio when the link is up, and the
-link (mode, band, region, and the radio scheme and link split the pair runs). **Demo Tx** answers like a TetherLRS
+link (mode, band, region, and the radio scheme the pair runs). **Demo Tx** answers like a TetherLRS
 ground radio, with no hardware, to try the tool.
 
 ## Parameters
 
 The settings of both radios, in four groups: **Radio link** (changing these restarts both radios), **Ground radio
-(Tx)**, **Aircraft radio (Rx)** (read from the receiver while it is connected) and **Advanced** (link split, radio
+(Tx)**, **Aircraft radio (Rx)** (read from the receiver while it is connected) and **Advanced** (radio
 scheme, the number of receivers and a receiver's slot, the receiver's downlink, second serial output and test, the
 link key and the custom plan: see [[Advanced Use]]). Only what the hardware allows is offered; a **?** beside a
 setting explains it. Every setting is described in [[Parameters]].

@@ -3,20 +3,27 @@
 What 2.0 adds beyond a plain pair of modems. All of it is set on the tool's **Parameters** page under **Advanced**,
 or with the ground radio's [[Command Line]]; the defaults keep the behaviour of 1.0.
 
-## Link split
+## How the two directions share the link
 
-Every cycle of the link is one frame down (ground to aircraft) and one frame up. In 1.0 both carried the same
-amount of data. **Link Split** moves bytes from one direction to the other, with the same air time and the same
-rates:
+Every cycle of the link is one frame from the ground and the aircraft's answer. A frame is as long as the data in it,
+and what one end does not use the other gets, cycle by cycle, with nothing to set:
 
-| Link Split | Down, bytes per frame | Up, bytes per frame | At Fast |
-|---|---|---|---|
-| balanced (default) | 82 | 82 | 4100 B/s each way |
-| downlink | 64 | 100 | 3200 down, 5000 up: telemetry, video stats |
-| uplink | 100 | 64 | 5000 down, 3200 up: RTK corrections, commands |
+| At Fast | Ground to aircraft | Aircraft to ground |
+|---|---|---|
+| data one way only | up to 8.2 kB/s | or up to 8.2 kB/s |
+| data both ways | 4.1 kB/s | 4.1 kB/s |
 
-"Up" is what the aircraft sends. The setting is common to the pair; the ground radio sends it to the aircraft radio
-and both restart. The tool's **Device** page shows which split the pair runs.
+So a mission upload or a log download runs at up to twice the speed in the [[Parameters]] table, and telemetry with
+an occasional command gets nearly all of the link. Frames longer than half a cycle go only while the link is good:
+eight frames in a row have to arrive first, and one lost brings the short ones back.
+
+What does not arrive is sent again. In transparent mode it goes on until it arrives or the link drops, so no byte is
+missing and none changes place, at the price of a delay while the link is poor; with several receivers or bonded
+radios a packet is given up after nine tries, not to hold up the others. MAVLink and MSP messages get old: after two
+to four tries, fewer when the link is poor, the newer ones go first.
+
+Each direction keeps its half, always, with **Long 7x**, with several receivers, with bonded or dual band radios, and
+below 1 GHz with Region = EU, whose rules count each radio's time on the air.
 
 ## Several receivers on one ground radio
 
@@ -143,7 +150,8 @@ for 44 % of it. The XLong of the [[EU Region]] is another one, which keeps that 
 
 With **Privacy** on, the key the radios encrypt with is made from the bind phrase and what the radios exchange when
 they bind, in plain text. A **link key** adds 32 bytes that never go over the air: both radios must hold the same
-one, or they do not connect.
+one, or they do not connect. With Privacy off, or on a ground radio that cannot encrypt (ESP8266 and ESP8285, STM32
+other than the G4), the key does nothing, and the tool and the command line say so.
 
 - The tool makes one (**New** under Advanced, or on the **Firmware** page next to the bind phrase) and sets it on
   the connected radio; **Save** keeps it. The other radio takes the same key when it is flashed with it, or in its
@@ -160,7 +168,7 @@ radio's data port for 10 to 60 seconds at the rate you choose, and reports what 
 out of place, and the round trip of the first byte; then it sets the receiver back. With a flight controller wired
 to the receiver, nothing reaches it meanwhile.
 
-Use it to measure a link, a split or a plan before a flight. Feeding more than the uplink carries shows as lost
+Use it to measure a link or a plan before a flight. Feeding more than the uplink carries shows as lost
 bytes: the receiver's buffer holds 512 bytes.
 
 ## USB as the data port

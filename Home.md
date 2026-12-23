@@ -27,7 +27,8 @@ the mLRS STM32 boards. Read the
 
 ## Features
 
-- [[Advanced Use]]: link split, several receivers on one ground radio, two radios bonded or redundant, automatic
+- [[Advanced Use]]: how the two directions share the link, several receivers on one ground radio, two radios bonded
+  or redundant, automatic
   mode and band, a frequency plan of your own, the link key, a second serial output, USB as the data port, the
   loopback test.
 - [[Dynamic Power and Downlink]]: power that follows the link, and a silent aircraft radio.

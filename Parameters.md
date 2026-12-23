@@ -22,18 +22,18 @@ tests under **Advanced**: what they do is in [[Advanced Use]].
 | Privacy | off, lvl 1, lvl 2, lvl 3 | off | Encrypts the data: lvl 1 encryption only, lvl 2 adds authentication, lvl 3 a stronger one. The key is made when the radios bind, from material exchanged in plain text: bind where nobody listens. See [[LEDs and Bind]]. |
 | Region | free, EU, custom | free | **free** applies no limits; **EU** applies the European rules: see [[EU Region]]; **custom** runs the plan set under Advanced: see [[Advanced Use]]. |
 | Dyn Power | off, on | on | Each radio lowers its power while the other hears it well; the power setting is the ceiling. See [[Dynamic Power and Downlink]]. |
-| Link Split | balanced, downlink, uplink | balanced | How the data of a cycle is shared: 82 bytes each way, 64 down and 100 up, or 100 down and 64 up. Same air time, same rates. |
 | Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual bonded** runs two lanes for twice the data, one frame on both radios while a channel is poor; **dual redund** always sends every frame on two channels; **auto** is bonded when the pair can, with one receiver; **single** keeps the second radio for receiving. **dual band** is the dual band pair, chosen with the band. See [[Advanced Use]]. |
 | Rx Count | 1, 2, 3, 4 | 1 | How many aircraft radios this ground radio serves, each in its own reply slot of the cycle. See [[Advanced Use]]. |
 | RF Band 2 | off, 2.4, 915 US, 868, 433, 430 ham, 866 IN | off | With Mode = Auto on LR1121 and LR2021 radios: a second band, above RF Band, the link may move to when it is faster for its robustness there. See [[Advanced Use]]. |
 
 ### Speeds
 
-The rates are for one radio on each end and one receiver, each way.
+The rates are for one radio on each end and one receiver, with data both ways. With data one way only it is up to
+twice that (13 kB/s at Turbo): see [[Advanced Use]].
 
 | Name | Data each way | Signal needed | On the air | 1.0 called it |
 |---|---|---|---|---|
-| Turbo | 9.1 kB/s | -104 dBm | FLRC, 2.4 GHz only | FLRC |
+| Turbo | 11 kB/s | -104 dBm | FLRC, 2.4 GHz only | FLRC |
 | Fast | 4.1 kB/s | -105 dBm | LoRa at 2.4 GHz, FSK below 1 GHz | 50 Hz, FSK |
 | Medium | 2.5 kB/s | -108 dBm | LoRa | 31 Hz |
 | Long | 1.6 kB/s | -112 dBm | LoRa | 19 Hz |
