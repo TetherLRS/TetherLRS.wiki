@@ -1,6 +1,6 @@
 # Tx Module Screens
 
-An ExpressLRS Tx module with a screen shows the link and the aircraft on it, and its joystick changes settings.
+An ExpressLRS Tx module with a screen shows the link and what the autopilot tells on it, and its joystick changes settings.
 The screens ExpressLRS supports all work: 128x64 OLEDs on I2C or SPI, and the 80x160 colour TFT (which shows the same
 picture in its middle).
 
@@ -25,7 +25,7 @@ A screen without a joystick (the DIY TTGO V2) shows the main pages in turn, four
 | Page | What it shows |
 |---|---|
 | **Link** | Mode, the power of both radios, RSSI and LQ both ways. |
-| **Aircraft** | Read from the autopilot's MAVLink: which autopilot and vehicle, ARMED or safe, battery voltage, current and charge left, GPS fix and satellites, height and ground speed, and how fresh the telemetry is (MAVLink LQ, or how long since the last heartbeat). Needs **Rx Ser Link Mode** = mavlink or mavlinkX. |
+| **Autopilot** | Read from its MAVLink: which autopilot and vehicle, ARMED or safe, battery voltage, current and charge left, GPS fix and satellites, height and ground speed, and how fresh the telemetry is (MAVLink LQ, or how long since the last heartbeat). Needs **Rx Ser Link Mode** = mavlink or mavlinkX. |
 | **Session** | Time on the current link, links lost since power up, data sent and received, time since power up. |
 | **Radio** | Mode and receiver sensitivity, the power of both radios, diversity. |
 | **Data** | Which antenna each radio uses to send and receive, and the bytes per second both ways. |

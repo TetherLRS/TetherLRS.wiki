@@ -6,7 +6,7 @@ Everything happens on the tool's **Firmware** page, in the radio's ROM bootloade
 
 - **Identify** reads what the radio runs. A TetherLRS radio keeps running. ExpressLRS restarts to say what it is; an
   ESP32 with ExpressLRS can be read only from its bootloader: hold its boot button while powering it, then Identify.
-- **Connect** takes it into the bootloader. A TetherLRS radio goes there by command, no button needed; an aircraft
+- **Connect** takes it into the bootloader. A TetherLRS radio goes there by command, no button needed; a
   radio from 2.0 on also while its ground radio is on, before 2.0 only with the ground radio off.
 - **Back up to a file**: the whole flash, ExpressLRS binding and settings included. Do it before the first TetherLRS.
 - **Flash** writes TetherLRS, with the role and the bind phrase you chose. The bind phrase is written into this flash
@@ -31,13 +31,13 @@ The firmware that runs stays whole until the new one does:
 The tool waits for the radio to come back and tells which version it runs. After an update that was cut off, press
 Identify and then Restart, or power the radio off and on.
 
-### The aircraft radio over the link
+### The receiver over the link
 
-With both radios on 2.0 the aircraft radio can be updated through the ground radio, with the aircraft closed:
+With both radios on 2.0 the receiver can be updated through the ground radio, without a cable to it:
 
-1. **With the aircraft on the ground**: the link stands still for a few seconds at the beginning and at the end.
-2. Connect the ground radio on the Device page and wait until the aircraft radio is connected.
-3. On the Firmware page pick the aircraft radio, listed as **Over the link**, and press **Update**.
+1. **Not while you need the link**: it stands still for a few seconds at the beginning and at the end.
+2. Connect the ground radio on the Device page and wait until the receiver is connected.
+3. On the Firmware page pick the receiver, listed as **Over the link**, and press **Update**.
 
 It takes about a minute in Fast and longer in the slower modes; the settings stay. If the link drops or you press Stop, press
 Update again and it goes on where it was. The receiver starts the new firmware only when it is whole and for this board. If the

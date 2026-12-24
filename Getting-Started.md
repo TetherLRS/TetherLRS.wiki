@@ -1,6 +1,6 @@
 # Getting Started
 
-You need two radios: a **ground radio** (Tx), plugged into the computer, and an **aircraft radio** (Rx), on a flight
+You need two radios: a **ground radio** (Tx), plugged into the computer, and a **receiver** (Rx), on a flight
 controller UART. Almost any ExpressLRS receiver can be either; an ExpressLRS Tx module can be the ground radio. Both
 must use the same frequency band: two 2.4 GHz radios, two 900 MHz radios, or a dual band radio with either.
 
@@ -22,7 +22,7 @@ On the **Firmware** page:
 1. Pick the radio and press **Identify**. The tool reads what runs on it: ExpressLRS, mLRS or TetherLRS.
 2. **Connect** takes it into its bootloader.
 3. **Back up to a file**. Keep it: it puts the radio back exactly as it was. See [[Flashing and Going Back]].
-4. Choose **Ground radio (Tx)** or **Aircraft radio (Rx)**.
+4. Choose **Ground radio (Tx)** or **Receiver (Rx)**.
 5. Type a **bind phrase**: six characters, a to z, 0 to 9 and `# . _ -`, or press **Random**. Use the same phrase on
    both radios: radios with the same phrase find each other, others ignore them. A **link key** next to it is
    optional: with encryption on, it keeps the key from resting on the phrase alone; the same one on both radios. See
@@ -31,7 +31,7 @@ On the **Firmware** page:
 
 Do the other radio the same way, with the other role and the same bind phrase.
 
-## 3. The aircraft radio
+## 3. The receiver
 
 Wire the receiver's serial port to a free UART of the flight controller, as you would an ExpressLRS receiver, and set
 that UART to MAVLink telemetry at 115200 baud. The link carries it as it is; for an autopilot, set **Rx Ser Link Mode**

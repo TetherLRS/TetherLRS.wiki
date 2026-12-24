@@ -19,10 +19,10 @@ tool writes the bind phrase into the radio when flashing (see [[Getting Started]
 it, the encryption works without binding too, and with several receivers the slot goes in the same way.
 
 **Binding** is for when they do not share their settings, or for the encryption key of [[Privacy|Parameters]]: the
-ground radio sends the link settings (bind phrase, mode, band and the rest of the Common parameters) to the aircraft
-radio, which keeps them.
+ground radio sends the link settings (bind phrase, mode, band and the rest of the Common parameters) to the receiver
+, which keeps them.
 
-1. Put the aircraft radio into bind: hold its button for more than 4 seconds. The LED blinks fast.
+1. Put the receiver into bind: hold its button for more than 4 seconds. The LED blinks fast.
 2. Start binding on the ground radio: `bind` on its [[Command Line]], **Bind** in the actions of a
    [[Tx module screen|Tx Module Screens]], or holding its button for more than 4 seconds.
 3. When they are bound, both restart and connect.

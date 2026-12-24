@@ -16,17 +16,17 @@ The **Link** page and the [[Tx Module Screens]] show the power each radio uses r
 
 ## Downlink off
 
-With **Tx Downlink** = off, the aircraft radio stays silent: it receives, but does not transmit. Data then goes one way
+With **Tx Downlink** = off, the receiver stays silent: it receives, but does not transmit. Data then goes one way
 only, from the ground: RTK corrections, commands, missions sent blind.
 
-- The ground radio no longer hears the aircraft radio: no telemetry, no link statistics from the aircraft, and the
-  ground radio cannot read or change the aircraft radio's settings until the downlink is back on.
-- Use it where the aircraft must not transmit, or to find out whether the aircraft radio disturbs something on board.
+- The ground radio no longer hears the receiver: no telemetry, no link statistics from it, and the
+  ground radio cannot read or change the receiver's settings until the downlink is back on.
+- Use it where nothing on board may transmit, or to find out whether the receiver disturbs something on board.
 
 A single receiver can also be silent on its own: **Rx Downlink** = off, set on that receiver. The ground radio keeps
-talking to the other receiver bound to it, so two aircraft radios hear one ground radio: see [[Advanced Use]].
+talking to the other receiver bound to it, so two receivers hear one ground radio: see [[Advanced Use]].
 
-## A transmitter on the aircraft can disturb it
+## A transmitter can disturb what is beside it
 
 On the bench, a 500 mW receiver antenna next to the servo leads made the ailerons jitter; at 250 mW, or with the
 ground radio at 1 W, they were still. Check every installation on the ground, at the highest power it will use in the

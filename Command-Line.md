@@ -8,7 +8,7 @@ Lines end with Enter.
 | Command | What it does |
 |---|---|
 | `help`, `h`, `?` | This list |
-| `v` | Both radios' names and versions, and whether the aircraft radio is connected |
+| `v` | Both radios' names and versions, and whether the receiver is connected |
 | `pl` | All parameters; `pl c`, `pl tx`, `pl rx` for one group |
 | `p name` | A parameter's value |
 | `p name = value` | Set it: a number, or for a list the option's name or its number, `p mode = long` or `p mode = 2`. A name counts first: `p rx_count = 3` is three receivers, `p rx_ser_baudrate = 57600` that rate |
@@ -20,16 +20,16 @@ Lines end with Enter.
 | `rxlist` | Several receivers: one line each with the slot, the state, the name and version, LQ and RSSI; `*` marks the selected one |
 | `reload` | Read the parameters again from the radios |
 | `stats` | Stream link statistics until a key is pressed; a line ends with `sch N;` (the radio scheme the pair runs) and then, each when it applies, `mode N;` (the mode in use with Mode = auto), `band N;` (with RF Band 2, the band in use), `lanes N;` (bonded: 2 lanes, 1 one frame on both), `ant A/B;` (valid frames on each antenna), `mp 0*98/-061 1:- ...;` (each receiver's LQ and RSSI, `*` the selected one, `-` not connected) |
-| `log`, `log rx` | What happened to this radio, or to the aircraft radio, asked over the air: see [below](#the-log) |
-| `flights` | The last flights, a line each: length, the worst link quality, signal and time without a frame, how often the link was lost |
-| `flight`, `flight <number>` | The last flight, or that one, second by second as CSV; any key stops it. See [below](#the-flight-record) |
+| `log`, `log rx` | What happened to this radio, or to the receiver, asked over the air: see [below](#the-log) |
+| `history` | The last times the link was up, a line each: length, the worst link quality, signal and time without a frame, how often the link was lost |
+| `history <number>` | How the link was in that session, second by second as CSV; any key stops it. See [below](#the-history) |
 | `scan` | How loud it is on each channel of the band, a line three times a second, until a key is pressed or a minute is over: `scan <first channel in kHz>+<step>:` and a number for each channel, dBm without the minus. **The link stops meanwhile** |
-| `update rx` | For the tool: sends the aircraft radio a new firmware over the link |
+| `update rx` | For the tool: sends the receiver a new firmware over the link |
 | `linkkey` | Whether a link key is set; `linkkey = <64 hex digits>` sets one, `linkkey = none` clears it; then `pstore`. See [[Advanced Use]] |
 | `customplan` | The plan Region = custom runs; `customplan = <centre kHz>/<span kHz>/<lbt 0 or 1>/<max dBm>` sets it (slashes: the command line ends a line at a comma); then `pstore` |
 | `listfreqs` | The frequencies of the hopping sequence |
 | `exit`, `ato` | Back to data on the serial port |
-| `ATI5`, `ATSn=v`... | SiK AT commands, `RT...` for the aircraft radio: see [[SiK Compatibility]] |
+| `ATI5`, `ATSn=v`... | SiK AT commands, `RT...` for the receiver: see [[SiK Compatibility]] |
 | `systemboot` | Into the ROM bootloader, on ESP8285, ESP32-C3 and ESP32-S3 boards (the tool uses it to flash) |
 
 Parameter names are the ones in [[Parameters]], in any case, with underscores for the blanks: `p tx_power`,
@@ -38,35 +38,35 @@ Parameter names are the ones in [[Parameters]], in any case, with underscores fo
 A receiver alone, with no ground radio, has a smaller command line on its own serial port while it has no link: `v`,
 `pl`, `p`, `linkkey`, `log`, `pstore` and `exit`. The tool's **Parameters** page uses it to set a receiver directly.
 
-## The flight record
+## The history
 
-A ground radio with an ESP32, ESP32-C3, ESP32-S3 or ESP8285 writes down each flight by itself, with nothing to set. A flight
-begins when an aircraft radio has been connected for ten seconds and ends a minute after the link is lost. It has a number and
-no date, because the radio has no clock. It stays without power, and the oldest flights make room for new ones: an ESP32 keeps
-at least the last 12 hours of flight, an ESP8285 the last 4. Updating the ESP8285 itself erases a part of them: save them first.
+A ground radio with an ESP32, ESP32-C3, ESP32-S3 or ESP8285 writes down by itself how the link was, with nothing to set. It
+comes in sessions: one begins when a receiver has been connected for ten seconds and ends a minute after the link is lost,
+whatever was done meanwhile. It has a number and no date, because the radio has no clock. It stays without power, and the
+oldest sessions make room for new ones: an ESP32 keeps at least the last 12 hours with a link, an ESP8285 the last 4. Updating the ESP8285 itself erases a part of them: save them first.
 
-`flight` prints a line a second, an ESP8285 every other second:
+`history <number>` prints a line a second, an ESP8285 every other second:
 
 | Column | What it is |
 |---|---|
-| `s` | Seconds since the flight began |
-| `rssi_ground`, `rssi_aircraft` | The signal each radio hears, dBm; empty without a link |
-| `lq_ground`, `lq_aircraft` | The link quality of what each radio hears, % |
+| `s` | Seconds since the session began |
+| `rssi_ground`, `rssi_receiver` | The signal each radio hears, dBm; empty without a link |
+| `lq_ground`, `lq_receiver` | The link quality of what each radio hears, % |
 | `snr_ground` | Signal to noise at the ground radio, dB |
 | `power_dbm` | What the ground radio transmits with |
 | `mode`, `band` | The speed and the band in use |
-| `bytes_up`, `bytes_down` | Data to and from the aircraft, bytes a second |
+| `bytes_up`, `bytes_down` | Data to and from the receiver, bytes a second |
 | `fresh` | How many of the frames sent carried something new, %; the others were sent again |
-| `gap_ms` | The longest time without a frame from the aircraft |
-| `receivers` | How many aircraft radios are connected; with several, the worst of them is in the line |
+| `gap_ms` | The longest time without a frame from the receiver |
+| `receivers` | How many receivers are connected; with several, the worst of them is in the line |
 
 A line with `#` tells what happened in between, in the words of [the log](#the-log). With **Tx Downlink** off there is no
-record: the ground radio does not hear the aircraft. Nothing in it tells the bind phrase, a key, the data or a place.
+record: the ground radio does not hear the receiver. Nothing in it tells the bind phrase, a key, the data or a place.
 
 ## The log
 
 Each radio keeps its last 30 events with the time since it started, and a few counters. They stay through a restart,
-not without power: after a link lost in flight, read them before switching the radio off.
+not without power: after a lost link, read them before switching the radio off.
 
 | It says | It means |
 |---|---|

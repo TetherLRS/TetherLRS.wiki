@@ -19,7 +19,7 @@ pio run -e rx-bayck-ur500          # one build; every env is in platformio*.ini
 test/run_tests.sh                  # host tests, g++
 ```
 
-Env names: `rx-<board>` is the aircraft radio build, `tx-<board>` the ground radio build of the same board,
+Env names: `rx-<board>` is the receiver build, `tx-<board>` the ground radio build of the same board,
 `tx-elrs-mod-<module>` a Tx module.
 
 ## Firmware, STM32

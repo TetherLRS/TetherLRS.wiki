@@ -5,10 +5,10 @@ or with the ground radio's [[Command Line]]. What sets itself and when to set it
 
 ## How the two directions share the link
 
-Every cycle of the link is one frame from the ground and the aircraft's answer. A frame is as long as the data in it,
+Every cycle of the link is one frame from the ground and the receiver's answer. A frame is as long as the data in it,
 and what one end does not use the other gets, cycle by cycle, with nothing to set:
 
-| At Fast | Ground to aircraft | Aircraft to ground |
+| At Fast | Ground to receiver | Receiver to ground |
 |---|---|---|
 | data one way only | up to 8.2 kB/s | or up to 8.2 kB/s |
 | data both ways | 4.1 kB/s | 4.1 kB/s |
@@ -27,24 +27,26 @@ below 1 GHz with Region = EU, whose rules count each radio's time on the air.
 
 ## Several receivers on one ground radio
 
-A ground radio serves up to four aircraft radios at once: a GPS base's RTK corrections to a fleet, one ground
-station talking to several aircraft. Every receiver answers in its own **slot** of the cycle: the ground radio's
+A ground radio serves up to four receivers at once: a GPS base's RTK corrections to a fleet, one ground
+station talking to several vehicles. Every receiver answers in its own **slot** of the cycle: the ground radio's
 frame goes to all of them, then each one replies in turn, 1 ms plus its slot after the frame. The cycle grows by one
 slot (the reply's air time and 2 ms) for every receiver beyond the first: 50 ms instead of 20 with four receivers at
-Fast, 131 ms instead of 53 at Long. Each receiver has its own ARQ: what it misses is sent again to it, and the
-ground radio moves to new data once every connected receiver has acked the last.
+Fast, 131 ms instead of 53 at Long. What gets lost is sent again, both ways: what a receiver sends, by
+that receiver until the ground radio has it; what the ground radio sends, until every connected receiver has it. So that one
+far away does not hold up the others for ever, the ground radio moves on after nine tries (two to four in the MAVLink and MSP
+modes), and that receiver misses the piece.
 
 1. On the ground radio set **Receivers** (under Advanced) to how many there are, and save.
-2. Give every receiver its slot, 0 up to Receivers minus one: by binding it with the slot chosen (**Bind to slot** on
-   the Device page, `bind = <slot>` on the command line), with **Reply slot** in its own settings session, or on the
+2. Give every receiver its slot, 0 up to Receivers minus one: by binding it with the slot chosen (**Bind a receiver here** on
+   its card of the Device page, `bind = <slot>` on the command line), with **Reply slot** in its own settings session, or on the
    **Firmware** page when flashing it (the slot and the number of receivers go into the image with the bind phrase
    and the link key). Any bind gives the receiver the number of receivers; a plain bind keeps its slot, or gives it
    0 when its slot is past the count. Two receivers in one slot collide; one beyond the count stays silent.
 3. The **Device** page lists them with their link quality and signal. The parameters shown and set are those of the
-   **selected** receiver: **Select** changes which (`setrx = <slot>`), and the ground radio reads that one's setup.
+   one picked there (`setrx = <slot>` on the command line), whose setup the ground radio then reads.
 
 The data from the ground goes to all of them; what each one sends comes out of the ground radio's serial port as it
-arrives, so give each aircraft its own MAVLink system ID. The link statistics the ground station gets are those of
+arrives, so give each autopilot its own MAVLink system ID. The link statistics the ground station gets are those of
 the selected receiver. A change of the link's settings (the Radio link and Advanced ones of the Common group) and
 **Save** go to every connected receiver at once, so none is left behind; each receiver keeps its own receiver
 settings. Binding one more receiver keeps the encryption material of the first bind, so with Privacy on the
@@ -103,8 +105,8 @@ back at once.
 
 A change restarts the link at the new speed on both ends, about a second without data; nothing is written to the
 radios' memory, and nothing else restarts: the command line, SiK and statistics sessions on the serial ports go on,
-and settings changed but not yet saved are kept on both radios. The ground radio sends the change, the aircraft
-radio answers naming it, and each restarts once the other has its message. Without a link both ends take turns, 5 s each (12 s at the EU's XLong): at
+and settings changed but not yet saved are kept on both radios. The ground radio sends the change, the receiver
+ answers naming it, and each restarts once the other has its message. Without a link both ends take turns, 5 s each (12 s at the EU's XLong): at
 the starting point, so a change that went wrong heals by itself, and, when the link went at a speed that reaches
 further than the start, back at that speed, so a link lost at range comes back where it reached. The **Device** page shows the speed in use beside *Auto*; the command line's `stats` ends with
 `mode N`. With several receivers the speed must be chosen.
@@ -141,7 +143,7 @@ centre, 500 kHz span, listen before talk, 20 dBm: two channels of 250 kHz, each 
 Mode = XLong the same span holds four of 125 kHz.
 
 The plan is set once on the ground radio (the Advanced section, or `customplan = 910250/500/1/20`), saved with the
-parameters, and travels to the aircraft radio with the bind and with every change. It must lie inside the band the
+parameters, and travels to the receiver with the bind and with every change. It must lie inside the band the
 pair runs. The listening threshold follows the channel's width as EN 300 220-2 gives it; the on-time limits of the
 EU region do not apply: the local rules are yours to follow. So a custom plan is not the way into 869.4 to
 869.65 MHz at 500 mW in Europe, where a radio may be on the air at most 10 % of the time: this XLong is, at each end,
@@ -167,9 +169,10 @@ other than the G4), the key does nothing, and the tool and the command line say 
 serial port. The tool's **Link** page uses it: **Loopback test** sets it, feeds a counted stream through the ground
 radio's data port for 10 to 60 seconds at the rate you choose, and reports what came back, what was lost, what came
 out of place, and the round trip of the first byte; then it sets the receiver back. With a flight controller wired
-to the receiver, nothing reaches it meanwhile.
+to the receiver, nothing reaches it meanwhile. With several receivers only the one picked is tested: the others put the
+test data out of their serial ports, and what they send counts as out of place, so run it with that one alone.
 
-Use it to measure a link or a plan before a flight. Feeding more than the uplink carries shows as lost
+Use it to measure a link or a plan before you rely on it. Feeding more than the uplink carries shows as lost
 bytes: the receiver's buffer holds 512 bytes.
 
 ## USB as the data port

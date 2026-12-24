@@ -16,7 +16,7 @@ commands below.
 
 ## AT commands
 
-`AT` is the ground radio, `RT` the aircraft radio (through the link, only while it is up).
+`AT` is the ground radio, `RT` the receiver (through the link, only while it is up).
 
 | Command | What it does |
 |---|---|
@@ -42,7 +42,7 @@ fixed values and accept only those.
 | S1 | SERIAL_SPEED | Tx Ser Baudrate (RT: Rx Ser Baudrate), in SiK's units: 57, 115, 230. On auto it reads the speed in use |
 | S2 | AIR_SPEED | Mode: the closest mode the radios can do |
 | S3 | NETID | Bind Phrase: NETID 25 is the bind phrase `sik025`, 0 to 499 |
-| S4 | TXPOWER | Tx Power in dBm, the highest level at or below the value; RT reads the aircraft radio's power |
+| S4 | TXPOWER | Tx Power in dBm, the highest level at or below the value; RT reads the receiver's power |
 | S5 | ECC | fixed: 0 |
 | S6 | MAVLINK | Rx Ser Link Mode |
 | S7 | OPPRESEND | fixed: 0 |

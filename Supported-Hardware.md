@@ -10,7 +10,7 @@ tables are the ones the manufacturers set.
 | ExpressLRS Tx modules, external, ESP32 | 53 of 57 products |
 | mLRS STM32 receivers and Tx boards | 53 images, and 4 for R9 boards with the ExpressLRS bootloader |
 
-Every receiver comes in two builds: as the **aircraft radio** (Rx) and as the **ground radio** (Tx). A Tx module is
+Every receiver comes in two builds: as the **receiver** (Rx) and as the **ground radio** (Tx). A Tx module is
 built as a ground radio only.
 
 ## Radios
@@ -35,7 +35,7 @@ USB serial adapter, or use one with its own USB.
 ExpressLRS Tx modules on ESP32 run as ground radios on their **USB-C**: the data, and the CLI after `+++`.
 
 - Their **fan** turns on from 250 mW.
-- Their **screen and joystick** show the link and the aircraft, and change settings: see [[Tx Module Screens]].
+- Their **screen and joystick** show the link and what the autopilot tells, and change settings: see [[Tx Module Screens]].
 - Their WiFi backpack and radio bay pins are not used.
 - USB alone may not power the higher power levels: power the module the way its maker says.
 - On some modules (HappyModel ES24 and ES900, BETAFPV Micro, NamimnoRC OLED, QuadKopters, AXIS Thor) the WiFi backpack
@@ -47,7 +47,7 @@ on purpose: they talk only to their radio.
 ## STM32 boards
 
 The mLRS STM32 boards: FrSky R9, Matek mR900 and mR24, XRC NOVALINK 433 and 924, Wio-E5, E77, and the DIY E22, E28 and
-LR2021 boards. mLRS notes that the NOVALINK 924 does not receive well yet as an aircraft radio. They are
+LR2021 boards. mLRS notes that the NOVALINK 924 does not receive well yet as a receiver. They are
 flashed with an ST-Link or with the bootloader they have (the ExpressLRS bootloader on R9 boards, which takes the
 `.elrs` images), not with the tool.
 

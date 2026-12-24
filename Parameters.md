@@ -3,8 +3,8 @@
 Set them on the tool's **Parameters** page, with the ground radio's [[Command Line]] (`p name = value`), with the
 screen of a Tx module, or partly with SiK AT commands. Only the values the hardware allows are offered.
 
-The **Common** ones belong to the link and must match on both radios: the ground radio sends them to the aircraft
-radio, and changing them restarts both. The **Rx** ones are kept in the aircraft radio and set through the ground
+The **Common** ones belong to the link and must match on both radios: the ground radio sends them to the receiver
+, and changing them restarts both. The **Rx** ones are kept in the receiver and set through the ground
 radio while the link is up.
 
 TetherLRS carries no RC channels: mLRS's RC settings (channel order, failsafe, RC outputs, RSSI and LQ channels) are
@@ -23,7 +23,7 @@ choice is still there: set it when your case is one of these.
 | **Radio Scheme** | With two radios on one band at both ends and one receiver: two lanes, twice the data, and one frame on both radios while a channel is poor. Otherwise one radio sends and all receive. | A lost frame costs more than the lower rate, always: **dual redund**. Only one antenna may transmit, for the power it takes or because the other sits beside a sensor: **single**. |
 | **Rx Snd RadioStat** | In the MAVLink modes, tells the autopilot how full the link is, so it slows its telemetry. PX4 wants it in its own way: the receiver knows it from the autopilot's heartbeat, every other autopilot gets ArduPilot's. | The autopilot's heartbeat does not come through this port, or it is taken for another one: **ardu_1** or **meth_b** (PX4). The telemetry rates must stay as set in the autopilot: **off**, and what does not fit is lost. |
 | **Rx Mav Coalesce** | In the MAVLink modes, does nothing while the link keeps up. When it falls behind, an attitude or position still waiting gives way to the newer one, so what the ground station shows is fresh. Parameters, missions and messages are never dropped. | Every message has to arrive, however late, as when the ground station's log is what you are after: **off**. The ground station counts the ones that gave way as lost. |
-| **Tx Ser Baudrate** | Finds the speed of the program on the ground radio's port, 57600, 115200 or 230400, from what it sends. It starts at 115200 and changes only when bytes arrive broken, so it costs nothing while the speed is right. | The program sends nothing before it hears the aircraft, and is not at 115200. Or something else on that wire sends at other speeds now and then, and must be ignored. |
+| **Tx Ser Baudrate** | Finds the speed of the program on the ground radio's port, 57600, 115200 or 230400, from what it sends. It starts at 115200 and changes only when bytes arrive broken, so it costs nothing while the speed is right. | The program sends nothing before it hears the autopilot, and is not at 115200. Or something else on that wire sends at other speeds now and then, and must be ignored. |
 | **Dyn Power** | On: each radio lowers its power while the other hears it well, and goes back up at once. | The power must not change, as in a range test: **off**. |
 
 How the two directions share the link has no setting: see [[Advanced Use]].
@@ -44,7 +44,7 @@ rates) and how much power your supply gives.
 | Region | free, EU, custom | free | **free** applies no limits; **EU** applies the European rules: see [[EU Region]]; **custom** runs the plan set under Advanced: see [[Advanced Use]]. |
 | Dyn Power | off, on | on | Each radio lowers its power while the other hears it well; the power setting is the ceiling. See [[Dynamic Power and Downlink]]. |
 | Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual bonded** runs two lanes for twice the data, one frame on both radios while a channel is poor; **dual redund** always sends every frame on two channels; **auto** is bonded when the pair can, with one receiver; **single** keeps the second radio for receiving. **dual band** is the dual band pair, chosen with the band. See [[Advanced Use]]. |
-| Rx Count | 1, 2, 3, 4 | 1 | How many aircraft radios this ground radio serves, each in its own reply slot of the cycle. More than one takes Mode off Auto. See [[Advanced Use]]. |
+| Rx Count | 1, 2, 3, 4 | 1 | How many receivers this ground radio serves, each in its own reply slot of the cycle. More than one takes Mode off Auto. See [[Advanced Use]]. |
 | RF Band 2 | off, 2.4, 915 US, 868, 433, 430 ham, 866 IN | off | With Mode = Auto on LR1121 and LR2021 radios: a second band, above RF Band, the link may move to when it is faster for its robustness there. See [[Advanced Use]]. |
 
 ### Speeds
@@ -78,15 +78,15 @@ there allow: see [[EU Region]].
 | Tx Snd RadioStat | off, 1 Hz | 1 Hz | Sends RADIO_STATUS (link quality, RSSI) to the ground station. |
 | Tx Mav Component | off, enabled | enabled | The ground radio shows up as a MAVLink component with its own parameters. |
 | Tx Buzzer | off, LP, rxLQ | off | On boards with a buzzer: beeps on lost packets or with the receiver's LQ. |
-| Tx Downlink | on, off | on | **off** tells the aircraft radio to stay silent: data goes one way only, from the ground. See [[Dynamic Power and Downlink]]. |
+| Tx Downlink | on, off | on | **off** tells the receiver to stay silent: data goes one way only, from the ground. See [[Dynamic Power and Downlink]]. |
 | Tx Wifi ... | | | Only on boards with a WiFi bridge. |
 
-## Aircraft radio (Rx)
+## Receiver (Rx)
 
 | Name | Values | Default | What it does |
 |---|---|---|---|
-| Rx Power | the receiver's levels | the receiver's | The ceiling of the aircraft radio's power. |
-| Rx Diversity | as Tx Diversity | enabled | The same for the aircraft radio. |
+| Rx Power | the receiver's levels | the receiver's | The ceiling of the receiver's power. |
+| Rx Diversity | as Tx Diversity | enabled | The same for the receiver. |
 | Rx Ser Port | serial, can, canfd, usb | serial | CAN only on boards with DroneCAN; **usb** on ESP32-C3 and S3 boards whose USB pins are free. |
 | Rx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate to the flight controller. |
 | Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlinkX** is MAVLink compressed on the air; **mavlink** as is; **mspX** for INAV's MSP. The last three drop whatever is not of their protocol. |

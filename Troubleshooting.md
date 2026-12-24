@@ -11,10 +11,10 @@
 - **EU region** on one side only: the region travels with the Common parameters, so bind or set it on both.
 - The LED tells what each radio is doing: slow blink searching, steady connected.
 
-## The ground station does not see the aircraft
+## The ground station does not see the vehicle
 
 - Is the link up? (Device page, LED steady.)
-- The flight controller's UART set to MAVLink telemetry at the aircraft radio's baud rate (115200 by default)? See
+- The flight controller's UART set to MAVLink telemetry at the receiver's baud rate (115200 by default)? See
   [[Flight Controller Setup]].
 - **Rx Ser Link Mode** matching what the flight controller sends: transp. for anything, mavlink or mavlinkX for MAVLink
   only, mspX for MSP only.
@@ -38,17 +38,17 @@
 The list comes from the address under **Firmware from**. **Default** puts back this repository's site. Without
 internet, point it at a local copy of a release's files.
 
-## The link is short, or was lost in flight
+## The link is short, or was lost
 
-- The tool's **Flights** page shows how the link was in each second of the last flights. A signal that fades slowly is range;
+- The tool's **History** page shows how the link was in each second it was up. A signal that fades slowly is range;
   one that falls at once and comes back is something in the way or an antenna turned away; a good signal with a poor link
   quality is another transmitter on the band.
 - **Channel scan** on the Link page shows what else is on the air where the ground radio stands, and which WiFi channel to
   leave out.
 
-## Servos twitch, or sensors act up, while the aircraft radio transmits
+## Servos twitch, or sensors act up, while the receiver transmits
 
-RF from the aircraft radio's antenna can get into servo leads and sensors, more at higher power and with the antenna
+RF from the receiver's antenna can get into servo leads and sensors, more at higher power and with the antenna
 close to the wiring. Lower **Rx Power**, move the antenna, or try **Tx Downlink** off to confirm: see
 [[Dynamic Power and Downlink]].
 
@@ -69,7 +69,7 @@ it: the bind phrase, the link key and the serial numbers are left out, and the t
 to a [bug report](https://github.com/TetherLRS/TetherLRS/issues/new?template=bug-report.yml).
 
 - Make it **before switching the radios off**: their logs do not outlive the power.
-- With the link down, the aircraft radio's part is missing: connect it to the computer on its own serial port and make
+- With the link down, the receiver's part is missing: connect it to the computer on its own serial port and make
   a second file.
 - Without the tool: `v`, `pl`, `log`, `log rx` on the [[Command Line]]. Take the bind phrase out of what `pl` prints.
 
