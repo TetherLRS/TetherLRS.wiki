@@ -18,7 +18,7 @@ ground radio, with no hardware, to try the tool.
 ## Parameters
 
 The settings of both radios, in four groups: **Radio link** (changing these restarts both radios), **Ground radio
-(Tx)**, **Receiver (Rx)** (read from the receiver while it is connected) and **Advanced** (radio
+(Tx)**, **Receiver (Rx)** (read from the receiver while it is connected) and **Advanced** (folded until you open it: radio
 scheme, the number of receivers and a receiver's slot, the receiver's downlink, second serial output and test, the
 link key and the custom plan: see [[Advanced Use]]). Only what the hardware allows is offered; a **?** beside a
 setting explains it. Every setting is described in [[Parameters]].
