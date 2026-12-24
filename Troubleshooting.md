@@ -58,10 +58,16 @@ close to the wiring. Lower **Rx Power**, move the antenna, or try **Tx Downlink*
 
 USB alone may not power its higher levels: power it the way its maker says, or lower **Tx Power**.
 
-## The data stops for a second now and then
+## The data stops for a moment now and then
 
-With **Mode** = Auto each change of speed takes about a second. The Device page shows the speed in use, and `log` on the
-[[Command Line]] when it changed. If your data cannot pause, choose a fixed speed: see [[Parameters]].
+With **Mode** = Auto a change of speed takes a few cycles, some 0.1 to 0.3 s. The Device page shows the speed in use, and `log`
+on the [[Command Line]] when it changed. If it changes all the time though the signal is good, something else transmits on the
+band: see *Beside other links* in [[Advanced Use]]. If your data cannot pause, choose a fixed speed: see [[Parameters]].
+
+## The link is poor beside another radio
+
+An ExpressLRS module, a WiFi access point or a video transmitter near one of the antennas covers a weak signal from far away.
+Move the antennas apart, or put one of the two links on another band: see *Beside other links* in [[Advanced Use]].
 
 ## Sending a report
 

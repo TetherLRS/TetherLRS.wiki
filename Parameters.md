@@ -37,7 +37,7 @@ rates) and how much power your supply gives.
 | Name | Values | Default | What it does |
 |---|---|---|---|
 | Bind Phrase | 6 characters: a to z, 0 to 9, `# . _ -` | set when flashing | Radios with the same phrase connect. It also sets the hopping sequence. |
-| Mode | Turbo, Fast, Medium, Long, Long 7x, Long+, XLong, Auto | Auto | The speed: faster carries more data, slower reaches further. **Auto** lets the ground radio pick it from the link, starting at Long: see [[Advanced Use]]. Only the speeds both radios can do are offered: see [Speeds](#speeds). SX127x radios have one speed, Long 7x; binding such a receiver sets a ground radio with more speeds to it. |
+| Mode | Turbo+, Turbo, Fast+, Fast, Medium, Long, Long 7x, Long+, XLong, Auto | Auto | The speed: faster carries more data, slower reaches further. **Auto** lets the ground radio pick it from the link, starting at Long: see [[Advanced Use]]. Only the speeds both radios can do are offered: see [Speeds](#speeds). SX127x radios have one speed, Long 7x; binding such a receiver sets a ground radio with more speeds to it. |
 | RF Band | 2.4, 915 US, 868, 433, 430 ham, 866 IN, 915+2.4, 868+2.4 | the board's | The frequency band. 915 US is the American 902 to 928 MHz, 866 IN the Indian band, 430 ham the American amateur one (430 to 450 MHz, licence needed). The combined ones are for dual band radios. |
 | RF Ortho | off, 1/3, 2/3, 3/3 | off | Splits the band in three so up to three links nearby do not collide. |
 | Privacy | off, signed, light, strong, max | off | **signed**: anyone can read the data, but nobody can forge, change or repeat it; for bands where encryption is not allowed. **light**, **strong** and **max** encrypt it too. Each frame proves who sent it with 8, 4, 8 and 16 bytes, which the data has less. With any level the channels are drawn with the key. Bind the radios once or give them a link key: see [[Encryption|Advanced Use]]. |
@@ -50,17 +50,22 @@ rates) and how much power your supply gives.
 ### Speeds
 
 The rates are for one radio on each end and one receiver, with data both ways. With data one way only it is up to
-twice that (13 kB/s at Turbo): see [[Advanced Use]].
+twice that (13 kB/s at Turbo, 15 at Fast+; Turbo+ has no more to give): see [[Advanced Use]].
 
 | Name | Data each way | Signal needed | On the air | 1.0 called it |
 |---|---|---|---|---|
-| Turbo | 11 kB/s | -104 dBm | FLRC, 2.4 GHz only | FLRC |
+| Turbo+ | 20 kB/s | -100 dBm | FLRC, 2.4 GHz only, SX1280 and LR2021 | new |
+| Turbo | 11 kB/s | -104 dBm | FLRC, 2.4 GHz only, SX1280 and LR2021 | FLRC |
+| Fast+ | 9.2 kB/s | -105 dBm, -97 at 2.4 GHz | FSK, LR1121 and LR2021, below 1 GHz also SX126x | new |
 | Fast | 4.1 kB/s | -105 dBm | LoRa at 2.4 GHz, FSK below 1 GHz | 50 Hz, FSK |
-| Medium | 2.5 kB/s | -108 dBm | LoRa | 31 Hz |
-| Long | 1.6 kB/s | -112 dBm | LoRa | 19 Hz |
-| Long 7x | 1.6 kB/s | -112 dBm | LoRa as the SX127x chips do it: both radios must offer it | 19 Hz 7x |
+| Medium | 2.6 kB/s | -108 dBm | LoRa | 31 Hz |
+| Long | 1.5 kB/s | -112 dBm | LoRa | 19 Hz |
+| Long 7x | 1.5 kB/s | -112 dBm | LoRa as the SX127x chips do it: both radios must offer it | 19 Hz 7x |
 | Long+ | 1.4 kB/s | -114 dBm | LoRa, 250 kHz wide, below 1 GHz: for a custom plan | new |
 | XLong | 0.7 kB/s | -117 dBm | LoRa, 125 kHz wide, below 1 GHz | new |
+
+A serial port at 115200 baud carries 11.5 kB/s: for Turbo+, and for two bonded radios at Turbo or Fast+, set the ports of
+both radios (**Tx Ser Baudrate**, **Rx Ser Baudrate**) to 230400.
 
 Below 1 GHz with Region = EU, **Long** runs at 1.5 kB/s and **XLong** at 0.15 kB/s with up to 500 mW, as the rules
 there allow: see [[EU Region]].

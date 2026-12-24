@@ -97,19 +97,51 @@ radio sends whatever the scheme, and both receive: the speeds there use up the o
 
 **Mode** = Auto, the default, lets the ground radio pick the speed from the link. The speeds both radios can run form a ladder,
 fastest first, where each next step is slower and more robust: one that gives up rate without buying robustness is
-left out (Long 7x beside Long). The link starts at Long. It steps up while the
-weaker end hears the other 10 dB above what the faster step needs and both link qualities are at 97 % for 10 s, and
-steps down when a link quality is under 85 % or the signal under 5 dB over what the current speed needs for 3 s;
-at least 20 s between changes. The power that **Dyn Power** is holding back is counted as margin, since it comes
-back at once.
+left out (Long 7x beside Long). The link starts at Long.
 
-A change restarts the link at the new speed on both ends, about a second without data; nothing is written to the
-radios' memory, and nothing else restarts: the command line, SiK and statistics sessions on the serial ports go on,
-and settings changed but not yet saved are kept on both radios. The ground radio sends the change, the receiver
- answers naming it, and each restarts once the other has its message. Without a link both ends take turns, 5 s each (12 s at the EU's XLong): at
-the starting point, so a change that went wrong heals by itself, and, when the link went at a speed that reaches
-further than the start, back at that speed, so a link lost at range comes back where it reached. The **Device** page shows the speed in use beside *Auto*; the command line's `stats` ends with
-`mode N`. With several receivers the speed must be chosen.
+- **Up**, one or more steps at once, when the weaker end has heard the other 10 dB above what the faster speed needs for a
+  second. The power that **Dyn Power** is holding back is counted as margin, since it comes back at once.
+- **Down** as soon as the signal gets within 5 dB of what the speed needs, or is about to: a signal that falls quickly is
+  answered early, with as many steps as it takes.
+- **A try** when many frames are lost though the signal is fine, which means that somebody else is transmitting: another
+  speed, or the other band. Half a second later the ground radio compares what it brings with what the one before did,
+  and goes back if that was more. A faster speed often does better there, as its shorter frames fit between those of the others.
+
+After a try that brought nothing the next one waits longer, from 2 s to a minute.
+
+A change takes a few cycles. The ground radio tells the receiver from which cycle on, both change there, and the link stays
+connected with everything that was under way. In our simulation the data pauses for 0.15 s at most while a signal fades,
+0.3 s when 40 dB go missing at once, and no byte is lost. Nothing is written to the radios' memory, nothing restarts, and
+settings changed but not yet saved are kept on both radios.
+
+An end that hears nothing at the new speed goes back to the one before within a few cycles. With no link both ends take turns,
+3 s each (longer at the EU's XLong): at the starting point, at the speed that reaches furthest, and at the fastest one the
+link had, as where others transmit that may be the only one that gets through. The **Device** page shows the speed in use
+beside *Auto*; the command line's `stats` ends with `mode N`. With several receivers the speed must be chosen.
+
+## Beside other links
+
+ExpressLRS, WiFi, video at 2.4 GHz or another TetherLRS on the same band all take some of the air. What the link does about it by
+itself:
+
+- it hops over the whole band, and what is lost goes again until it arrives;
+- channels on which much is lost are given up for others within some seconds, and taken back later;
+- with **Mode** = Auto it tries the speeds and keeps the one that brings most;
+- a payload that is hit three times goes on in halves, in shorter frames, and full length returns when they arrive.
+
+What no radio can do is hear a weak signal with a strong transmitter beside its antenna. The case that matters is an
+ExpressLRS module on the handset next to the ground radio, and its receiver next to ours. In our simulation, with
+100 mW, 1 m between the antennas and Mode = Auto, all the data arrived up to 100 dB of path loss, which is about 1 km in free
+space at 2.4 GHz, and nothing did at 110 dB. Up to 90 dB the ExpressLRS link lost 6 % of its frames at most, and 15 % at 100 dB.
+From that:
+
+- **Another band is the best answer**: 868 or 915 MHz beside an ExpressLRS at 2.4 GHz, or the other way round.
+- **Distance between the antennas**: twice as much gives 6 dB, which is twice the range. The same holds on the other
+  end; one antenna upright and the other one flat helps as well.
+- **Less power on the stronger link**: on the ExpressLRS, dynamic power.
+- WiFi and other links further away do little: with three WiFi networks and three other links around, all data still arrived.
+
+These numbers are simulated from the chips' data sheets and not measured in the air yet.
 
 ## A second band
 
@@ -117,9 +149,11 @@ On radios that run both 2.4 GHz and a band below 1 GHz (LR1121 and LR2021 boards
 move the link to a second band and back. The ladder then holds the steps of both bands, each with its link budget:
 the power the region allows on that band, the speed's sensitivity, and the extra path loss of the higher band, about
 9 dB for 2.4 GHz over 868 or 915 MHz. A step on the other band joins the ladder only where it is faster for its
-robustness: Turbo at 2.4 GHz on an LR2021, or Long at 2.4 GHz between Fast and Long at 868 MHz in the EU, where that
-band has few speeds. On an LR1121 in the free region, Fast at 868 MHz beats 2.4 GHz LoRa at every speed, so the link stays below
+robustness: Turbo+ and Turbo at 2.4 GHz on an LR2021, or Long at 2.4 GHz between Fast and Long at 868 MHz in the EU, where that
+band has few speeds. On an LR1121 in the free region, Fast+ and Fast at 868 MHz beat 2.4 GHz at every speed, so the link stays below
 1 GHz there.
+
+The other band is also what the link tries when much is lost on the one it is on and the signal is fine.
 
 RF Band 2 is a band above RF Band: the link starts on RF Band, which reaches further, and both radios go back there
 without a link, so a receiver that cannot run RF Band 2 still meets the Tx there. RF Band 2 needs Mode = Auto, one receiver, the free or EU region and RF Ortho off, and both radios
