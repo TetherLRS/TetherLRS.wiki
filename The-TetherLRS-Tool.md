@@ -56,11 +56,9 @@ file for a spreadsheet. What the columns are and how much a radio keeps: [[Comma
 
 The ground radio's command line, as text: see [[Command Line]].
 
-## Report a problem
-
-Makes one text file of what a bug report needs: both radios' versions, settings and logs, the link's last minute and
-what the tool did, without the bind phrase, the link key and serial numbers. You read it, save it and attach it; the
-tool sends nothing. See [[Troubleshooting]].
+**Save log for a GitHub issue** makes one text file of what a bug report needs: both radios' versions, settings and logs, the
+link's last minute and what the tool did, without the bind phrase, the link key and serial numbers. You read it and attach
+it; the tool sends nothing. See [[Troubleshooting]].
 
 ## Firmware
 

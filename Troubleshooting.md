@@ -19,7 +19,7 @@
 - **Rx Ser Link Mode** matching what the flight controller sends: transp. for anything, mavlink or mavlinkX for MAVLink
   only, mspX for MSP only.
 - The ground station program at 57600, 115200 or 230400 baud: with **Tx Ser Baudrate** = auto the ground radio follows. The
-  tool's Report a problem page (or `log` in the [[Command Line]]) shows the speeds it found. A program that only listens
+  tool's Terminal page, or `log` on the [[Command Line]], shows the speeds it found. A program that only listens
   needs 115200; with a speed set by hand, the program needs that one. See [[Ground Station Setup]].
 
 ## The tool does not find the radio
@@ -63,7 +63,7 @@ With **Mode** = Auto each change of speed takes about a second. The Device page 
 
 ## Sending a report
 
-On the tool's **Report a problem** page, connect the ground radio and press **Save file**: one text file with both
+Connect the ground radio in the tool and press **Save log for a GitHub issue** on the Terminal page: one text file with both
 radios' names, versions, settings and logs, the link's last minute, and what the tool did. Read it before you send
 it: the bind phrase, the link key and the serial numbers are left out, and the tool sends nothing by itself. Attach it
 to a [bug report](https://github.com/TetherLRS/TetherLRS/issues/new?template=bug-report.yml).
