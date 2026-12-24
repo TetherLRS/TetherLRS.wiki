@@ -28,6 +28,7 @@ Lines end with Enter.
 | `linkkey` | Whether a link key is set; `linkkey = <64 hex digits>` sets one, `linkkey = none` clears it; then `pstore`. See [[Advanced Use]] |
 | `customplan` | The plan Region = custom runs; `customplan = <centre kHz>/<span kHz>/<lbt 0 or 1>/<max dBm>` sets it (slashes: the command line ends a line at a comma); then `pstore` |
 | `listfreqs` | The frequencies of the hopping sequence |
+| `timing` | For who works on the firmware: how long the steps of a cycle took at most, since it was last asked |
 | `exit`, `ato` | Back to data on the serial port |
 | `ATI5`, `ATSn=v`... | SiK AT commands, `RT...` for the receiver: see [[SiK Compatibility]] |
 | `systemboot` | Into the ROM bootloader, on ESP8285, ESP32-C3 and ESP32-S3 boards (the tool uses it to flash) |
