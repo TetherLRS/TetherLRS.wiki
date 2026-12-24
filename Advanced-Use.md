@@ -49,7 +49,7 @@ The data from the ground goes to all of them; what each one sends comes out of t
 arrives, so give each autopilot its own MAVLink system ID. The link statistics the ground station gets are those of
 the selected receiver. A change of the link's settings (the Radio link and Advanced ones of the Common group) and
 **Save** go to every connected receiver at once, so none is left behind; each receiver keeps its own receiver
-settings. Binding one more receiver keeps the encryption material of the first bind, so with Privacy on the
+settings. Binding one more receiver gives it the key of the first bind, so with Privacy on the
 receivers bound before keep working. With a link key, radios flashed with the same phrase and key pair up without
 binding: flash the fleet with the number of receivers and each one's slot, done. Several receivers and bonded radios or Mode = auto do not combine:
 the scheme falls back to dual redundant, and setting more than one receiver moves Mode from Auto to Long.
@@ -149,11 +149,29 @@ EU region do not apply: the local rules are yours to follow. So a custom plan is
 869.65 MHz at 500 mW in Europe, where a radio may be on the air at most 10 % of the time: this XLong is, at each end,
 for 44 % of it. The XLong of the [[EU Region]] is another one, which keeps that limit.
 
+## Encryption
+
+**Privacy** is off from the factory. With any other level:
+
+- nobody can send the receiver something in the ground radio's place, change what it says, or record frames and send
+  them again;
+- the channels and their order are drawn with the key, new ones for every round: nobody else can foresee where the next
+  frame goes, so that disturbing the link takes disturbing the whole band;
+- each frame has some bytes less for the data: 8 with *signed*, 4 with *light*, 8 with *strong*, 16 with *max*. In
+  Turbo or Fast you will hardly notice, in XLong *light* is the better choice.
+
+*Signed* leaves the data readable, for bands where encryption is not allowed, as the radio amateurs'. The others hide it.
+Where someone may have reason to attack the link, take *strong*. A disturbance over the whole band no radio withstands:
+what the receiver's end does then is up to the autopilot's failsafe.
+
+**What the key is made of.** The bind phrase, and the key the radios agree on when they **bind**. Who records the bind
+cannot work it out; only someone who transmits during it, and stronger than your radios, could get in between. Without a
+bind and without a link key the phrase is all there is, and six characters can be guessed with a computer: with Privacy on,
+bind once or use a link key.
+
 ## The link key
 
-With **Privacy** on, the key the radios encrypt with is made from the bind phrase and what the radios exchange when
-they bind, in plain text. A **link key** adds 32 bytes that never go over the air: both radios must hold the same
-one, or they do not connect. With Privacy off, or on a ground radio that cannot encrypt (ESP8266 and ESP8285, STM32
+A **link key** adds 32 bytes that never go over the air: both radios must hold the same one, or they do not connect. With Privacy off, or on a ground radio that cannot encrypt (ESP8266 and ESP8285, STM32
 other than the G4), the key does nothing, and the tool and the command line say so.
 
 - The tool makes one (**New** under Advanced, or on the **Firmware** page next to the bind phrase) and sets it on
