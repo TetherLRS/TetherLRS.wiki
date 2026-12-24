@@ -18,9 +18,9 @@
   [[Flight Controller Setup]].
 - **Rx Ser Link Mode** matching what the flight controller sends: transp. for anything, mavlink or mavlinkX for MAVLink
   only, mspX for MSP only.
-- The ground station program at the ground radio's baud rate (115200 by default).
-- **QGroundControl** grabs the port at 57600 as a SiK radio: turn off AutoConnect for SiK radios and add a serial link
-  at 115200. See [[Ground Station Setup]].
+- The ground station program at 57600, 115200 or 230400 baud: with **Tx Ser Baudrate** = auto the ground radio follows. The
+  tool's Report a problem page (or `log` in the [[Command Line]]) shows the speeds it found. A program that only listens
+  needs 115200; with a speed set by hand, the program needs that one. See [[Ground Station Setup]].
 
 ## The tool does not find the radio
 

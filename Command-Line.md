@@ -1,7 +1,8 @@
 # Command Line
 
 The ground radio has a command line on its serial port. Reach it with `+++` (one second of silence before and after,
-see [[SiK Compatibility]]), from the tool's **Terminal** page, or from any serial terminal at the port's baud rate.
+see [[SiK Compatibility]]), from the tool's **Terminal** page, or from any serial terminal at the port's baud rate:
+115200, unless another program used another one before.
 Lines end with Enter.
 
 | Command | What it does |

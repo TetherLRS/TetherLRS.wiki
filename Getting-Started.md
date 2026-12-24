@@ -39,7 +39,8 @@ to `mavlinkX` on the tool's Parameters page. Details for INAV, ArduPilot and PX4
 
 ## 4. The ground radio
 
-Plug it into the computer and connect the ground station program to its serial port at 115200 baud. Details for
+Plug it into the computer and connect the ground station program to its serial port; the radio finds the program's speed.
+Details for
 QGroundControl, Mission Planner and Kite: [[Ground Station Setup]].
 
 ## 5. Check the link

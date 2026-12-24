@@ -13,8 +13,8 @@ tests under **Advanced**: what they do is in [[Advanced Use]].
 
 ## What sets itself, and when to set it by hand
 
-Out of the box you choose the bind phrase, the band on boards that have more than one, and the baud rate if it is not
-115200. What the radios can work out from the link or from each other is on **auto**, or needs no setting at all. Every
+Out of the box you choose the bind phrase, the band on boards that have more than one, and the flight controller's baud
+rate if it is not 115200. What the radios can work out from the link or from each other is on **auto**, or needs no setting at all. Every
 choice is still there: set it when your case is one of these.
 
 | Setting | What auto does | Set it by hand when |
@@ -23,6 +23,7 @@ choice is still there: set it when your case is one of these.
 | **Radio Scheme** | With two radios on one band at both ends and one receiver: two lanes, twice the data, and one frame on both radios while a channel is poor. Otherwise one radio sends and all receive. | A lost frame costs more than the lower rate, always: **dual redund**. Only one antenna may transmit, for the power it takes or because the other sits beside a sensor: **single**. |
 | **Rx Snd RadioStat** | In the MAVLink modes, tells the autopilot how full the link is, so it slows its telemetry. PX4 wants it in its own way: the receiver knows it from the autopilot's heartbeat, every other autopilot gets ArduPilot's. | The autopilot's heartbeat does not come through this port, or it is taken for another one: **ardu_1** or **meth_b** (PX4). The telemetry rates must stay as set in the autopilot: **off**, and what does not fit is lost. |
 | **Rx Mav Coalesce** | In the MAVLink modes, does nothing while the link keeps up. When it falls behind, an attitude or position still waiting gives way to the newer one, so what the ground station shows is fresh. Parameters, missions and messages are never dropped. | Every message has to arrive, however late, as when the ground station's log is what you are after: **off**. The ground station counts the ones that gave way as lost. |
+| **Tx Ser Baudrate** | Finds the speed of the program on the ground radio's port, 57600, 115200 or 230400, from what it sends. It starts at 115200 and changes only when bytes arrive broken, so it costs nothing while the speed is right. | The program sends nothing before it hears the aircraft, and is not at 115200. Or something else on that wire sends at other speeds now and then, and must be ignored. |
 | **Dyn Power** | On: each radio lowers its power while the other hears it well, and goes back up at once. | The power must not change, as in a range test: **off**. |
 
 How the two directions share the link has no setting: see [[Advanced Use]].
@@ -71,7 +72,7 @@ there allow: see [[EU Region]].
 | Tx Power | the board's levels | the board's | The ceiling of the ground radio's power. |
 | Tx Diversity | enabled, antenna1, antenna2, r:en t:ant1, r:en t:ant2 | enabled | Which antennas a two-antenna board uses to receive and transmit. |
 | Tx Ser Port | serial, wbridge, serial2, com, usb | serial | Which port carries the data, where the board has more than one. **usb** is the chip's own USB on ESP32-C3 and S3 boards whose USB pins are free; the command line then stays on the serial pins. |
-| Tx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate of that port, to the ground station. |
+| Tx Ser Baudrate | 57600, 115200, 230400, auto | auto | The rate of that port, to the ground station. **auto** finds the program's own, on **serial**; on the other ports it is 115200. |
 | Tx Ser Port2 | none, serial, wbridge, serial2 | none | A second port for a second ground station program. |
 | Tx Ser Baudrate2 | 57600, 115200, 230400 | 115200 | Its rate. |
 | Tx Snd RadioStat | off, 1 Hz | 1 Hz | Sends RADIO_STATUS (link quality, RSSI) to the ground station. |

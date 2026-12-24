@@ -39,7 +39,7 @@ fixed values and accept only those.
 | n | Name | Maps onto |
 |---|---|---|
 | S0 | FORMAT | fixed: 26 |
-| S1 | SERIAL_SPEED | Tx Ser Baudrate (RT: Rx Ser Baudrate), in SiK's units: 57, 115, 230 |
+| S1 | SERIAL_SPEED | Tx Ser Baudrate (RT: Rx Ser Baudrate), in SiK's units: 57, 115, 230. On auto it reads the speed in use |
 | S2 | AIR_SPEED | Mode: the closest mode the radios can do |
 | S3 | NETID | Bind Phrase: NETID 25 is the bind phrase `sik025`, 0 to 499 |
 | S4 | TXPOWER | Tx Power in dBm, the highest level at or below the value; RT reads the aircraft radio's power |
