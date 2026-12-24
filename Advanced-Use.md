@@ -133,7 +133,8 @@ the receiver takes whichever arrives.
 band, or a quiet corner found with a spectrum scan: a centre frequency, a span, listen before talk or not, and a
 power cap. The channels are as wide as the speed's signal, across the span: 500 kHz with Medium and Long, 250 kHz
 with **Long+**, 125 kHz with **XLong** (the two narrow speeds 2.0 adds for this, below 1 GHz only), 800 kHz at
-2.4 GHz.
+2.4 GHz. Only the speeds that fit into the span are offered, and Auto stays among them; a radio with no speed that narrow
+runs its narrowest, and `customplan` says so.
 
 An example: an event gives you 910.0 to 910.5 MHz. On the 915 MHz band, set Mode = Long+ and the plan 910250 kHz
 centre, 500 kHz span, listen before talk, 20 dBm: two channels of 250 kHz, each listened on before every frame. With
