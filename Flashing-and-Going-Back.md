@@ -18,6 +18,9 @@ A radio already on TetherLRS gets only the application: within the same first nu
 phrase stay. Leave the bind phrase field empty ("keep its own"). **From 1.0 to 2.0** the settings do not carry over:
 note them first, and type the bind phrase again.
 
+A **1.0** receiver set to Rx Ser Link Mode = `transp.` does not take the restart command the tool sends. For its first
+update set it to `mavlinkX` first, or hold its boot button while it gets its power. From 1.0.1 on it works in every mode.
+
 The firmware that runs stays whole until the new one does:
 
 - **ESP32, C3, S3**: the new one goes next to it. If the update is cut off, the old one starts as before; if the new
