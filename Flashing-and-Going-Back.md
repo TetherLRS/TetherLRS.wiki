@@ -31,6 +31,22 @@ The firmware that runs stays whole until the new one does:
 The tool waits for the radio to come back and tells which version it runs. After an update that was cut off, press
 Identify and then Restart, or power the radio off and on.
 
+### The aircraft radio over the link
+
+With both radios on 2.0 the aircraft radio can be updated through the ground radio, with the aircraft closed:
+
+1. **With the aircraft on the ground**: the link stands still for a few seconds at the beginning and at the end.
+2. Connect the ground radio on the Device page and wait until the aircraft radio is connected.
+3. On the Firmware page pick the aircraft radio, listed as **Over the link**, and press **Update**.
+
+It takes about a minute in Fast and longer in the slower modes; the settings stay. If the link drops or you press Stop, press
+Update again and it goes on where it was. The receiver starts the new firmware only when it is whole and for this board. If the
+new one does not hear the ground radio within a minute, the old one comes back by itself.
+
+This works for receivers with an ESP32, ESP32-C3 or ESP32-S3; an ESP8285 has no room for a second firmware beside its own that
+it could go back to, and needs its serial port. The firmware must have the same first number: from 2.x to 3.0 it has to
+go over the serial port, as the ground radio could not hear it any more.
+
 ### Back to what it had, or to ExpressLRS or mLRS
 
 - **Write a file** with your backup: the radio is back exactly as it was. A backup or a whole image goes from the start

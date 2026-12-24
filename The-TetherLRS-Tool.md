@@ -34,9 +34,20 @@ A receiver alone, with no ground radio near, can also be set directly on its own
 Link quality, valid frames, signal, SNR, transmit power and data, both ways, live and as a graph. With the EU region on,
 it also counts the frames the ground radio held back for a busy channel or for the on-time limits: see [[EU Region]].
 
+**Channel scan**: the ground radio stops the link, listens on each channel of its band and shows how loud it is there,
+usually and at most. At 2.4 GHz the WiFi channels stand below the graph, with a word on the bind phrase's last character that
+leaves the busiest one out. Use it on the ground: the link comes back when you stop it, or by itself after a minute.
+
 **Loopback test**: the receiver sends back up what came down, the tool feeds a counted stream for 10 to 60 seconds at
 the rate you choose and reports bytes each way, lost, out of place, and the round trip of the first byte. Nothing
 reaches the flight controller meanwhile. See [[Advanced Use]].
+
+## Flights
+
+The ground radio writes down each flight by itself. The page lists them, the newest first, each with its worst moment, and
+draws the one you pick: signal, link quality, the longest time without a frame, data and transmit power, one under the other.
+Move the pointer over a graph to read all of them at that second. Times without a link are shaded. **Save as CSV** makes a
+file for a spreadsheet. What the columns are and how much a radio keeps: [[Command Line]].
 
 ## Terminal
 
@@ -54,6 +65,8 @@ Identify, back up, flash, update and go back. Step by step in [[Getting Started]
 Next to the bind phrase, an optional **link key** (64 hex digits, **New** makes one) goes into the image with it: see
 [[Advanced Use]].
 
+- **Over the link**: with the ground radio connected on the Device page, the aircraft radio is in the list too and can be
+  updated through it. See [[Flashing and Going Back]].
 - A radio wired to a flight controller is reached through the flight controller's USB: the tool opens the INAV or
   Betaflight serial passthrough on the UART you choose. It sends only what opens the passthrough and never saves
   anything on the flight controller.

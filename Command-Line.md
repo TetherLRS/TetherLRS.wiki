@@ -21,6 +21,10 @@ Lines end with Enter.
 | `reload` | Read the parameters again from the radios |
 | `stats` | Stream link statistics until a key is pressed; a line ends with `sch N;` (the radio scheme the pair runs) and then, each when it applies, `mode N;` (the mode in use with Mode = auto), `band N;` (with RF Band 2, the band in use), `lanes N;` (bonded: 2 lanes, 1 one frame on both), `ant A/B;` (valid frames on each antenna), `mp 0*98/-061 1:- ...;` (each receiver's LQ and RSSI, `*` the selected one, `-` not connected) |
 | `log`, `log rx` | What happened to this radio, or to the aircraft radio, asked over the air: see [below](#the-log) |
+| `flights` | The last flights, a line each: length, the worst link quality, signal and time without a frame, how often the link was lost |
+| `flight`, `flight <number>` | The last flight, or that one, second by second as CSV; any key stops it. See [below](#the-flight-record) |
+| `scan` | How loud it is on each channel of the band, a line three times a second, until a key is pressed or a minute is over: `scan <first channel in kHz>+<step>:` and a number for each channel, dBm without the minus. **The link stops meanwhile** |
+| `update rx` | For the tool: sends the aircraft radio a new firmware over the link |
 | `linkkey` | Whether a link key is set; `linkkey = <64 hex digits>` sets one, `linkkey = none` clears it; then `pstore`. See [[Advanced Use]] |
 | `customplan` | The plan Region = custom runs; `customplan = <centre kHz>/<span kHz>/<lbt 0 or 1>/<max dBm>` sets it (slashes: the command line ends a line at a comma); then `pstore` |
 | `listfreqs` | The frequencies of the hopping sequence |
@@ -33,6 +37,31 @@ Parameter names are the ones in [[Parameters]], in any case, with underscores fo
 
 A receiver alone, with no ground radio, has a smaller command line on its own serial port while it has no link: `v`,
 `pl`, `p`, `linkkey`, `log`, `pstore` and `exit`. The tool's **Parameters** page uses it to set a receiver directly.
+
+## The flight record
+
+A ground radio with an ESP32, ESP32-C3, ESP32-S3 or ESP8285 writes down each flight by itself, with nothing to set. A flight
+begins when an aircraft radio has been connected for ten seconds and ends a minute after the link is lost. It has a number and
+no date, because the radio has no clock. It stays without power, and the oldest flights make room for new ones: an ESP32 keeps
+at least the last 12 hours of flight, an ESP8285 the last 4. Updating the ESP8285 itself erases a part of them: save them first.
+
+`flight` prints a line a second, an ESP8285 every other second:
+
+| Column | What it is |
+|---|---|
+| `s` | Seconds since the flight began |
+| `rssi_ground`, `rssi_aircraft` | The signal each radio hears, dBm; empty without a link |
+| `lq_ground`, `lq_aircraft` | The link quality of what each radio hears, % |
+| `snr_ground` | Signal to noise at the ground radio, dB |
+| `power_dbm` | What the ground radio transmits with |
+| `mode`, `band` | The speed and the band in use |
+| `bytes_up`, `bytes_down` | Data to and from the aircraft, bytes a second |
+| `fresh` | How many of the frames sent carried something new, %; the others were sent again |
+| `gap_ms` | The longest time without a frame from the aircraft |
+| `receivers` | How many aircraft radios are connected; with several, the worst of them is in the line |
+
+A line with `#` tells what happened in between, in the words of [the log](#the-log). With **Tx Downlink** off there is no
+record: the ground radio does not hear the aircraft. Nothing in it tells the bind phrase, a key, the data or a place.
 
 ## The log
 
@@ -49,6 +78,10 @@ not without power: after a link lost in flight, read them before switching the r
 | `link up`, `speed changed to` | With the speed and the band. |
 | `link lost, last heard at -97 dBm` | How strong the last frame was. Near the speed's limit (see [[Parameters]]) it was range or an antenna turned away; well above it, the other radio stopped or something covered it. |
 | `more serial data than the link carries` | The program or the flight controller sends more than the link takes; what came meanwhile is lost. |
+| `serial port at 57600 baud` | **Tx Ser Baudrate** = auto found the program's speed. |
+| `channel scan, the link stopped for it` | Somebody scanned the channels. |
+| `update over the link` | A firmware that came over the link is in use, or had no link and the one before came back. |
+| `the radio chip hung and was reset` | The link went on after a quarter of a second. Often: worth a report. |
 | `radio errors` | The radio chip did not answer as it should: worth a report. |
 
 The counters tell how many frames came damaged, how many came with another link key, and how many were of other

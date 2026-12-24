@@ -38,6 +38,14 @@
 The list comes from the address under **Firmware from**. **Default** puts back this repository's site. Without
 internet, point it at a local copy of a release's files.
 
+## The link is short, or was lost in flight
+
+- The tool's **Flights** page shows how the link was in each second of the last flights. A signal that fades slowly is range;
+  one that falls at once and comes back is something in the way or an antenna turned away; a good signal with a poor link
+  quality is another transmitter on the band.
+- **Channel scan** on the Link page shows what else is on the air where the ground radio stands, and which WiFi channel to
+  leave out.
+
 ## Servos twitch, or sensors act up, while the aircraft radio transmits
 
 RF from the aircraft radio's antenna can get into servo leads and sensors, more at higher power and with the antenna
