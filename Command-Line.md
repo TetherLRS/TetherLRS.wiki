@@ -27,7 +27,7 @@ Lines end with Enter.
 | `update rx` | For the tool: sends the receiver a new firmware over the link |
 | `linkkey` | Whether a link key is set; `linkkey = <64 hex digits>` sets one, `linkkey = none` clears it; then `pstore`. See [[Advanced Use]] |
 | `customplan` | The plan Region = custom runs; `customplan = <centre kHz>/<span kHz>/<lbt 0 or 1>/<max dBm>` sets it (slashes: the command line ends a line at a comma); then `pstore` |
-| `listfreqs` | The frequencies of the hopping sequence |
+| `listfreqs` | The channels of the hopping sequence, how many of the frames get through on each, and which took the place of a disturbed one |
 | `timing` | For who works on the firmware: how long the steps of a cycle took at most, since it was last asked |
 | `exit`, `ato` | Back to data on the serial port |
 | `ATI5`, `ATSn=v`... | SiK AT commands, `RT...` for the receiver: see [[SiK Compatibility]] |

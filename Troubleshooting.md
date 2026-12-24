@@ -43,6 +43,8 @@ internet, point it at a local copy of a release's files.
 - The tool's **History** page shows how the link was in each second it was up. A signal that fades slowly is range;
   one that falls at once and comes back is something in the way or an antenna turned away; a good signal with a poor link
   quality is another transmitter on the band.
+- The ground radio leaves channels that are disturbed by itself, for others of the band, and its log says so. `listfreqs` on
+  the command line shows how many of the frames get through on each channel.
 - **Channel scan** on the Link page shows what else is on the air where the ground radio stands, and which WiFi channel to
   leave out.
 
