@@ -6,9 +6,9 @@ tables are the ones the manufacturers set.
 
 | | Builds |
 |---|---|
-| ExpressLRS receivers: ESP8285, ESP32, ESP32-C3, ESP32-S3 | 213 of 216 products |
-| ExpressLRS Tx modules, external, ESP32 | 53 of 55 products |
-| mLRS STM32 receivers and Tx boards | 49 images, and 4 for R9 boards with the ExpressLRS bootloader |
+| ExpressLRS receivers: ESP8285, ESP32, ESP32-C3, ESP32-S3 | 227 of 230 products |
+| ExpressLRS Tx modules, external, ESP32 | 53 of 57 products |
+| mLRS STM32 receivers and Tx boards | 53 images, and 4 for R9 boards with the ExpressLRS bootloader |
 
 Every receiver comes in two builds: as the **aircraft radio** (Rx) and as the **ground radio** (Tx). A Tx module is
 built as a ground radio only.
@@ -17,7 +17,7 @@ built as a ground radio only.
 
 - **SX1280**: 2.4 GHz.
 - **SX127x**: 868, 915 and 433 MHz.
-- **LR1121**: 2.4 GHz and sub-GHz on the same chip. A dual band board works on either band, and with a single band
+- **LR1121** and **LR2021**: 2.4 GHz and sub-GHz on the same chip. A dual band board works on either band, and with a single band
   radio on that band.
 
 Two-radio boards (true diversity, Gemini) use both radios.
@@ -41,12 +41,13 @@ ExpressLRS Tx modules on ESP32 run as ground radios on their **USB-C**: the data
 - On some modules (HappyModel ES24 and ES900, BETAFPV Micro, NamimnoRC OLED, QuadKopters, AXIS Thor) the WiFi backpack
   sits on the same serial lines as the USB-C, as mLRS also has it on the BETAFPV Micro 1W.
 
-Not supported yet: the CoreWing Sirius (ESP32-S3). Modules inside a radio (TX16S, Zorro, Boxer and alike) are left out
+Not supported yet: the ones on an ESP32-C3 or S3 (CoreWing Sirius, the generic LR2021 modules). Modules inside a radio (TX16S, Zorro, Boxer and alike) are left out
 on purpose: they talk only to their radio.
 
 ## STM32 boards
 
-The mLRS STM32 boards: FrSky R9, Matek mR900 and mR24, Wio-E5, E77, and the DIY E22, E28 and LR2021 boards. They are
+The mLRS STM32 boards: FrSky R9, Matek mR900 and mR24, XRC NOVALINK 433 and 924, Wio-E5, E77, and the DIY E22, E28 and
+LR2021 boards. mLRS notes that the NOVALINK 924 does not receive well yet as an aircraft radio. They are
 flashed with an ST-Link or with the bootloader they have (the ExpressLRS bootloader on R9 boards, which takes the
 `.elrs` images), not with the tool.
 

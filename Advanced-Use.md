@@ -1,7 +1,7 @@
 # Advanced Use
 
 What 2.0 adds beyond a plain pair of modems. All of it is set on the tool's **Parameters** page under **Advanced**,
-or with the ground radio's [[Command Line]]; the defaults keep the behaviour of 1.0.
+or with the ground radio's [[Command Line]]. What sets itself and when to set it by hand: [[Parameters]].
 
 ## How the two directions share the link
 
@@ -50,7 +50,7 @@ the selected receiver. A change of the link's settings (the Radio link and Advan
 settings. Binding one more receiver keeps the encryption material of the first bind, so with Privacy on the
 receivers bound before keep working. With a link key, radios flashed with the same phrase and key pair up without
 binding: flash the fleet with the number of receivers and each one's slot, done. Several receivers and bonded radios or Mode = auto do not combine:
-the scheme falls back to dual redundant, the mode must be chosen.
+the scheme falls back to dual redundant, and setting more than one receiver moves Mode from Auto to Long.
 
 **Rx Downlink** = off still works for a receiver that only listens, beside the ones that answer; a silent receiver
 cannot be read or changed over the air.
@@ -93,7 +93,7 @@ radio sends whatever the scheme, and both receive: the speeds there use up the o
 
 ## Automatic speed
 
-**Mode** = Auto lets the ground radio pick the speed from the link. The speeds both radios can run form a ladder,
+**Mode** = Auto, the default, lets the ground radio pick the speed from the link. The speeds both radios can run form a ladder,
 fastest first, where each next step is slower and more robust: one that gives up rate without buying robustness is
 left out (Long 7x beside Long). The link starts at Long. It steps up while the
 weaker end hears the other 10 dB above what the faster step needs and both link qualities are at 97 % for 10 s, and

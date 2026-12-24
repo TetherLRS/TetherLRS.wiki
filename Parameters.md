@@ -11,19 +11,39 @@ TetherLRS carries no RC channels: mLRS's RC settings (channel order, failsafe, R
 not there. The tool shows the 2.0 settings for several receivers, the radio scheme, custom plans, the link key and
 tests under **Advanced**: what they do is in [[Advanced Use]].
 
+## What sets itself, and when to set it by hand
+
+Out of the box you choose the bind phrase, the band on boards that have more than one, and the baud rate if it is not
+115200. What the radios can work out from the link or from each other is on **auto**, or needs no setting at all. Every
+choice is still there: set it when your case is one of these.
+
+| Setting | What auto does | Set it by hand when |
+|---|---|---|
+| **Mode** (Speed) | Starts at Long, goes faster while the signal has margin to spare and slower before it runs out. Each change is about a second without data. | The data must never pause for a second (corrections for an RTK receiver, a protocol that gives up quickly): choose the speed your range allows. You want the longest reach from the first moment: Long, or XLong below 1 GHz. You compare antennas or ranges: a fixed speed makes the numbers comparable. With several receivers it has to be chosen. |
+| **Radio Scheme** | With two radios on one band at both ends and one receiver: two lanes, twice the data, and one frame on both radios while a channel is poor. Otherwise one radio sends and all receive. | A lost frame costs more than the lower rate, always: **dual redund**. Only one antenna may transmit, for the power it takes or because the other sits beside a sensor: **single**. |
+| **Rx Snd RadioStat** | In the MAVLink modes, tells the autopilot how full the link is, so it slows its telemetry. PX4 wants it in its own way: the receiver knows it from the autopilot's heartbeat, every other autopilot gets ArduPilot's. | The autopilot's heartbeat does not come through this port, or it is taken for another one: **ardu_1** or **meth_b** (PX4). The telemetry rates must stay as set in the autopilot: **off**, and what does not fit is lost. |
+| **Rx Mav Coalesce** | In the MAVLink modes, does nothing while the link keeps up. When it falls behind, an attitude or position still waiting gives way to the newer one, so what the ground station shows is fresh. Parameters, missions and messages are never dropped. | Every message has to arrive, however late, as when the ground station's log is what you are after: **off**. The ground station counts the ones that gave way as lost. |
+| **Dyn Power** | On: each radio lowers its power while the other hears it well, and goes back up at once. | The power must not change, as in a range test: **off**. |
+
+How the two directions share the link has no setting: see [[Advanced Use]].
+
+What no radio can know stays yours to set: where you are (**Region**, off from the factory), who else flies nearby
+(**RF Ortho**), whether the data is private (**Privacy**), what the wires carry (**Rx Ser Link Mode** and the baud
+rates) and how much power your supply gives.
+
 ## Common (the link)
 
 | Name | Values | Default | What it does |
 |---|---|---|---|
 | Bind Phrase | 6 characters: a to z, 0 to 9, `# . _ -` | set when flashing | Radios with the same phrase connect. It also sets the hopping sequence. |
-| Mode | Turbo, Fast, Medium, Long, Long 7x, Long+, XLong, Auto | Fast | The speed: faster carries more data, slower reaches further. Only the speeds both radios can do are offered: see [Speeds](#speeds). **Auto** lets the ground radio pick it from the link, starting at Long: see [[Advanced Use]]. |
+| Mode | Turbo, Fast, Medium, Long, Long 7x, Long+, XLong, Auto | Auto | The speed: faster carries more data, slower reaches further. **Auto** lets the ground radio pick it from the link, starting at Long: see [[Advanced Use]]. Only the speeds both radios can do are offered: see [Speeds](#speeds). SX127x radios have one speed, Long 7x; binding such a receiver sets a ground radio with more speeds to it. |
 | RF Band | 2.4, 915 US, 868, 433, 430 ham, 866 IN, 915+2.4, 868+2.4 | the board's | The frequency band. 915 US is the American 902 to 928 MHz, 866 IN the Indian band, 430 ham the American amateur one (430 to 450 MHz, licence needed). The combined ones are for dual band radios. |
 | RF Ortho | off, 1/3, 2/3, 3/3 | off | Splits the band in three so up to three links nearby do not collide. |
 | Privacy | off, lvl 1, lvl 2, lvl 3 | off | Encrypts the data: lvl 1 encryption only, lvl 2 adds authentication, lvl 3 a stronger one. The key is made when the radios bind, from material exchanged in plain text: bind where nobody listens. See [[LEDs and Bind]]. |
 | Region | free, EU, custom | free | **free** applies no limits; **EU** applies the European rules: see [[EU Region]]; **custom** runs the plan set under Advanced: see [[Advanced Use]]. |
 | Dyn Power | off, on | on | Each radio lowers its power while the other hears it well; the power setting is the ceiling. See [[Dynamic Power and Downlink]]. |
 | Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual bonded** runs two lanes for twice the data, one frame on both radios while a channel is poor; **dual redund** always sends every frame on two channels; **auto** is bonded when the pair can, with one receiver; **single** keeps the second radio for receiving. **dual band** is the dual band pair, chosen with the band. See [[Advanced Use]]. |
-| Rx Count | 1, 2, 3, 4 | 1 | How many aircraft radios this ground radio serves, each in its own reply slot of the cycle. See [[Advanced Use]]. |
+| Rx Count | 1, 2, 3, 4 | 1 | How many aircraft radios this ground radio serves, each in its own reply slot of the cycle. More than one takes Mode off Auto. See [[Advanced Use]]. |
 | RF Band 2 | off, 2.4, 915 US, 868, 433, 430 ham, 866 IN | off | With Mode = Auto on LR1121 and LR2021 radios: a second band, above RF Band, the link may move to when it is faster for its robustness there. See [[Advanced Use]]. |
 
 ### Speeds
@@ -70,8 +90,8 @@ there allow: see [[EU Region]].
 | Rx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate to the flight controller. |
 | Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlinkX** is MAVLink compressed on the air; **mavlink** as is; **mspX** for INAV's MSP. The last three drop whatever is not of their protocol. |
 | Rx Mav System ID | 51 to 55 | 51 | The system ID of the radios' own MAVLink messages. |
-| Rx Snd RadioStat | off, ardu_1, meth_b | ardu_1 | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4. |
-| Rx Mav Coalesce | off, on | off | When the link falls behind, the newest copy of state messages (attitude, position, status) goes first and older copies are dropped. The ground station may count the dropped ones as lost. |
+| Rx Snd RadioStat | off, ardu_1, meth_b, auto | auto | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4, **auto** the one of the autopilot it hears. |
+| Rx Mav Coalesce | off, auto | auto | When the link falls behind, the newest copy of state messages (attitude, position, status) goes and older copies still waiting are dropped. The ground station may count the dropped ones as lost. |
 | Rx Downlink | as Tx, off | as Tx | **off** keeps this receiver silent: a second receiver beside the one that answers. It cannot be read or changed over the air then. See [[Advanced Use]]. |
 | Rx Ser Out2 | off, tx on rx pin, serial 1 | off | A second TX pin with the serial port's data: the port's own RX pin (ESP32 family, transparent mode only) or the board's second serial pad. |
 | Rx Ser Baudrate2 | 57600, 115200, 230400 | 115200 | Its rate. |

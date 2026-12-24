@@ -25,12 +25,13 @@ Tested: INAV with the BAYCKRC UR500 as aircraft radio and Kite as ground station
 
 - `SERIALx_PROTOCOL = 2` (MAVLink 2), `SERIALx_BAUD = 115` for the UART.
 - ArduPilot slows its streams when the radio says its buffer is filling (RADIO_STATUS): in the MAVLink modes the
-  aircraft radio sends it by default (**Rx Snd RadioStat** = `ardu_1`).
+  aircraft radio sends it by default.
 
 ## PX4
 
 - `MAV_x_CONFIG` on the UART's port, `SER_TELx_BAUD = 115200`.
-- PX4 reads the radio's buffer from RADIO_STATUS in its own way: in the MAVLink modes set **Rx Snd RadioStat** = `meth_b`.
+- PX4 reads the radio's buffer from RADIO_STATUS in its own way. In the MAVLink modes the aircraft radio knows PX4 from its
+  heartbeat and does it that way (**Rx Snd RadioStat** = `auto`); `meth_b` is the same, chosen by hand.
 
 ## MAVLink system ID
 

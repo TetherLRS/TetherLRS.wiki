@@ -45,6 +45,7 @@ QGroundControl, Mission Planner and Kite: [[Ground Station Setup]].
 ## 5. Check the link
 
 On the tool's **Device** page, connect to the ground radio: it shows both radios and the link. The **Link** page shows
-link quality, signal and data both ways as they change. The radios' LEDs show the link too: see [[LEDs and Bind]].
+link quality, signal and data both ways as they change. The speed starts at Long and goes up by itself while the signal
+is good, so give it a minute before measuring. The radios' LEDs show the link too: see [[LEDs and Bind]].
 
 If they do not connect: [[Troubleshooting]].

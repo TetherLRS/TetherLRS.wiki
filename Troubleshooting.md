@@ -48,8 +48,24 @@ close to the wiring. Lower **Rx Power**, move the antenna, or try **Tx Downlink*
 
 USB alone may not power its higher levels: power it the way its maker says, or lower **Tx Power**.
 
+## The data stops for a second now and then
+
+With **Mode** = Auto each change of speed takes about a second. The Device page shows the speed in use, and `log` on the
+[[Command Line]] when it changed. If your data cannot pause, choose a fixed speed: see [[Parameters]].
+
+## Sending a report
+
+On the tool's **Report a problem** page, connect the ground radio and press **Save file**: one text file with both
+radios' names, versions, settings and logs, the link's last minute, and what the tool did. Read it before you send
+it: the bind phrase, the link key and the serial numbers are left out, and the tool sends nothing by itself. Attach it
+to a [bug report](https://github.com/TetherLRS/TetherLRS/issues/new?template=bug-report.yml).
+
+- Make it **before switching the radios off**: their logs do not outlive the power.
+- With the link down, the aircraft radio's part is missing: connect it to the computer on its own serial port and make
+  a second file.
+- Without the tool: `v`, `pl`, `log`, `log rx` on the [[Command Line]]. Take the bind phrase out of what `pl` prints.
+
 ## Something else
 
-Ask in [Discussions](https://github.com/TetherLRS/TetherLRS/discussions/categories/q-a), or send a
-[bug report](https://github.com/TetherLRS/TetherLRS/issues/new?template=bug-report.yml) with the radios (product
-names), the TetherLRS version (`v` on the [[Command Line]]), what you did and what happened.
+Ask in [Discussions](https://github.com/TetherLRS/TetherLRS/discussions/categories/q-a), or send a report as above, with
+the radios' product names, what you did and what happened.

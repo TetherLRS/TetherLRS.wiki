@@ -42,6 +42,12 @@ reaches the flight controller meanwhile. See [[Advanced Use]].
 
 The ground radio's command line, as text: see [[Command Line]].
 
+## Report a problem
+
+Makes one text file of what a bug report needs: both radios' versions, settings and logs, the link's last minute and
+what the tool did, without the bind phrase, the link key and serial numbers. You read it, save it and attach it; the
+tool sends nothing. See [[Troubleshooting]].
+
 ## Firmware
 
 Identify, back up, flash, update and go back. Step by step in [[Getting Started]] and [[Flashing and Going Back]].
