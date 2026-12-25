@@ -3,7 +3,7 @@
 The ground radio has a command line on its serial port. Reach it with `+++` (one second of silence before and after,
 see [[SiK Compatibility]]), from the tool's **Terminal** page, or from any serial terminal at the port's baud rate:
 115200, unless another program used another one before.
-Lines end with Enter.
+Lines end with Enter; backspace takes back the last character, and several commands pasted at once run one after the other.
 
 | Command | What it does |
 |---|---|
@@ -13,12 +13,12 @@ Lines end with Enter.
 | `p name` | A parameter's value |
 | `p name = value` | Set it: a number, or for a list the option's name or its number, `p mode = long` or `p mode = 2`. A name counts first: `p rx_count = 3` is three receivers, `p rx_ser_baudrate = 57600` that rate |
 | `p name = ?` | Its value and the values allowed, each with its number |
-| `pstore` | Save the parameters |
-| `setconfigid` | Choose the configuration slot |
+| `pstore` | Save the parameters. Until then what was set is lost with the power |
+| `setconfigid = <0 to 9>` | Another set of parameters, each stored on its own; the radio starts over with it |
 | `bind`, `bind = <slot>` | Start binding; with several receivers the one binding now gets that reply slot |
 | `setrx = <slot>` | Several receivers: the one the parameters, the setup data and the stats are of |
 | `rxlist` | Several receivers: one line each with the slot, the state, the name and version, LQ and RSSI; `*` marks the selected one |
-| `reload` | Read the parameters again from the radios |
+| `reload` | Back to the stored parameters |
 | `stats` | Stream link statistics until a key is pressed; a line ends with `sch N;` (the radio scheme the pair runs) and then, each when it applies, `mode N;` (the mode in use with Mode = auto), `band N;` (with RF Band 2, the band in use), `lanes N;` (bonded: 2 lanes, 1 one frame on both), `ant A/B;` (valid frames on each antenna), `mp 0*98/-061 1:- ...;` (each receiver's LQ and RSSI, `*` the selected one, `-` not connected) |
 | `log`, `log rx` | What happened to this radio, or to the receiver, asked over the air: see [below](#the-log) |
 | `history` | The last times the link was up, a line each: length, the worst link quality, signal and time without a frame, how often the link was lost |
@@ -31,10 +31,14 @@ Lines end with Enter.
 | `timing` | For who works on the firmware: how long the steps of a cycle took at most, since it was last asked |
 | `exit`, `ato` | Back to data on the serial port |
 | `ATI5`, `ATSn=v`... | SiK AT commands, `RT...` for the receiver: see [[SiK Compatibility]] |
-| `systemboot` | Into the ROM bootloader, on ESP8285, ESP32-C3 and ESP32-S3 boards (the tool uses it to flash) |
+| `systemboot` | Into the ROM bootloader, on STM32, ESP8285, ESP32-C3 and ESP32-S3 boards (the tool uses it to flash) |
+| `espname`, `esp get pswd`, `esp set pswd = <text>`, `esp get netssid`, `esp set netssid = <text>` | Boards with a WiFi module: its name, its password, the network it joins; nothing behind the `=` clears it |
+| `hc04 getpin`, `hc04 setpin = <1000 to 9999>` | Boards with an HC04 Bluetooth module: its PIN |
+| `esppt`, `espboot`, `hc04 pt` | To talk to the module, or to flash it. They end with a new power up |
 
-Parameter names are the ones in [[Parameters]], in any case, with underscores for the blanks: `p tx_power`,
-`p rx_ser_link_mode = mavlinkX`.
+Parameter names are the ones in [[Parameters]], in any case, with blanks or underscores: `p tx_power`, `p Tx Power`,
+`p rx_ser_link_mode = mavlinkX`. Where two options share a name, such as *Fast* below 1 GHz and at 2.4 GHz, it is the one of
+the band in use.
 
 A receiver alone, with no ground radio, has a smaller command line on its own serial port while it has no link: `v`,
 `pl`, `p`, `linkkey`, `log`, `pstore` and `exit`. The tool's **Parameters** page uses it to set a receiver directly.
