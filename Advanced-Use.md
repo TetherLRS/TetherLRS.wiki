@@ -18,12 +18,28 @@ an occasional command gets nearly all of the link. Frames longer than half a cyc
 eight frames in a row have to arrive first, and one lost brings the short ones back.
 
 What does not arrive is sent again. In transparent mode it goes on until it arrives or the link drops, so no byte is
-missing and none changes place, at the price of a delay while the link is poor; with several receivers or bonded
-radios a packet is given up after nine tries, not to hold up the others. MAVLink and MSP messages get old: after two
-to four tries, fewer when the link is poor, the newer ones go first.
+missing and none changes place, at the price of a delay while the link is poor; with several receivers a packet is
+given up after nine tries, not to hold up the others. Compressed data goes on until it arrives in every mode. Where the link
+does not compress, MAVLink and MSP messages get old: after two to four tries, fewer when the link is poor, the newer
+ones go first.
 
 Each direction keeps its half, always, with **Long 7x**, with several receivers, with bonded or dual band radios, and
 below 1 GHz with Region = EU, whose rules count each radio's time on the air.
+
+## Compression
+
+Telemetry says nearly the same thing again and again. Both radios learn what the messages look like, MAVLink's and MSP's
+above all, and send only what is new in them. In logs of a real autopilot 35 to 41 % is left of what comes down and
+5 to 11 % of what goes up, so about 2.5 times as much telemetry fits, at every speed. It loses nothing: the bytes that
+come out are the ones that went in.
+
+There is nothing to set. It works in every **Rx Ser Link Mode**, also transp., with one receiver whose downlink is on, when
+both radios have the memory for it: every ESP32, ESP8266 and ESP8285, and the STM32 boards with an STM32WL (E77,
+Wio-E5, Matek mR900-22), L4, F3, G473 or G491. The other STM32 boards, R9M, Matek mR24-30 and mR900-30 among them, do not
+compress; with them, and with several receivers, `mavlinkX` and `mspX` make the messages shorter.
+
+Data without any pattern stays as long as it is: a file that is a zip already, encrypted data, video. The speeds
+in the [[Parameters]] table are for that.
 
 ## Several receivers on one ground radio
 
@@ -221,7 +237,8 @@ other than the G4), the key does nothing, and the tool and the command line say 
 serial port. The tool's **Link** page uses it: **Loopback test** sets it, feeds a counted stream through the ground
 radio's data port for 10 to 60 seconds at the rate you choose, and reports what came back, what was lost, what came
 out of place, and the round trip of the first byte; then it sets the receiver back. With a flight controller wired
-to the receiver, nothing reaches it meanwhile. With several receivers only the one picked is tested: the others put the
+to the receiver, nothing reaches it meanwhile. The test data has no pattern the link could make shorter, so it shows the
+link's own speed: telemetry gets about 2.5 times as much through. With several receivers only the one picked is tested: the others put the
 test data out of their serial ports, and what they send counts as out of place, so run it with that one alone.
 
 Use it to measure a link or a plan before you rely on it. Feeding more than the uplink carries shows as lost

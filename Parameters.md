@@ -50,7 +50,8 @@ rates) and how much power your supply gives.
 ### Speeds
 
 The rates are for one radio on each end and one receiver, with data both ways. With data one way only it is up to
-twice that (13 kB/s at Turbo, 15 at Fast+; Turbo+ has no more to give): see [[Advanced Use]].
+twice that (13 kB/s at Turbo, 15 at Fast+; Turbo+ has no more to give): see [[Advanced Use]]. They are for data that
+cannot be made smaller; the link compresses telemetry, about 2.5 times as much gets through.
 
 | Name | Data each way | Signal needed | On the air | 1.0 called it |
 |---|---|---|---|---|
@@ -94,7 +95,7 @@ there allow: see [[EU Region]].
 | Rx Diversity | as Tx Diversity | enabled | The same for the receiver. |
 | Rx Ser Port | serial, can, canfd, usb | serial | CAN only on boards with DroneCAN; **usb** on ESP32-C3 and S3 boards whose USB pins are free. |
 | Rx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate to the flight controller. |
-| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlinkX** is MAVLink compressed on the air; **mavlink** as is; **mspX** for INAV's MSP. The last three drop whatever is not of their protocol. |
+| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlink** and **mavlinkX** MAVLink, with flow control for the autopilot; **mspX** INAV's MSP. The last three drop whatever is not of their protocol. The link compresses in every mode; where it cannot (several receivers, some STM32 boards) mavlinkX and mspX are the shorter ones: see [[Advanced Use]]. |
 | Rx Mav System ID | 51 to 55 | 51 | The system ID of the radios' own MAVLink messages. |
 | Rx Snd RadioStat | off, ardu_1, meth_b, auto | auto | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4, **auto** the one of the autopilot it hears. |
 | Rx Mav Coalesce | off, auto | auto | When the link falls behind, the newest copy of state messages (attitude, position, status) goes and older copies still waiting are dropped. The ground station may count the dropped ones as lost. |

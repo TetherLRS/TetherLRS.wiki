@@ -6,8 +6,8 @@ power it from the flight controller, and set that UART to MAVLink telemetry. The
 115200 carries every mode: the radio link carries less than that.
 
 The receiver's **Rx Ser Link Mode** decides what it expects on that UART. `transp.` (the default) carries any data
-as it is, MAVLink included. For MAVLink choose `mavlinkX`: it compresses the messages on the air and tells the autopilot
-to slow down when the link is full (`mavlink` does only the latter). `mspX` is for MSP. In those three modes anything
+as it is, MAVLink included. For MAVLink choose `mavlinkX`: it tells the autopilot to slow down when the link is
+full, as `mavlink` does, and sends shorter messages where the link does not compress (several receivers, some STM32 boards). `mspX` is for MSP. In those three modes anything
 that is not of the chosen protocol is dropped. See [[Parameters]].
 
 ## INAV
