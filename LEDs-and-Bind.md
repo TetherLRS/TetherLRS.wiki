@@ -22,7 +22,9 @@ it, the encryption works without binding too, and with several receivers the slo
 ground radio sends the link settings (bind phrase, mode, band and the rest of the Common parameters) to the receiver,
 which keeps them.
 
-1. Put the receiver into bind: hold its button for more than 4 seconds. The LED blinks fast.
+1. Put the receiver into bind: hold its button for more than 4 seconds. The LED blinks fast. A receiver with an STM32
+   (Matek, FrSky R9, E77, Wio-E5) can do without the button: give it power three times for less than 2 seconds each, and
+   the fourth time it starts binding.
 2. Start binding on the ground radio: `bind` on its [[Command Line]], **Bind** in the actions of a
    [[Tx module screen|Tx Module Screens]], or holding its button for more than 4 seconds.
 3. When they are bound, both restart and connect.

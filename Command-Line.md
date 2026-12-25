@@ -86,6 +86,7 @@ not without power: after a lost link, read them before switching the radio off.
 | `serial port at 57600 baud` | **Tx Ser Baudrate** = auto found the program's speed. |
 | `channel scan, the link stopped for it` | Somebody scanned the channels. |
 | `update over the link` | A firmware that came over the link is in use, or had no link and the one before came back. |
+| `the serial port goes on without DMA` | An STM32 board on which the faster way to its serial port does not work. The port works as before; please report it with the name of the board. |
 | `the radio chip hung and was reset` | The link went on after a quarter of a second. Often: worth a report. |
 | `radio errors` | The radio chip did not answer as it should: worth a report. |
 
