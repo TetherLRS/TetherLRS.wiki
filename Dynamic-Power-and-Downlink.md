@@ -21,6 +21,8 @@ only, from the ground: RTK corrections, commands, missions sent blind.
 
 - The ground radio no longer hears the receiver: no telemetry, no link statistics from it, and the
   ground radio cannot read or change the receiver's settings until the downlink is back on.
+- With [[Privacy|Advanced Use]] on, the ground radio counts its sessions, because a silent receiver cannot ask whether one
+  is new. After a factory reset of the ground radio, bind again.
 - Use it where nothing on board may transmit, or to find out whether the receiver disturbs something on board.
 
 A single receiver can also be silent on its own: **Rx Downlink** = off, set on that receiver. The ground radio keeps

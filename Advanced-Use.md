@@ -212,8 +212,10 @@ for 44 % of it. The XLong of the [[EU Region]] is another one, which keeps that 
   Turbo or Fast you will hardly notice, in XLong *light* is the better choice.
 
 *Signed* leaves the data readable, for bands where encryption is not allowed, as the radio amateurs'. The others hide it.
-Where someone may have reason to attack the link, take *strong*. A disturbance over the whole band no radio withstands:
-what the receiver's end does then is up to the autopilot's failsafe.
+Where someone may have reason to attack the link, take *strong* and leave the downlink on: a silent receiver cannot ask
+who is there, and one just switched on may take the last session, recorded, for a new one until it hears the ground
+radio. A disturbance over the whole band no radio withstands: what the receiver's end does then is up to the autopilot's
+failsafe.
 
 **What the key is made of.** The bind phrase, and the key the radios agree on when they **bind**. Who records the bind
 cannot work it out; only someone who transmits during it, and stronger than your radios, could get in between. Without a
