@@ -41,7 +41,9 @@ mR900-30c) among them, do not compress; with them `mavlinkX` makes MAVLink's mes
 
 With several receivers the telemetry of each is compressed, about twice as much fits. What the ground sends is not: all of them
 get the same packets, and one that misses a packet could not read the next ones. There `mavlinkX` still makes the messages
-shorter. A ground radio with an STM32G431 (Matek mR24-30 and mR900-30) has no memory for more than one receiver's.
+shorter. To read the compressed telemetry of several receivers the ground radio needs an ESP32, STM32WL, G473 or G491. With the
+others (ESP8285, STM32G431 as in the Matek mR24-30 and mR900-30, R9M) several receivers'
+telemetry goes as it is.
 
 Data without any pattern stays as long as it is: a file that is a zip already, encrypted data, video.
 
@@ -139,7 +141,7 @@ connected with everything that was under way. In our simulation the data pauses 
 settings changed but not yet saved are kept on both radios.
 
 An end that hears nothing at the new speed goes back to the one before within a few cycles. With no link both ends take turns,
-3 s each (longer at the EU's XLong): at the starting point, at the speed that reaches furthest, and at the fastest one the
+3 s each (11 s at the EU's XLong): at the starting point, at the speed that reaches furthest, and at the fastest one the
 link had, as where others transmit that may be the only one that gets through. The **Device** page shows the speed in use
 beside *Auto*; the command line's `stats` ends with `mode N`. With several receivers the speed must be chosen.
 
