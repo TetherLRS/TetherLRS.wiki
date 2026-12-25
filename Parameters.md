@@ -52,7 +52,7 @@ rates) and how much power your supply gives.
 The rates are for one radio on each end and one receiver, with data both ways. With data one way only it is up to
 twice that (13 kB/s at Turbo, 15 at Fast+; Turbo+ has no more to give): see [[Advanced Use]]. They are for data that
 cannot be made smaller. The link compresses MAVLink telemetry to a bit more than a third, so about 2.7 times as much gets
-through: the tool writes both numbers beside each speed.
+through.
 
 | Name | Data each way | Signal needed | On the air | 1.0 called it |
 |---|---|---|---|---|
