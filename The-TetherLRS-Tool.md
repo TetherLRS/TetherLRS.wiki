@@ -47,7 +47,7 @@ channels stand below the graph, with a word on the bind phrase's last character 
 
 **Loopback test**: the receiver sends back up what came down, the tool feeds a counted stream for 10 to 60 seconds at
 the rate you choose and says how much of it came back, how fast, what is lost or out of place, and how long the round trip takes. Nothing
-reaches the flight controller meanwhile. Telemetry, which the link compresses, gets about 2.5 times as much through. See [[Advanced Use]].
+reaches the flight controller meanwhile. Telemetry, which the link compresses, gets about 2.7 times as much through. See [[Advanced Use]].
 
 ## History
 
