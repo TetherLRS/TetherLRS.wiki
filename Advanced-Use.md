@@ -123,7 +123,8 @@ left out (Long 7x beside Long). The link starts at Long.
   speed, or the other band. Half a second later the ground radio compares what it brings with what the one before did,
   and goes back if that was more. A faster speed often does better there, as its shorter frames fit between those of the others.
 
-After a try that brought nothing the next one waits longer, from 2 s to a minute.
+After a try that brought nothing the next one waits longer, from 2 s to a minute, or until the others have stopped: then it
+comes at once.
 
 A change takes a few cycles. The ground radio tells the receiver from which cycle on, both change there, and the link stays
 connected with everything that was under way. In our simulation the data pauses for 0.15 s at most while a signal fades,
