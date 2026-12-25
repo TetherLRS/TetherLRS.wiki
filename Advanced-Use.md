@@ -63,7 +63,8 @@ modes), and that receiver misses the piece.
    and the link key). Any bind gives the receiver the number of receivers; a plain bind keeps its slot, or gives it
    0 when its slot is past the count. Two receivers in one slot collide; one beyond the count stays silent.
 3. The **Device** page lists them with their link quality and signal. The parameters shown and set are those of the
-   one picked there (`setrx = <slot>` on the command line), whose setup the ground radio then reads.
+   one picked there (`setrx = <slot>` on the command line), whose setup the ground radio then reads. To set all of them alike,
+   set one and press **Apply to all receivers** on the Parameters page.
 
 The data from the ground goes to all of them; what each one sends comes out of the ground radio's serial port as it
 arrives, so give each autopilot its own MAVLink system ID. Receivers with different radio chips go together: the ground

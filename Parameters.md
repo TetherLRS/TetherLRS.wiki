@@ -51,7 +51,8 @@ rates) and how much power your supply gives.
 
 The rates are for one radio on each end and one receiver, with data both ways. With data one way only it is up to
 twice that (13 kB/s at Turbo, 15 at Fast+; Turbo+ has no more to give): see [[Advanced Use]]. They are for data that
-cannot be made smaller; the link compresses telemetry, about 2.5 times as much gets through.
+cannot be made smaller. The link compresses MAVLink telemetry to a bit more than a third, so about 2.7 times as much gets
+through: the tool writes both numbers beside each speed.
 
 | Name | Data each way | Signal needed | On the air | 1.0 called it |
 |---|---|---|---|---|
@@ -66,7 +67,7 @@ cannot be made smaller; the link compresses telemetry, about 2.5 times as much g
 | XLong | 0.7 kB/s | -117 dBm | LoRa, 125 kHz wide, below 1 GHz | new |
 
 A serial port at 115200 baud carries 11.5 kB/s: for Turbo+, and for two bonded radios at Turbo or Fast+, set the ports of
-both radios (**Tx Ser Baudrate**, **Rx Ser Baudrate**) to 230400. Telemetry is compressed on the air to about half: there 460800 and
+both radios (**Tx Ser Baudrate**, **Rx Ser Baudrate**) to 230400. Telemetry is compressed on the air to about a third: there 460800 and
 921600 let more of it through still. The adapter and the program must know such a speed too.
 
 Below 1 GHz with Region = EU, **Long** runs at 1.5 kB/s and **XLong** at 0.15 kB/s with up to 500 mW, as the rules

@@ -31,17 +31,33 @@ The firmware that runs stays whole until the new one does:
 The tool waits for the radio to come back and tells which version it runs. After an update that was cut off, press
 Identify and then Restart, or power the radio off and on.
 
+### Both radios in one go
+
+With both radios on 2.0 and the receiver connected, the ground radio on USB is enough for the whole pair:
+
+1. **Not while you need the link**: it stops, and all the radios restart. Leave them powered until the end.
+2. Connect the ground radio on the Device page and wait until the receiver, or every one of several, is connected.
+3. On the Firmware page **Ground radio and receiver** is the first of the list: press **Update both**.
+
+The receivers get the new firmware first, over the link, and go on with the one they have. When all of them have it they
+restart with it, and the ground radio gets its own by cable. At the end the tool says whether all of them run it and are
+connected. The settings and the bind phrase stay.
+
+A pair never stays apart, wherever this is interrupted: a receiver that does not hear the ground radio after an update tries
+the new firmware and the one before in turn, a minute each, and stays with the one that hears it. **Stop** works until the
+receivers restart.
+
 ### The receiver over the link
 
-With both radios on 2.0 the receiver can be updated through the ground radio, without a cable to it:
+The receiver alone can be updated through the ground radio too, without a cable to it:
 
 1. **Not while you need the link**: it stands still for a few seconds at the beginning and at the end.
 2. Connect the ground radio on the Device page and wait until the receiver is connected.
 3. On the Firmware page pick the receiver, listed as **Over the link**, and press **Update**.
 
 It takes about a minute in Fast and longer in the slower modes; the settings stay. If the link drops or you press Stop, press
-Update again and it goes on where it was. The receiver starts the new firmware only when it is whole and for this board. If the
-new one does not hear the ground radio within a minute, the old one comes back by itself.
+Update again and it goes on where it was. The receiver starts the new firmware only when it is whole and for this board. Until it
+hears the ground radio it takes turns with the old one, a minute each.
 
 This works for receivers with an ESP32, ESP32-C3 or ESP32-S3; an ESP8285 has no room for a second firmware beside its own that
 it could go back to, and needs its serial port. The firmware must have the same first number: from 2.x to 3.0 it has to

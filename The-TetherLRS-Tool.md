@@ -29,6 +29,9 @@ the top. Boards of one kind tell the same name, so each receiver goes by its slo
 your own, which stays on this computer. **Bind a receiver here** binds one to that slot. The **Link** card says which speed an
 automatic link is running and whether bonded radios run two lanes.
 
+On the Parameters page **Apply to all receivers** gives every connected receiver the settings of the one shown, except what
+is its own (antennas, MAVLink system ID, reply slot), and says what each of them took. **Save** then keeps them, on all.
+
 A receiver alone, with no ground radio near, can also be set directly on its own serial port.
 
 ## Link
@@ -36,9 +39,11 @@ A receiver alone, with no ground radio near, can also be set directly on its own
 Link quality, valid frames, signal, SNR, transmit power and data, both ways, live and as a graph. With the EU region on,
 it also counts the frames the ground radio held back for a busy channel or for the on-time limits: see [[EU Region]].
 
-**Channel scan**: the ground radio stops the link, listens on each channel of its band and shows how loud it is there,
-usually and at most. At 2.4 GHz the WiFi channels stand below the graph, with a word on the bind phrase's last character that
-leaves the busiest one out. Not while you need the link: it comes back when you stop it, or by itself after a minute.
+**Channel scan**: the ground radio stops the link and listens on each channel of its band. On top it says how many channels are
+free, which one is the busiest and where the widest free part is. The graph shows how loud each one is, usually and at most: grey
+is free (only noise), amber has something now and then, red is busy at least half of the time; the marks below are the channels
+the link uses. The table has each channel's numbers, and how many of the link's frames arrive on it. At 2.4 GHz the WiFi
+channels stand below the graph, with a word on the bind phrase's last character that leaves the busiest one out. Not while you need the link: it comes back when you stop it, or by itself after a minute.
 
 **Loopback test**: the receiver sends back up what came down, the tool feeds a counted stream for 10 to 60 seconds at
 the rate you choose and says how much of it came back, how fast, what is lost or out of place, and how long the round trip takes. Nothing
@@ -66,8 +71,8 @@ Identify, back up, flash, update and go back. Step by step in [[Getting Started]
 Next to the bind phrase, an optional **link key** (64 hex digits, **New** makes one) goes into the image with it: see
 [[Advanced Use]].
 
-- **Over the link**: with the ground radio connected on the Device page, the receiver is in the list too and can be
-  updated through it. See [[Flashing and Going Back]].
+- **Ground radio and receiver**: with both connected, the first of the list updates the pair in one go, or the ground radio and
+  all its receivers. **Over the link** updates a receiver alone. See [[Flashing and Going Back]].
 - A radio wired to a flight controller is reached through the flight controller's USB: the tool opens the INAV or
   Betaflight serial passthrough on the UART you choose. It sends only what opens the passthrough and never saves
   anything on the flight controller.
