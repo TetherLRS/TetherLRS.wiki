@@ -46,6 +46,7 @@ rates) and how much power your supply gives.
 | Dyn Power | off, on | on | Each radio lowers its power while the other hears it well; the power setting is the ceiling. See [[Dynamic Power and Downlink]]. |
 | Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual bonded** runs two lanes for twice the data, one frame on both radios while a channel is poor; **dual redund** always sends every frame on two channels; **auto** is bonded when the pair can, with one receiver; **single** keeps the second radio for receiving. **dual band** goes with a combined RF Band. See [[Advanced Use]]. |
 | Rx Count | 1, 2, 3, 4 | 1 | How many receivers this ground radio serves, each in its own reply slot of the cycle. More than one takes Mode off Auto. See [[Advanced Use]]. |
+| Relay | off, auto | off | With two or more receivers that hear each other: one that loses the ground radio is reached through another one. New, tried on few radios. See [[Advanced Use]]. |
 | RF Band 2 | off, 2.4, 915 US, 868, 433, 430 ham, 866 IN | off | With Mode = Auto on LR1121 and LR2021 radios: a second band, above RF Band, the link may move to when it is faster for its robustness there. See [[Advanced Use]]. |
 
 ### Speeds

@@ -79,6 +79,20 @@ receivers bound before keep working. With a link key, radios flashed with the sa
 binding: flash the fleet with the number of receivers and each one's slot, done. Several receivers and bonded radios or Mode = auto do not combine:
 the scheme falls back to dual redundant, and setting more than one receiver moves Mode from Auto to Long.
 
+### Relay: one receiver passes on another one's data
+
+**Relay** = auto (under Advanced, off from the factory) is for receivers of which one may lose the ground radio, behind a
+building or too far away, while it still hears another receiver. That one then passes its data on, both ways, without
+anything to choose: the ground radio picks who does it by the signal, and changes when another way is better.
+
+- It needs two receivers at least, which hear each other. One stop in between, not more.
+- While everybody hears the ground radio the link works as without it, but for 3 bytes in each frame.
+- A receiver that is reached this way gets about half of the data, a cycle later, and so do the others a little less. The
+  slower the speed the more this is felt: at Long with four receivers a cycle takes 131 ms.
+- Who passes a frame on does not open it: with Privacy on it cannot read or change it.
+- All radios of the group need the same setting. **Save** gives it to every receiver that is connected, a bind to one that
+  is not.
+
 **Rx Downlink** = off still works for a receiver that only listens, beside the ones that answer; a silent receiver
 cannot be read or changed over the air.
 
