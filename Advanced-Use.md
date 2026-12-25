@@ -29,11 +29,18 @@ below 1 GHz with Region = EU, whose rules count each radio's time on the air.
 ## Compression
 
 Telemetry says nearly the same thing again and again. Both radios learn what the messages look like, MAVLink's and MSP's
-above all, and send only what is new in them. In logs of a real autopilot 35 to 41 % is left of what comes down and
-5 to 11 % of what goes up, so about 2.7 times as much telemetry fits, at every speed. It loses nothing: the bytes that
+above all, and send only what is new in them. In logs of a real autopilot 31 to 36 % is left of what comes down and
+6 to 10 % of what goes up, so about 3 times as much telemetry fits, at every speed. It loses nothing: the bytes that
 come out are the ones that went in.
 
-There is nothing to set. It works in every **Rx Ser Link Mode**, also transp., with a receiver whose downlink is on, when
+**Rx Mav Round** = auto goes further where that is not enough. While the link is full, the receiver rounds the decimals of
+attitude, speeds, accelerations and vibration in MAVLink messages to 0.01 % of their value: 0.02 degrees at the worst, 4 mm/s
+at 30 m/s. The last digits of such numbers are noise that nothing can compress, so 23 to 27 % is left then and about 4 times
+as much fits. Positions, altitudes, pressures, parameters, missions, commands and signed messages are never touched, and
+with room to spare nothing is. It is off from the factory, because what the ground station records then is not digit for
+digit what the autopilot sent.
+
+There is nothing else to set. It works in every **Rx Ser Link Mode**, also transp., with a receiver whose downlink is on, when
 both radios have the memory for it: every ESP32, ESP8266 and ESP8285, and the STM32 boards with an STM32WL (E77,
 Wio-E5, Matek mR900-22), L4, F3, G431, G473 or G491. The others, R9M and the Matek receivers with a CAN port (mR24-30c,
 mR900-30c) among them, do not compress; with them `mavlinkX` makes MAVLink's messages shorter.
@@ -261,11 +268,16 @@ other than the G4), the key does nothing, and the tool and the command line say 
 
 **Rx Test** = loopback makes the receiver send everything it receives back up the link instead of out of its
 serial port. The tool's **Link** page uses it: **Loopback test** sets it, feeds a counted stream through the ground
-radio's data port for 10 to 60 seconds at the rate you choose, and reports what came back, what was lost, what came
+radio's data port for 10 to 60 seconds, as fast as it goes or at the rate you choose, and reports what came back, what was lost, what came
 out of place, and the round trip of the first byte; then it sets the receiver back. With a flight controller wired
 to the receiver, nothing reaches it meanwhile. The test data has no pattern the link could make shorter, so it shows the
-link's own speed: telemetry gets about 2.7 times as much through. With several receivers only the one picked is tested: the others put the
+link's own speed: telemetry gets about 3 times as much through. With several receivers only the one picked is tested: the others put the
 test data out of their serial ports, and what they send counts as out of place, so run it with that one alone.
+
+**as fast as it goes** finds out what the link carries: the tool keeps a little data on its way, more as long as more comes
+back for it, and counts from there. Nothing is lost by it. The data crosses the link twice at once, down and up, so a stream
+one way only gets up to twice as much. When the serial port is what stops it, the tool says so: 115200 baud are 11.5 kB/s, which
+Turbo and the faster speeds fill.
 
 Use it to measure a link or a plan before you rely on it. Feeding more than the uplink carries shows as lost
 bytes: the receiver's buffer holds 512 bytes.

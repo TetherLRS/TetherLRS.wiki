@@ -51,7 +51,7 @@ rates) and how much power your supply gives.
 
 The rates are for one radio on each end and one receiver, with data both ways. With data one way only it is up to
 twice that (13 kB/s at Turbo, 15 at Fast+; Turbo+ has no more to give): see [[Advanced Use]]. They are for data that
-cannot be made smaller. The link compresses MAVLink telemetry to a bit more than a third, so about 2.7 times as much gets
+cannot be made smaller. The link compresses MAVLink telemetry to about a third, so about 3 times as much gets
 through.
 
 | Name | Data each way | Signal needed | On the air | 1.0 called it |
@@ -97,10 +97,11 @@ there allow: see [[EU Region]].
 | Rx Diversity | as Tx Diversity | enabled | The same for the receiver. |
 | Rx Ser Port | serial, can, canfd, usb | serial | CAN only on boards with DroneCAN; **usb** on ESP32-C3 and S3 boards whose USB pins are free. |
 | Rx Ser Baudrate | 57600, 115200, 230400, 460800, 921600 | 115200 | The rate to the flight controller. |
-| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlink** and **mavlinkX** MAVLink, with flow control for the autopilot; **mspX** INAV's MSP. The last three drop whatever is not of their protocol. The link compresses in every mode; where it cannot (what goes up to several receivers, some STM32 boards) mavlinkX is shorter than mavlink: see [[Advanced Use]]. |
+| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched (but for **Rx Mav Round**, if you turn it on); **mavlink** and **mavlinkX** MAVLink, with flow control for the autopilot; **mspX** INAV's MSP. The last three drop whatever is not of their protocol. The link compresses in every mode; where it cannot (what goes up to several receivers, some STM32 boards) mavlinkX is shorter than mavlink: see [[Advanced Use]]. |
 | Rx Mav System ID | 51 to 55 | 51 | The system ID of the radios' own MAVLink messages. |
 | Rx Snd RadioStat | off, ardu_1, meth_b, auto | auto | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4, **auto** the one of the autopilot it hears. |
 | Rx Mav Coalesce | off, auto | auto | When the link falls behind, the newest copy of state messages (attitude, position, status) goes and older copies still waiting are dropped. The ground station may count the dropped ones as lost. |
+| Rx Mav Round | off, auto | off | **auto**: while the link is full, attitude, speeds and vibration in MAVLink messages are rounded to 0.01 %, and about a third more telemetry gets through, in every Rx Ser Link Mode. Never a position, an altitude, a parameter, a mission or a command. See [[Advanced Use]]. |
 | Rx Downlink | as Tx, off | as Tx | **off** keeps this receiver silent: a second receiver beside the one that answers. It cannot be read or changed over the air then. See [[Advanced Use]]. |
 | Rx Ser Out2 | off, tx on rx pin, serial 1 | off | A second TX pin with the serial port's data: the port's own RX pin (ESP32 family, transparent mode only) or the board's second serial pad. |
 | Rx Ser Baudrate2 | 57600, 115200, 230400, 460800, 921600 | 115200 | Its rate. |

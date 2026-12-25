@@ -45,9 +45,9 @@ is free (only noise), amber has something now and then, red is busy at least hal
 the link uses. The table has each channel's numbers, and how many of the link's frames arrive on it. At 2.4 GHz the WiFi
 channels stand below the graph, with a word on the bind phrase's last character that leaves the busiest one out. Not while you need the link: it comes back when you stop it, or by itself after a minute.
 
-**Loopback test**: the receiver sends back up what came down, the tool feeds a counted stream for 10 to 60 seconds at
-the rate you choose and says how much of it came back, how fast, what is lost or out of place, and how long the round trip takes. Nothing
-reaches the flight controller meanwhile. Telemetry, which the link compresses, gets about 2.7 times as much through. See [[Advanced Use]].
+**Loopback test**: the receiver sends back up what came down, the tool feeds a counted stream for 10 to 60 seconds, as
+fast as the link takes it or at the rate you choose, and says how much of it came back, how fast, what is lost or out of place, and how long the round trip takes. Nothing
+reaches the flight controller meanwhile. Telemetry, which the link compresses, gets about 3 times as much through. See [[Advanced Use]].
 
 ## History
 
