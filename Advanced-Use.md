@@ -35,8 +35,8 @@ come out are the ones that went in.
 
 There is nothing to set. It works in every **Rx Ser Link Mode**, also transp., with one receiver whose downlink is on, when
 both radios have the memory for it: every ESP32, ESP8266 and ESP8285, and the STM32 boards with an STM32WL (E77,
-Wio-E5, Matek mR900-22), L4, F3, G473 or G491. The other STM32 boards, R9M, Matek mR24-30 and mR900-30 among them, do not
-compress; with them, and with several receivers, `mavlinkX` and `mspX` make the messages shorter.
+Wio-E5, Matek mR900-22), L4, F3, G431, G473 or G491. The others, R9M and the Matek receivers with a CAN port (mR24-30c,
+mR900-30c) among them, do not compress; with them, and with several receivers, `mavlinkX` makes MAVLink's messages shorter.
 
 Data without any pattern stays as long as it is: a file that is a zip already, encrypted data, video. The speeds
 in the [[Parameters]] table are for that.

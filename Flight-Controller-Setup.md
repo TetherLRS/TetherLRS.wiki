@@ -7,8 +7,9 @@ power it from the flight controller, and set that UART to MAVLink telemetry. The
 
 The receiver's **Rx Ser Link Mode** decides what it expects on that UART. `transp.` (the default) carries any data
 as it is, MAVLink included. For MAVLink choose `mavlinkX`: it tells the autopilot to slow down when the link is
-full, as `mavlink` does, and sends shorter messages where the link does not compress (several receivers, some STM32 boards). `mspX` is for MSP. In those three modes anything
-that is not of the chosen protocol is dropped. See [[Parameters]].
+full, as `mavlink` does, and sends shorter messages where the link does not compress (several receivers, some STM32
+boards). `mspX` is for MSP. In those three modes anything that is not of the chosen protocol is dropped. See
+[[Parameters]].
 
 ## INAV
 

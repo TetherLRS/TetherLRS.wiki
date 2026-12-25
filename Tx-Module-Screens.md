@@ -12,11 +12,14 @@ the DIY TTGO boards, and mLRS's own RadioMaster Ranger, Bandit and BETAFPV Micro
 
 ## Moving around
 
-- **Up and down**: the pages of the main screen, or the settings of a list.
+- **Up and down**: the pages of the main screen, or the settings of a list. A bar at the edge shows where you are.
 - **Left and right**: from the main screen to the Common, Tx and Rx settings and the actions.
 - **Centre**: edit the setting under the cursor; left and right change it, centre again confirms. On the bind phrase,
   centre moves to the next character, six times.
 - **Actions → Store** saves the settings, so they are still there after a power cycle.
+
+With several receivers the centre key on the **Link** page goes to the next one: the page, the Rx settings and the
+autopilot's page are then that receiver's.
 
 A screen without a joystick (the DIY TTGO V2) shows the main pages in turn, four seconds each.
 
@@ -24,8 +27,8 @@ A screen without a joystick (the DIY TTGO V2) shows the main pages in turn, four
 
 | Page | What it shows |
 |---|---|
-| **Link** | Mode, the power of both radios, RSSI and LQ both ways. |
-| **Autopilot** | Read from its MAVLink: which autopilot and vehicle, ARMED or safe, battery voltage, current and charge left, GPS fix and satellites, height and ground speed, and how fresh the telemetry is (MAVLink LQ, or how long since the last heartbeat). Needs **Rx Ser Link Mode** = mavlink or mavlinkX. |
+| **Link** | For both radios: LQ, RSSI, power, and the margin, how many dB the signal may still lose. The mode. |
+| **Autopilot** | Read from its MAVLink: which autopilot and vehicle, ARMED or safe, battery voltage, current and charge left, GPS fix and satellites, height and ground speed, and how fresh the telemetry is (MAVLink LQ, or how long since the last heartbeat). Needs **Rx Ser Link Mode** = mavlink or mavlinkX, or mspX for the values INAV sends over MSP. |
 | **Session** | Time on the current link, links lost since power up, data sent and received, time since power up. |
 | **Radio** | Mode and receiver sensitivity, the power of both radios, diversity. |
 | **Data** | Which antenna each radio uses to send and receive, and the bytes per second both ways. |

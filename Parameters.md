@@ -85,7 +85,7 @@ there allow: see [[EU Region]].
 | Tx Mav Component | off, enabled | enabled | The ground radio shows up as a MAVLink component with its own parameters. |
 | Tx Buzzer | off, LP, rxLQ | off | On boards with a buzzer: beeps on lost packets or with the receiver's LQ. |
 | Tx Downlink | on, off | on | **off** tells the receiver to stay silent: data goes one way only, from the ground. See [[Dynamic Power and Downlink]]. |
-| Tx Wifi ... | | | Only on boards with a WiFi bridge. |
+| Tx Wifi ... | | | Only on boards with a WiFi module. They are told to it at power up, beside the link. |
 
 ## Receiver (Rx)
 
@@ -95,7 +95,7 @@ there allow: see [[EU Region]].
 | Rx Diversity | as Tx Diversity | enabled | The same for the receiver. |
 | Rx Ser Port | serial, can, canfd, usb | serial | CAN only on boards with DroneCAN; **usb** on ESP32-C3 and S3 boards whose USB pins are free. |
 | Rx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate to the flight controller. |
-| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlink** and **mavlinkX** MAVLink, with flow control for the autopilot; **mspX** INAV's MSP. The last three drop whatever is not of their protocol. The link compresses in every mode; where it cannot (several receivers, some STM32 boards) mavlinkX and mspX are the shorter ones: see [[Advanced Use]]. |
+| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlink** and **mavlinkX** MAVLink, with flow control for the autopilot; **mspX** INAV's MSP. The last three drop whatever is not of their protocol. The link compresses in every mode; where it cannot (several receivers, some STM32 boards) mavlinkX is shorter than mavlink: see [[Advanced Use]]. |
 | Rx Mav System ID | 51 to 55 | 51 | The system ID of the radios' own MAVLink messages. |
 | Rx Snd RadioStat | off, ardu_1, meth_b, auto | auto | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4, **auto** the one of the autopilot it hears. |
 | Rx Mav Coalesce | off, auto | auto | When the link falls behind, the newest copy of state messages (attitude, position, status) goes and older copies still waiting are dropped. The ground station may count the dropped ones as lost. |
