@@ -86,6 +86,7 @@ building or too far away, while it still hears another receiver. That one then p
 anything to choose: the ground radio picks who does it by the signal, and changes when another way is better.
 
 - It needs two receivers at least, which hear each other. One stop in between, not more.
+- Not in the EU region on 868 MHz: the time on air allowed there leaves none for it, and the link works as with Relay off.
 - While everybody hears the ground radio the link works as without it, but for 3 bytes in each frame.
 - A receiver that is reached this way gets about half of the data, a cycle later, and so do the others a little less. The
   slower the speed the more this is felt: at Long with four receivers a cycle takes 131 ms.
