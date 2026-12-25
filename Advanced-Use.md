@@ -218,9 +218,10 @@ radio. A disturbance over the whole band no radio withstands: what the receiver'
 failsafe.
 
 **What the key is made of.** The bind phrase, and the key the radios agree on when they **bind**. Who records the bind
-cannot work it out; only someone who transmits during it, and stronger than your radios, could get in between. Without a
-bind and without a link key the phrase is all there is, and six characters can be guessed with a computer: with Privacy on,
-bind once or use a link key.
+cannot work it out; only someone who transmits during it, and stronger than your radios, could get in between. The phrase
+alone is not enough, six characters can be guessed with a computer: with Privacy on, bind once or use a link key. While a
+receiver is connected that does not have the ground radio's key, Privacy cannot be turned on, because the link would be
+lost; the tool and the command line say so.
 
 ## The link key
 

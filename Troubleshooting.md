@@ -8,6 +8,8 @@
   that band: set **RF Band** to it.
 - **A mode both can do?** The ground radio offers only the modes the receiver can take too, once it has heard it; if
   they never met, binding sets the receiver to the ground radio's settings.
+- **Privacy** on, and the radios never bound? The same bind phrase links them only while Privacy is off. Bind them, or give
+  both the same link key: see [[Encryption|Advanced Use]].
 - **EU region** on one side only: the region travels with the Common parameters, so bind or set it on both.
 - The LED tells what each radio is doing: slow blink searching, steady connected.
 
