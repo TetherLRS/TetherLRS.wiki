@@ -8,7 +8,7 @@ a `v*` tag on `main`.
 - Firmware: `VERSION` and `VERSIONONLYSTR` in `firmware/src/common/common_conf.h`. `VERSION` is
   major * 10000 + minor * 100 + patch; a patch of 51 to 63 is release candidate 1 to 13 (10051 is v1.0-RC1). On
   `dev` the string carries `-dev` (`v2.0-dev`), which the tool accepts. `SETUPLAYOUT` changes only with the stored
-  settings' layout: 2.0 is 20000, and a mismatch starts the radio from its defaults.
+  settings' layout: 2.0 is 20001, and a mismatch starts the radio from its defaults.
 - Tool: the version in `tool/package.json`, `tool/src-tauri/tauri.conf.json` and `tool/src-tauri/Cargo.toml` (and
   their lock files), as semver (`1.0.0-rc.1`).
 
@@ -32,3 +32,9 @@ A version is not ready until the documentation matches the code it ships:
 `git tag -a vX.Y[-RCn]` on `main` and push it. The tag's run builds everything again, then makes the GitHub release
 (ESP `.bin` and `-full.bin`, STM32 `.hex` and `.elrs`, `manifest.json`), the site with the web app and the release's
 firmware (which the tool reads), and the desktop apps for Windows, macOS and Linux.
+
+A release candidate is tagged on `dev`, and becomes a pre-release: the latest release stays the one the repository shows,
+and the web app at its usual address stays on it. The candidate has a web app of its own under `rc/`, and its desktop app
+takes the firmware from there. When its release is out, `rc/` goes. A tag on another branch, as v1.0.x from
+`release-1.0`, builds the site without `rc/`; to put it back:
+`gh workflow run tetherlrs-release-extras.yml --ref dev -f tag=v2.0-RC1 -f systems='[]'`.

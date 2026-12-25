@@ -1,6 +1,6 @@
 # Building from Source
 
-The repository has the firmware in `firmware/` (from mLRS, in `src/common`, `src/rx` and `src/tx`) and the tool in
+The repository has the firmware in `firmware/` (`src/common`, `src/rx` and `src/tx`) and the tool in
 `tool/`. GitHub Actions builds everything on every push and makes the release from a `v*` tag; building locally is
 optional.
 
@@ -13,8 +13,8 @@ git clone --recursive https://github.com/TetherLRS/TetherLRS.git
 With [PlatformIO](https://platformio.org):
 
 ```
-cd firmware/src/common/mavlink && python fmav_generate_c_library.py && cd -
 cd firmware
+python run_setup.py -m             # the MAVLink library
 pio run -e rx-bayck-ur500          # one build; every env is in platformio*.ini
 test/run_tests.sh                  # host tests, g++
 ```
@@ -28,12 +28,16 @@ With arm-none-eabi-gcc (13.2) on the PATH and Python with empy 3.3.4, pexpect an
 
 ```
 cd firmware
-(cd tools && python run_copy_st_drivers.py -silent)
-(cd src/common/dronecan && python dronecan_generate_c_library.py -np)
-python tools/run_make_firmwares.py --nopause
+python run_setup.py -m -d          # the MAVLink and DroneCAN libraries
+python tools/build_stm32.py        # every board
+python tools/build_stm32.py matek  # or only those with matek in their name
 ```
 
-The images land in `firmware/tools/build/firmware/`.
+The images land in `firmware/tools/build/firmware/`, the ELF files for a debugger in `firmware/tools/build/obj/`.
+
+A new STM32 board is a file with its pins in `src/common/hal/stm32/`, its radio and bands in `src/common/hal/device_conf.h`,
+and a line in the list of `tools/build_stm32.py`. ST's drivers and startup code are used as ST made them, from
+`tools/st-drivers`.
 
 ## The generated ExpressLRS builds
 

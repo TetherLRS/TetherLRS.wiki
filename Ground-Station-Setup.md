@@ -3,7 +3,7 @@
 Plug the ground radio into the computer and connect the ground station program to its serial port, at 57600, 115200 or
 230400 baud: from the factory (**Tx Ser Baudrate** = auto) the ground radio finds the program's speed from what it sends,
 usually with its first heartbeat, within a second. A program that sends nothing before it hears the autopilot needs 115200,
-where the ground radio starts. The ground radio answers like a SiK radio, so programs that know SiK radios work with it:
+where the ground radio starts. 460800 and 921600 have to be chosen by hand. The ground radio answers like a SiK radio, so programs that know SiK radios work with it:
 see [[SiK Compatibility]].
 
 A receiver used as ground radio sits behind a USB serial adapter (CP210x, CH340, FTDI); a Tx module or a board with

@@ -20,7 +20,7 @@ built as a ground radio only.
 - **LR1121** and **LR2021**: 2.4 GHz and sub-GHz on the same chip. A dual band board works on either band, and with a single band
   radio on that band.
 
-Two-radio boards (true diversity, Gemini) use both radios.
+Two-radio boards (true diversity, Gemini) use both radios. Two LR1121 or LR2021 can also run a band each, both at once.
 
 ## Receivers
 

@@ -33,10 +33,14 @@ above all, and send only what is new in them. In logs of a real autopilot 35 to 
 5 to 11 % of what goes up, so about 2.5 times as much telemetry fits, at every speed. It loses nothing: the bytes that
 come out are the ones that went in.
 
-There is nothing to set. It works in every **Rx Ser Link Mode**, also transp., with one receiver whose downlink is on, when
+There is nothing to set. It works in every **Rx Ser Link Mode**, also transp., with a receiver whose downlink is on, when
 both radios have the memory for it: every ESP32, ESP8266 and ESP8285, and the STM32 boards with an STM32WL (E77,
 Wio-E5, Matek mR900-22), L4, F3, G431, G473 or G491. The others, R9M and the Matek receivers with a CAN port (mR24-30c,
-mR900-30c) among them, do not compress; with them, and with several receivers, `mavlinkX` makes MAVLink's messages shorter.
+mR900-30c) among them, do not compress; with them `mavlinkX` makes MAVLink's messages shorter.
+
+With several receivers the telemetry of each is compressed, about twice as much fits. What the ground sends is not: all of them
+get the same packets, and one that misses a packet could not read the next ones. There `mavlinkX` still makes the messages
+shorter. A ground radio with an STM32G431 (Matek mR24-30 and mR900-30) has no memory for more than one receiver's.
 
 Data without any pattern stays as long as it is: a file that is a zip already, encrypted data, video. The speeds
 in the [[Parameters]] table are for that.
@@ -105,8 +109,8 @@ too, in one of two ways:
 
 **Radio Scheme**: **auto** runs bonded when both ends have two radios on one band and there is one receiver, single
 otherwise; **dual bonded** and **dual redund** ask for one of the two; **single** keeps the second radio for
-receiving only; **dual band** is the dual band pair of mLRS, chosen with the band. A dual band board has one radio
-per band, so it does not take part. The two ends learn each other's radios when they bind: bind again after changing
+receiving only; **dual band** is what a band of two runs, see [Two bands at once](#two-bands-at-once): there the scheme is not
+yours to choose. The two ends learn each other's radios when they bind: bind again after changing
 a radio. Both radios transmit at the set power: count that where the rules cap the total. In the EU on 868 MHz one
 radio sends whatever the scheme, and both receive: the speeds there use up the on-time limits with one radio (Fast
 1.8 % per channel of the 2.7 % PSA allows, XLong 9.4 % of 10 %), so a second would only have frames held back.
@@ -172,15 +176,30 @@ robustness: Turbo+ and Turbo at 2.4 GHz on an LR2021, or Long at 2.4 GHz between
 band has few speeds. On an LR1121 in the free region, Fast+ and Fast at 868 MHz beat 2.4 GHz at every speed, so the link stays below
 1 GHz there.
 
-The other band is also what the link tries when much is lost on the one it is on and the signal is fine.
+The other band is also what the link tries first when much is lost on the one it is on and the signal is strong: in the
+simulation a disturbed 915 MHz was left for 2.4 GHz after a second.
 
 RF Band 2 is a band above RF Band: the link starts on RF Band, which reaches further, and both radios go back there
 without a link, so a receiver that cannot run RF Band 2 still meets the Tx there. RF Band 2 needs Mode = Auto, one receiver, the free or EU region and RF Ortho off, and both radios
 able to run the band; a receiver that cannot keeps the link on RF Band. The Device page shows the band in use
 beside the speed; `stats` ends with `band N`.
 
-A dual band pair (RF Band = 915+2.4 or 868+2.4) is something else: every frame goes out on both bands at once, and
-the receiver takes whichever arrives.
+## Two bands at once
+
+**RF Band** = 915+2.4 or 868+2.4 runs both bands together, one radio on each: every frame goes out on both, and the one that arrives
+counts. A band that is disturbed all over, or an antenna that is gone, then costs nothing: in the simulation all the data
+arrived with either band jammed from end to end, and a receiver that restarted meanwhile connected as ever. It carries what one
+radio does, half of dual bonded.
+
+Both radios need two chips for it: boards with two LR1121 or two LR2021 (RadioMaster Nomad and XR4, the Gemini modules, the
+true diversity receivers with these chips), or with one chip for each band. The speeds are Fast+ (not with a chip for each band), Fast,
+Medium, Long and Auto. The app offers it when both radios can. A receiver that has only one of the two bands can bind to a
+ground radio set to both: the two then go to that band. It is not offered in the EU region, nor with a custom plan.
+
+Which one to take: **two bands at once** where the link must hold whatever happens to a band, **dual bonded** for data, **RF Band 2** for
+a link on one band that can move to another.
+
+This was tried in the simulation of two LR1121 at each end, not on such boards yet.
 
 ## A frequency plan of your own
 

@@ -2,12 +2,12 @@
 
 Wire the receiver's serial port to a free UART of the flight controller, as you would an ExpressLRS receiver,
 power it from the flight controller, and set that UART to MAVLink telemetry. The receiver's serial runs at
-115200 baud by default (**Rx Ser Baudrate**: 57600, 115200 or 230400); the flight controller must use the same rate.
-115200 carries every mode: the radio link carries less than that.
+115200 baud by default (**Rx Ser Baudrate**: 57600 to 921600); the flight controller must use the same rate.
+115200 is enough for most: the link carries more only at the fastest speeds, see [[Parameters]].
 
 The receiver's **Rx Ser Link Mode** decides what it expects on that UART. `transp.` (the default) carries any data
 as it is, MAVLink included. For MAVLink choose `mavlinkX`: it tells the autopilot to slow down when the link is
-full, as `mavlink` does, and sends shorter messages where the link does not compress (several receivers, some STM32
+full, as `mavlink` does, and sends shorter messages where the link does not compress (up to several receivers, some STM32
 boards). `mspX` is for MSP. In those three modes anything that is not of the chosen protocol is dropped. See
 [[Parameters]].
 

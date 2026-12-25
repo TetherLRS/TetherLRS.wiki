@@ -38,12 +38,12 @@ rates) and how much power your supply gives.
 |---|---|---|---|
 | Bind Phrase | 6 characters: a to z, 0 to 9, `# . _ -` | set when flashing | Radios with the same phrase connect. It also sets the hopping sequence. |
 | Mode | Turbo+, Turbo, Fast+, Fast, Medium, Long, Long 7x, Long+, XLong, Auto | Auto | The speed: faster carries more data, slower reaches further. **Auto** lets the ground radio pick it from the link, starting at Long: see [[Advanced Use]]. Only the speeds both radios can do are offered: see [Speeds](#speeds). SX127x radios have one speed, Long 7x; binding such a receiver sets a ground radio with more speeds to it. |
-| RF Band | 2.4, 915 US, 868, 433, 430 ham, 866 IN, 915+2.4, 868+2.4 | the board's | The frequency band. 915 US is the American 902 to 928 MHz, 866 IN the Indian band, 430 ham the American amateur one (430 to 450 MHz, licence needed). The combined ones are for dual band radios. |
+| RF Band | 2.4, 915 US, 868, 433, 430 ham, 866 IN, 915+2.4, 868+2.4 | the board's | The frequency band. 915 US is the American 902 to 928 MHz, 866 IN the Indian band, 430 ham the American amateur one (430 to 450 MHz, licence needed). The combined ones run both bands at once, on boards whose two radios can: see [[Advanced Use]]. |
 | RF Ortho | off, 1/3, 2/3, 3/3 | off | Splits the band in three so up to three links nearby do not collide. |
 | Privacy | off, signed, light, strong, max | off | **signed**: anyone can read the data, but nobody can forge, change or repeat it; for bands where encryption is not allowed. **light**, **strong** and **max** encrypt it too. Each frame proves who sent it with 8, 4, 8 and 16 bytes, which the data has less. With any level the channels are drawn with the key. Bind the radios once or give them a link key: see [[Encryption|Advanced Use]]. |
 | Region | free, EU, custom | free | **free** applies no limits; **EU** applies the European rules: see [[EU Region]]; **custom** runs the plan set under Advanced: see [[Advanced Use]]. |
 | Dyn Power | off, on | on | Each radio lowers its power while the other hears it well; the power setting is the ceiling. See [[Dynamic Power and Downlink]]. |
-| Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual bonded** runs two lanes for twice the data, one frame on both radios while a channel is poor; **dual redund** always sends every frame on two channels; **auto** is bonded when the pair can, with one receiver; **single** keeps the second radio for receiving. **dual band** is the dual band pair, chosen with the band. See [[Advanced Use]]. |
+| Radio Scheme | auto, single, dual redund, dual bonded, dual band | auto | With two radios on both ends: **dual bonded** runs two lanes for twice the data, one frame on both radios while a channel is poor; **dual redund** always sends every frame on two channels; **auto** is bonded when the pair can, with one receiver; **single** keeps the second radio for receiving. **dual band** goes with a combined RF Band. See [[Advanced Use]]. |
 | Rx Count | 1, 2, 3, 4 | 1 | How many receivers this ground radio serves, each in its own reply slot of the cycle. More than one takes Mode off Auto. See [[Advanced Use]]. |
 | RF Band 2 | off, 2.4, 915 US, 868, 433, 430 ham, 866 IN | off | With Mode = Auto on LR1121 and LR2021 radios: a second band, above RF Band, the link may move to when it is faster for its robustness there. See [[Advanced Use]]. |
 
@@ -66,7 +66,8 @@ cannot be made smaller; the link compresses telemetry, about 2.5 times as much g
 | XLong | 0.7 kB/s | -117 dBm | LoRa, 125 kHz wide, below 1 GHz | new |
 
 A serial port at 115200 baud carries 11.5 kB/s: for Turbo+, and for two bonded radios at Turbo or Fast+, set the ports of
-both radios (**Tx Ser Baudrate**, **Rx Ser Baudrate**) to 230400.
+both radios (**Tx Ser Baudrate**, **Rx Ser Baudrate**) to 230400. Telemetry is compressed on the air to about half: there 460800 and
+921600 let more of it through still. The adapter and the program must know such a speed too.
 
 Below 1 GHz with Region = EU, **Long** runs at 1.5 kB/s and **XLong** at 0.15 kB/s with up to 500 mW, as the rules
 there allow: see [[EU Region]].
@@ -78,9 +79,9 @@ there allow: see [[EU Region]].
 | Tx Power | the board's levels | the board's | The ceiling of the ground radio's power. |
 | Tx Diversity | enabled, antenna1, antenna2, r:en t:ant1, r:en t:ant2 | enabled | Which antennas a two-antenna board uses to receive and transmit. |
 | Tx Ser Port | serial, wbridge, serial2, com, usb | serial | Which port carries the data, where the board has more than one. **usb** is the chip's own USB on ESP32-C3 and S3 boards whose USB pins are free; the command line then stays on the serial pins. |
-| Tx Ser Baudrate | 57600, 115200, 230400, auto | auto | The rate of that port, to the ground station. **auto** finds the program's own, on **serial**; on the other ports it is 115200. |
+| Tx Ser Baudrate | 57600, 115200, 230400, 460800, 921600, auto | auto | The rate of that port, to the ground station. **auto** finds the program's own up to 230400, on **serial**; on the other ports it is 115200. |
 | Tx Ser Port2 | none, serial, wbridge, serial2 | none | A second port for a second ground station program. |
-| Tx Ser Baudrate2 | 57600, 115200, 230400 | 115200 | Its rate. |
+| Tx Ser Baudrate2 | 57600, 115200, 230400, 460800, 921600 | 115200 | Its rate; with a wireless module 230400 at most. |
 | Tx Snd RadioStat | off, 1 Hz | 1 Hz | Sends RADIO_STATUS (link quality, RSSI) to the ground station. |
 | Tx Mav Component | off, enabled | enabled | The ground radio shows up as a MAVLink component with its own parameters. |
 | Tx Buzzer | off, LP, rxLQ | off | On boards with a buzzer: beeps on lost packets or with the receiver's LQ. |
@@ -94,13 +95,13 @@ there allow: see [[EU Region]].
 | Rx Power | the receiver's levels | the receiver's | The ceiling of the receiver's power. |
 | Rx Diversity | as Tx Diversity | enabled | The same for the receiver. |
 | Rx Ser Port | serial, can, canfd, usb | serial | CAN only on boards with DroneCAN; **usb** on ESP32-C3 and S3 boards whose USB pins are free. |
-| Rx Ser Baudrate | 57600, 115200, 230400 | 115200 | The rate to the flight controller. |
-| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlink** and **mavlinkX** MAVLink, with flow control for the autopilot; **mspX** INAV's MSP. The last three drop whatever is not of their protocol. The link compresses in every mode; where it cannot (several receivers, some STM32 boards) mavlinkX is shorter than mavlink: see [[Advanced Use]]. |
+| Rx Ser Baudrate | 57600, 115200, 230400, 460800, 921600 | 115200 | The rate to the flight controller. |
+| Rx Ser Link Mode | transp., mavlink, mavlinkX, mspX | transp. | What crosses the link. **transp.** any data, untouched; **mavlink** and **mavlinkX** MAVLink, with flow control for the autopilot; **mspX** INAV's MSP. The last three drop whatever is not of their protocol. The link compresses in every mode; where it cannot (what goes up to several receivers, some STM32 boards) mavlinkX is shorter than mavlink: see [[Advanced Use]]. |
 | Rx Mav System ID | 51 to 55 | 51 | The system ID of the radios' own MAVLink messages. |
 | Rx Snd RadioStat | off, ardu_1, meth_b, auto | auto | Sends RADIO_STATUS to the flight controller so it slows its streams when the link is full: **ardu_1** for ArduPilot and INAV, **meth_b** for PX4, **auto** the one of the autopilot it hears. |
 | Rx Mav Coalesce | off, auto | auto | When the link falls behind, the newest copy of state messages (attitude, position, status) goes and older copies still waiting are dropped. The ground station may count the dropped ones as lost. |
 | Rx Downlink | as Tx, off | as Tx | **off** keeps this receiver silent: a second receiver beside the one that answers. It cannot be read or changed over the air then. See [[Advanced Use]]. |
 | Rx Ser Out2 | off, tx on rx pin, serial 1 | off | A second TX pin with the serial port's data: the port's own RX pin (ESP32 family, transparent mode only) or the board's second serial pad. |
-| Rx Ser Baudrate2 | 57600, 115200, 230400 | 115200 | Its rate. |
+| Rx Ser Baudrate2 | 57600, 115200, 230400, 460800, 921600 | 115200 | Its rate. |
 | Rx Test | off, loopback | off | **loopback** sends what came down back up instead of out of the serial port; the tool's loopback test sets and clears it. |
 | Rx Slot | 0, 1, 2, 3 | 0 | With several receivers: the slot of the cycle this one answers in, 0 up to Rx Count minus one. Also written when flashing, and given by `bind = <slot>`. |
