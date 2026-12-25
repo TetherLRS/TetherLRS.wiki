@@ -62,7 +62,9 @@ modes), and that receiver misses the piece.
    one picked there (`setrx = <slot>` on the command line), whose setup the ground radio then reads.
 
 The data from the ground goes to all of them; what each one sends comes out of the ground radio's serial port as it
-arrives, so give each autopilot its own MAVLink system ID. The link statistics the ground station gets are those of
+arrives, so give each autopilot its own MAVLink system ID. Receivers with different radio chips go together: the ground
+radio offers only the speeds, bands and regions every connected one has. A receiver bound later that does not have the speed in
+use does not link: pick one it has first (Fast, Medium and Long are on every 2.4 GHz chip), then bind it. The link statistics the ground station gets are those of
 the selected receiver. A change of the link's settings (the Radio link and Advanced ones of the Common group) and
 **Save** go to every connected receiver at once, so none is left behind; each receiver keeps its own receiver
 settings. Binding one more receiver gives it the key of the first bind, so with Privacy on the
