@@ -6,16 +6,10 @@ or with the ground radio's [[Command Line]]. What sets itself and when to set it
 ## How the two directions share the link
 
 Every cycle of the link is one frame from the ground and the receiver's answer. A frame is as long as the data in it,
-and what one end does not use the other gets, cycle by cycle, with nothing to set:
-
-| At Fast | Ground to receiver | Receiver to ground |
-|---|---|---|
-| data one way only | up to 8.2 kB/s | or up to 8.2 kB/s |
-| data both ways | 4.1 kB/s | 4.1 kB/s |
-
-So a mission upload or a log download runs at up to twice the speed in the [[Parameters]] table, and telemetry with
-an occasional command gets nearly all of the link. Frames longer than half a cycle go only while the link is good:
-eight frames in a row have to arrive first, and one lost brings the short ones back.
+and what one end does not use the other gets, cycle by cycle, with nothing to set. With data both ways each end gets half;
+with data one way only, that end gets up to all of it. So a mission upload or a log download runs at up to twice the speed
+that data both ways would have, and telemetry with an occasional command gets nearly all of the link. Frames longer than half
+a cycle go only while the link is good: eight frames in a row have to arrive first, and one lost brings the short ones back.
 
 What does not arrive is sent again. In transparent mode it goes on until it arrives or the link drops, so no byte is
 missing and none changes place, at the price of a delay while the link is poor; with several receivers a packet is
@@ -33,12 +27,12 @@ above all, and send only what is new in them. In logs of a real autopilot 31 to 
 6 to 10 % of what goes up, so about 3 times as much telemetry fits, at every speed. It loses nothing: the bytes that
 come out are the ones that went in.
 
-**Rx Mav Round** = auto goes further where that is not enough. While the link is full, the receiver rounds the decimals of
-attitude, speeds, accelerations and vibration in MAVLink messages to 0.01 % of their value: 0.02 degrees at the worst, 4 mm/s
-at 30 m/s. The last digits of such numbers are noise that nothing can compress, so 23 to 27 % is left then and about 4 times
+**Rx Mav Round**, on auto from the factory, goes further where that is not enough. While the link is full, the receiver
+rounds the decimals of attitude, speeds, accelerations and vibration in MAVLink messages to 0.01 % of their value: 0.02
+degrees at the worst, 4 mm/s at 30 m/s. The last digits of such numbers are noise that nothing can compress, so 23 to 27 % is left then and about 4 times
 as much fits. Positions, altitudes, pressures, parameters, missions, commands and signed messages are never touched, and
-with room to spare nothing is. It is off from the factory, because what the ground station records then is not digit for
-digit what the autopilot sent.
+with room to spare nothing is. Set it off when every digit has to arrive as the autopilot sent it, as for a recording you
+want to analyse. The autopilot's own log has every digit in any case.
 
 There is nothing else to set. It works in every **Rx Ser Link Mode**, also transp., with a receiver whose downlink is on, when
 both radios have the memory for it: every ESP32, ESP8266 and ESP8285, and the STM32 boards with an STM32WL (E77,
@@ -49,8 +43,7 @@ With several receivers the telemetry of each is compressed, about twice as much 
 get the same packets, and one that misses a packet could not read the next ones. There `mavlinkX` still makes the messages
 shorter. A ground radio with an STM32G431 (Matek mR24-30 and mR900-30) has no memory for more than one receiver's.
 
-Data without any pattern stays as long as it is: a file that is a zip already, encrypted data, video. The speeds
-in the [[Parameters]] table are for that.
+Data without any pattern stays as long as it is: a file that is a zip already, encrypted data, video.
 
 ## Several receivers on one ground radio
 
@@ -276,8 +269,8 @@ test data out of their serial ports, and what they send counts as out of place, 
 
 **as fast as it goes** finds out what the link carries: the tool keeps a little data on its way, more as long as more comes
 back for it, and counts from there. Nothing is lost by it. The data crosses the link twice at once, down and up, so a stream
-one way only gets up to twice as much. When the serial port is what stops it, the tool says so: 115200 baud are 11.5 kB/s, which
-Turbo and the faster speeds fill.
+one way only gets up to twice as much. When the serial port is what stops it, the tool says so: Turbo and
+the faster speeds fill one at 115200 baud.
 
 Use it to measure a link or a plan before you rely on it. Feeding more than the uplink carries shows as lost
 bytes: the receiver's buffer holds 512 bytes.

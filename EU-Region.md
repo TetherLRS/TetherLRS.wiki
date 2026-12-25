@@ -27,8 +27,9 @@ A frame held back for a busy channel or for an on-time limit is simply not sent;
 one. The tool's **Link** page counts them: channel busy, and on-time limits. A few now and then are normal; many mean
 a crowded channel, or a speed too high for the limits.
 
-At 868 MHz the EU region offers three speeds, made for these limits: **Fast** (4.1 kB/s), **Long** (1.5 kB/s) and
-**XLong** (0.15 kB/s, up to 500 mW). A radio set to one of these names keeps it when you change the region; any other
+At 868 MHz the EU region offers three speeds, made for these limits: **Fast** for an autopilot's full telemetry, **Long** for
+distance, and **XLong**, with up to 500 mW, for the longest reach with little data, about a tenth of Long's: position,
+battery and commands. A radio set to one of these names keeps it when you change the region; any other
 speed becomes Long.
 
 The SiK registers reflect it: `DUTY_CYCLE` reads 10 at XLong with EU, `LBT_RSSI` reads 1 with EU.

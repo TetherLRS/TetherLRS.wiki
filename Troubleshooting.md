@@ -69,7 +69,7 @@ band: see *Beside other links* in [[Advanced Use]]. If your data cannot pause, c
 ## Pieces of the data are missing
 
 The link sends lost frames again until they arrive, so look at the serial ports: `log` tells when a port's queue was full.
-The fast speeds carry more than a port at 115200 passes on (Turbo+ 20 kB/s, the port 11.5 kB/s). The radios even out bursts of some kB
+The fast speeds carry more than a port at 115200 passes on (Turbo+, and two bonded radios at Turbo or Fast+). The radios even out bursts of some kB
 between them; what is more than the slower port takes for longer is lost. Set both ports to a faster speed, or send less. Telemetry is
 compressed on the air, so from Fast on it can fill a port at 115200 too.
 
