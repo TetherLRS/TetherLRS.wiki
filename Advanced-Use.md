@@ -125,8 +125,8 @@ too, in one of two ways:
 - **Dual redundant**: every frame goes out on both channels at once, always; a frame lost on one channel is
   received on the other. The rates of one radio, the robustness of two.
 
-**Radio Scheme**: **auto** runs bonded when both ends have two radios on one band and there is one receiver, single
-otherwise; **dual bonded** and **dual redund** ask for one of the two; **single** keeps the second radio for
+**Radio Scheme**: **auto** runs bonded when both ends have two radios on one band and there is one receiver, redundant
+with several, of which one with a single radio gets the frames of the first channel, and single otherwise; **dual bonded** and **dual redund** ask for one of the two; **single** keeps the second radio for
 receiving only; **dual band** is what a band of two runs, see [Two bands at once](#two-bands-at-once): there the scheme is not
 yours to choose. The two ends learn each other's radios when they bind: bind again after changing
 a radio. Both radios transmit at the set power: count that where the rules cap the total. In the EU on 868 MHz one
