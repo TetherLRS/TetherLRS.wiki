@@ -27,7 +27,7 @@ link key and the custom plan: see [[Advanced Use]]). Only what the hardware allo
 setting explains it. Every setting is described in [[Parameters]].
 
 With several receivers the **Device** page has a card for each: how its link is, and whether it is connected. Click a card
-and the parameters, the graphs and the tests are of that one; the Parameters, Link and Firmware pages have the same choice at
+and the parameters, the graphs and the tests are of that one; the Parameters, Link, Test and Firmware pages have the same choice at
 the top. Boards of one kind tell the same name, so each receiver goes by its slot's number, and the pencil gives it a name of
 your own, which stays on this computer. **Bind a receiver here** binds one to that slot. The **Link** card says which speed an
 automatic link is running and whether bonded radios run two lanes.
@@ -41,6 +41,8 @@ A receiver alone, with no ground radio near, can also be set directly on its own
 
 Link quality, valid frames, signal, SNR, transmit power and data, both ways, live and as a graph. With the EU region on,
 it also counts the frames the ground radio held back for a busy channel or for the on-time limits: see [[EU Region]].
+
+## Test
 
 **Channel scan**: the ground radio stops the link and listens on each channel of its band. On top it says how many channels are
 free, which one is the busiest and where the widest free part is. The graph shows how loud each one is, usually and at most: grey

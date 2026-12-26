@@ -278,7 +278,7 @@ other than the G4), the key does nothing, and the tool and the command line say 
 ## The loopback test
 
 **Rx Test** = loopback makes the receiver send everything it receives back up the link instead of out of its
-serial port. The tool's **Link** page uses it: **Loopback test** sets it, feeds a counted stream through the ground
+serial port. The tool's **Test** page uses it: **Loopback test** sets it, feeds a counted stream through the ground
 radio's data port for 10 to 60 seconds, as fast as it goes or at the rate you choose, and reports what came back, what was lost, what came
 out of place, and the round trip of the first byte; then it sets the receiver back. With a flight controller wired
 to the receiver, nothing reaches it meanwhile. The test data has no pattern the link could make shorter, so it shows the

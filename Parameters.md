@@ -58,7 +58,7 @@ your data cannot bear the short pause of a change, or with several receivers, wh
   needed is about twice the distance.
 - Telemetry comes late though the link is good: go one speed faster, or lower the autopilot's stream rates.
 - The link drops far away: go one speed slower.
-- What a speed carries with your radios, the loopback test on the tool's **Link** page measures: see [[Advanced Use]].
+- What a speed carries with your radios, the loopback test on the tool's **Test** page measures: see [[Advanced Use]].
   Telemetry gets about 3 times as much through, as the link compresses it.
 
 | Name | When to choose it | Signal needed | On the air | 1.0 called it |

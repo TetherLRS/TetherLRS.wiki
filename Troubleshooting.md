@@ -47,7 +47,7 @@ internet, point it at a local copy of a release's files.
   quality is another transmitter on the band.
 - The ground radio leaves channels that are disturbed by itself, for others of the band, and its log says so. `listfreqs` on
   the command line shows how many of the frames get through on each channel.
-- **Channel scan** on the Link page shows what else is on the air where the ground radio stands, and which WiFi channel to
+- **Channel scan** on the Test page shows what else is on the air where the ground radio stands, and which WiFi channel to
   leave out.
 
 ## Servos twitch, or sensors act up, while the receiver transmits
