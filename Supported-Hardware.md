@@ -38,6 +38,8 @@ ExpressLRS Tx modules on ESP32 run as ground radios on their **USB-C**: the data
 - Their **screen and joystick** show the link and what the autopilot tells, and change settings: see [[Tx Module Screens]].
 - Their WiFi backpack and radio bay pins are not used.
 - USB alone may not power the higher power levels: power the module the way its maker says.
+- The RadioMaster Ranger (the big one) also has a level of 2 W. Its maker says 1 W at most: the value is the one its owners use in
+  ExpressLRS, and nobody has measured it with TetherLRS. Give it enough supply, and watch how hot it gets.
 - On some modules (HappyModel ES24 and ES900, BETAFPV Micro, NamimnoRC OLED, QuadKopters, AXIS Thor) the WiFi backpack
   sits on the same serial lines as the USB-C, as mLRS also has it on the BETAFPV Micro 1W.
 
