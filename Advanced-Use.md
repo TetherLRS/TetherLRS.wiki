@@ -290,6 +290,10 @@ back for it, and counts from there. Nothing is lost by it. The data crosses the 
 one way only gets up to twice as much. When the serial port is what stops it, the tool says so: Turbo and
 the faster speeds fill one at 115200 baud.
 
+Some FTDI USB serial adapters now and then get stuck for a moment, give the computer the same data again and lose what came
+meanwhile. The tool recognises it and says so: it is not the link. Unplug the adapter, plug it in and run the test
+again; if it comes back, use another adapter, as telemetry loses a few messages to it too.
+
 Use it to measure a link or a plan before you rely on it. Feeding more than the uplink carries shows as lost
 bytes: the receiver's buffer holds 512 bytes.
 
