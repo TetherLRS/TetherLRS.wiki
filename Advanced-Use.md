@@ -233,8 +233,8 @@ centre, 500 kHz span, listen before talk, 20 dBm: two channels of 250 kHz, each 
 Mode = XLong the same span holds four of 125 kHz.
 
 The plan is set once on the ground radio (the Advanced section, or `customplan = 910250/500/1/20`), saved with the
-parameters, and travels to the receiver with the bind and with every change. It must lie inside the band the
-pair runs. The listening threshold follows the channel's width as EN 300 220-2 gives it; the on-time limits of the
+parameters, and travels to the receiver with the bind and with every change. All of it, from edge to edge, must lie inside the band
+the pair runs. The listening threshold follows the channel's width as EN 300 220-2 gives it; the on-time limits of the
 EU region do not apply: the local rules are yours to follow. So a custom plan is not the way into 869.4 to
 869.65 MHz at 500 mW in Europe, where a radio may be on the air at most 10 % of the time: this XLong is, at each end,
 for 44 % of it. The XLong of the [[EU Region]] is another one, which keeps that limit.
