@@ -20,7 +20,9 @@ With **Tx Downlink** = off, the receiver stays silent: it receives, but does not
 only, from the ground: RTK corrections, commands, missions sent blind.
 
 - The ground radio no longer hears the receiver: no telemetry, no link statistics from it, and the
-  ground radio cannot read or change the receiver's settings until the downlink is back on.
+  ground radio cannot read or change the receiver's own settings until the downlink is back on.
+- What both radios have in common (the speed, the band, Tx Downlink itself) still reaches the receiver when you save it: the
+  ground radio says it several times, as nobody answers. A receiver that was off or out of reach just then needs a bind.
 - With [[Privacy|Advanced Use]] on, the ground radio counts its sessions, because a silent receiver cannot ask whether one
   is new. After a factory reset of the ground radio, bind again.
 - Use it where nothing on board may transmit, or to find out whether the receiver disturbs something on board.

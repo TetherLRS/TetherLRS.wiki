@@ -92,7 +92,8 @@ anything to choose: the ground radio picks who does it by the signal, and change
   slower the speed the more this is felt: at Long with four receivers a cycle takes 131 ms.
 - Who passes a frame on does not open it: with Privacy on it cannot read or change it.
 - All radios of the group need the same setting. **Save** gives it to every receiver that is connected, a bind to one that
-  is not.
+  is not. It is the same with **Receivers**: a radio with another number, or another Relay, does not link at all until it is
+  bound again.
 
 **Rx Downlink** = off still works for a receiver that only listens, beside the ones that answer; a silent receiver
 cannot be read or changed over the air.

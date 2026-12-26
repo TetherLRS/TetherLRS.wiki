@@ -29,8 +29,8 @@ a crowded channel, or a speed too high for the limits.
 
 At 868 MHz the EU region offers three speeds, made for these limits: **Fast** for an autopilot's full telemetry, **Long** for
 distance, and **XLong**, with up to 500 mW, for the longest reach with little data, about a tenth of Long's: position,
-battery and commands. A radio set to one of these names keeps it when you change the region; any other
-speed becomes Long.
+battery and commands. A radio set to Fast or Long keeps it when you change to the EU; any other speed becomes Long, also the
+XLong of a custom region, which is another one.
 
 The SiK registers reflect it: `DUTY_CYCLE` reads 10 at XLong with EU, `LBT_RSSI` reads 1 with EU.
 

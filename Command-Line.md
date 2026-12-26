@@ -13,7 +13,7 @@ Lines end with Enter; backspace takes back the last character, and several comma
 | `p name` | A parameter's value |
 | `p name = value` | Set it: a number, or for a list the option's name or its number, `p mode = long` or `p mode = 2`. A name counts first: `p rx_count = 3` is three receivers, `p rx_ser_baudrate = 57600` that rate |
 | `p name = ?` | Its value and the values allowed, each with its number |
-| `pstore` | Save the parameters. Until then what was set is lost with the power |
+| `pstore` | Save the parameters. Until then what was set is lost with the power. The receivers get them first, which takes a second or two, longer when one is hard to reach; what would come between is answered with `err: storing, try again` |
 | `setconfigid = <0 to 9>` | Another set of parameters, each stored on its own; the radio starts over with it |
 | `bind`, `bind = <slot>` | Start binding; with several receivers the one binding now gets that reply slot |
 | `setrx = <slot>` | Several receivers: the one the parameters, the setup data and the stats are of |
