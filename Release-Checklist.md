@@ -14,18 +14,22 @@ a `v*` tag on `main`.
 
 ## Documentation, every time
 
-A version is not ready until the documentation matches the code it ships:
+Before every release, a patch included, all of it is read again against what changed since the last one. A version is not
+ready until the documentation matches the code it ships:
 
-- `README.md`: hardware counts, tested boards, features, status line.
-- This wiki: every page, the [[Parameters]] and [[Supported Hardware]] above all.
+- `README.md`: hardware counts, tested boards, features, status line. The one people see is on `main`: a release from
+  another branch, as v1.0.x, is merged into `main` too.
+- This wiki: every page, the [[Parameters]] and [[Supported Hardware]] above all, and the version on [[Home]].
+- `SECURITY.md`: which versions get corrections.
 - `firmware/README.md` and `tool/README.md`.
 - The release notes.
 
 ## Before the tag
 
-1. `dev` CI green: tests, every ESP build, every STM32 image, the generated files up to date.
-2. Hardware tried on the bench where the change touches it, and listed in [[Supported Hardware]].
-3. `main` brought to `dev` and pushed; its CI green.
+1. `python firmware/tools/upstream.py` (what is new at mLRS and ExpressLRS) and the alerts of the Security tab: looked at.
+2. `dev` CI green: tests, every ESP build, every STM32 image, the generated files up to date.
+3. Hardware tried on the bench where the change touches it, and listed in [[Supported Hardware]].
+4. `main` brought to `dev` and pushed; its CI green.
 
 ## The tag
 
