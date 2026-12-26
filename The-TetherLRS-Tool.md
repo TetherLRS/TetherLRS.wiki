@@ -8,6 +8,9 @@ One app, two forms:
 Both do the same. The tool talks to the ground radio through its command line, which it opens with SiK's `+++`; it
 finds TetherLRS radios on USB serial adapters by itself.
 
+The desktop app says at start when a newer version is out, with the link to download it; it installs nothing by itself. Use an app at
+least as new as the radios: with a radio of a later major version (3.0 with a 2.0 app) it shows the settings but does not change them.
+
 ## Device
 
 The list of ports, with what the tool knows of each: a TetherLRS ground radio, a receiver, a flight controller.
