@@ -3,7 +3,8 @@
 TetherLRS is a long-range telemetry and data link for drones, planes, rovers, boats and anything else with a serial port. It runs on the radio hardware many pilots
 already own (ExpressLRS receivers and Tx modules, and mLRS boards) and turns two of them into a pair of data modems,
 like SiK radios: one on the ground next to the ground station program, one on the vehicle on an autopilot
-UART. The radio link, its protocol and the MAVLink handling come from [mLRS](https://github.com/olliw42/mLRS).
+UART. It is an independent project with a radio link and a protocol of its own; whose work it builds on is in the
+[credits](https://github.com/TetherLRS/TetherLRS/blob/dev/README.md#credits).
 
 TetherLRS carries no RC channels. Fly with your usual radio link; TetherLRS carries telemetry, missions,
 parameters and commands.
